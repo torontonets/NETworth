@@ -27,7 +27,7 @@ For Node.js, check it worked:
 - **Mac:** open **Terminal** (press ⌘ + Space, type "Terminal", press Return).
 - **Windows:** open **PowerShell** (Start menu, type "PowerShell", press Enter).
 
-Type `node --version` and press Return. You should see a version number such as `v24.x.x`. Any number is fine; an error message is not.
+Type `node --version` and press Return. You should see a version number such as `v24.x.x`. It must be `v22.23` or higher; if it is lower, or you see an error, reinstall the LTS version from nodejs.org.
 
 ## Part C · Copy the project to your computer (5 min)
 
@@ -39,13 +39,13 @@ Type `node --version` and press Return. You should see a version number such as 
 
 ## Part D · Run the site locally (after the starter site is added)
 
-This part becomes available once you approve the architecture and Claude adds the minimal starter site. Claude will tell you when.
+The starter site was added on 29 Nov 2026.
 
 1. In GitHub Desktop, click **Fetch origin** (top bar), then **Pull origin** if it appears.
 2. In Visual Studio Code, open **Terminal → New Terminal** (menu at the top).
 3. Type `npm install` and press Return. Wait until it finishes (1–2 minutes, first time only).
 4. Type `npm run dev` and press Return.
-5. Open <http://localhost:4321> in your browser. You should see the NET Worth logo on a warm off-white page. Only you can see this address; it is your computer.
+5. Open <http://localhost:4321/NETworth/> in your browser (the terminal also shows this link). You should see the NET Worth logo on a warm off-white page. Only you can see this address; it is your computer.
 6. To stop the site, click in the terminal and press **Ctrl + C**.
 
 ## Part E · Propose a small change (10 min)
@@ -61,6 +61,6 @@ This part becomes available once you approve the architecture and Claude adds th
 - [ ] 2-step verification is on and the repo is private
 - [ ] GitHub Desktop, VS Code and Node.js are installed
 - [ ] The repo is cloned on your computer
-- [ ] The starter site runs at `http://localhost:4321` and shows the logo
+- [ ] The starter site runs at `http://localhost:4321/NETworth/` and shows the logo
 - [ ] You opened a test pull request
 - [ ] You approve the architecture in `docs/02-architecture.md` (or ask for changes)

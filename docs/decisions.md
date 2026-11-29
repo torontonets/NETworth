@@ -19,3 +19,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-29 | Make the repository public (no GitHub Team cost; drafts and secrets never stored in it) | Julie | Project thread |
 | — | Rest of architecture (Astro + Google Sheets/Apps Script + JSON in GitHub) | *Pending Julie's approval* | `02-architecture.md` |
 | 2026-11-29 | Keep the Editors' Guide and Claude Code/Design briefs out of the public repo (private project files only); design handoff package (tokens, logo, glyphs, prototypes) stays in the repo | Julie | Project thread |
+| 2026-11-29 | Work online only (github.com in the browser); no local install for Julie. Site published to GitHub Pages by GitHub Actions on every merge to `main` | Julie | Project thread |

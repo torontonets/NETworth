@@ -4,9 +4,11 @@
 
 NET Worth is an independent, international, expert-curated evidence repository for healthcare professionals in neuroendocrine oncology. Each study card gives a short question, findings and a "So what?" interpretation written by an invited editor and approved by a project lead (Julie Hallet or Thor).
 
-Project status: **Milestone 1, repository and local development environment.** The site is a placeholder showing the logo only.
+Project status: **Milestone 1, repository, publishing and online workflow.** The site is a placeholder showing the logo only.
 
-## Run it on your computer
+Live site: https://torontonets.github.io/NETworth/ (published automatically from `main` by `.github/workflows/deploy.yml`).
+
+## Run it on your computer (developers, optional)
 
 Needs Node.js 22.23 or later (LTS). In a terminal, in this folder:
 
@@ -15,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:4321/NETworth/ . Full steps: [docs/04-milestone-1-guide.md](docs/04-milestone-1-guide.md).
+Then open http://localhost:4321/NETworth/ .
 
 ## Start here
 

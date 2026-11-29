@@ -9,8 +9,8 @@ Each milestone ends with a short note in `docs/milestones/` listing what changed
 | # | Milestone | Main outcome | Open questions to settle first |
 |---|---|---|---|
 | 0 | Requirements review and plan | This review, architecture and plan in the repo | — |
-| 1 | Repository and local development environment | Repo organized and documented; Julie can run the site on her computer and propose a change | Approval of the architecture |
-| 2 | Hosting, environments and accounts | Placeholder site live at `torontonets.github.io/NETworth` (domain added later); test and production separated | Q1, Q2, Q4 |
+| 1 | Repository, publishing and online workflow | Repo organized and documented; placeholder live on GitHub Pages; Julie reviews, merges and proposes changes in the browser | — |
+| 2 | Environments and accounts | Branch protection, NET Worth Google account, test and production separated (domain added later) | Q1, Q2, Q4 |
 | 3 | Public study pages (sample data) | Homepage, study card, Stripe Index and study pages built to design v1, using clearly labelled sample records | Q5–Q10 |
 | 4 | Browse, search and filters | Browse by domain/site/type, keyword search with NET synonyms, combinable filters kept in the URL, year and Stripe filters | Q11–Q15 |
 | 5 | Editorial intake (test copy) | Google Form and queue Sheet; automatic metadata, duplicate check, validation, error handling | Q16, Q19 |
@@ -20,17 +20,17 @@ Each milestone ends with a short note in `docs/milestones/` listing what changed
 
 ## Milestone details and acceptance tests
 
-### 1 · Repository and local development environment
+### 1 · Repository, publishing and online workflow
 
-Build: README, docs, `.gitignore`, approved design package under `design/`, decision log. After architecture approval, a minimal Astro site that shows only the logo and brand tokens (no features).
+Build: README, docs, `.gitignore`, approved design package under `design/`, decision log; a minimal Astro site that shows only the logo and brand tokens (no features); GitHub Actions workflow that checks every pull request and publishes `main` to GitHub Pages.
 
-Julie tests: GitHub account has 2-step verification; tools installed; repo cloned; site runs at `http://localhost:4321`; a one-word text change made on a branch and proposed as a pull request.
+Julie tests: GitHub account has 2-step verification; Pages source set to GitHub Actions; `torontonets.github.io/NETworth` shows the logo after a merge; a one-word change proposed as a pull request from the browser.
 
 ### 2 · Hosting, environments and accounts
 
-Build: branch protection on `main`; GitHub Pages published by GitHub Actions from `main`; automatic build-and-test check on every pull request; site address kept as one setting so a domain can be added later; NET Worth Google account created.
+Build: branch protection on `main` (merge only after the check passes); site address kept as one setting so a domain can be added later; NET Worth Google account created.
 
-Julie tests: a pull request shows a passing check; merging updates the live placeholder within a few minutes; the `github.io` address loads with the padlock.
+Julie tests: a pull request with a failing check cannot be merged; test and production Google Form/Sheet copies exist and are clearly labelled.
 
 ### 3 · Public study pages (sample data)
 

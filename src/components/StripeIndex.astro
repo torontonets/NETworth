@@ -1,0 +1,82 @@
+---
+// Stripe Index glyph: 1–5 hand-drawn Carbon strokes, never coloured by level,
+// never with empty slots. A button that explains itself on hover, focus or tap.
+import { STRIPE_LEVELS, STRIPE_NOTE, STRIPE_PATHS } from '../data/stripe';
+interface Props { level: number; size?: 'sm' | 'md' | 'lg'; showLabel?: boolean; align?: 'left' | 'right'; interactive?: boolean; }
+const { level, size = 'md', showLabel = true, align = 'left', interactive = true } = Astro.props;
+const n = Math.min(5, Math.max(1, Math.round(level)));
+const { name, definition } = STRIPE_LEVELS[n - 1];
+const h = { sm: 20, md: 30, lg: 60 }[size];
+const vbW = n * 8 + 4;
+const w = ((vbW * h) / 30).toFixed(1);
+const label = `Stripe Index ${n} of 5: ${name}. ${definition}`;
+const tipId = `stripe-tip-${Math.random().toString(36).slice(2, 9)}`;
+---
+{interactive ? (
+  <span class={`stripe stripe-${size}`} data-stripe>
+    <button type="button" class="glyph" aria-label={label} aria-expanded="false" aria-describedby={tipId}>
+      <svg viewBox={`0 0 ${vbW} 30`} width={w} height={h} aria-hidden="true">
+        {STRIPE_PATHS.slice(0, n).map((d, i) => <path d={d} transform={`translate(${i * 8} 0)`} />)}
+      </svg>
+      {showLabel && <span class="name" aria-hidden="true">{name}</span>}
+    </button>
+    <span role="tooltip" id={tipId} class={`tip tip-${align}`} hidden>
+      <span class="tip-eyebrow">Stripe Index · {n} of 5</span>
+      <span class="tip-name">{name}</span>
+      <span class="tip-def">{definition}</span>
+      <span class="tip-note">{STRIPE_NOTE}</span>
+    </span>
+  </span>
+) : (
+  <span class={`stripe stripe-${size}`}>
+    <svg viewBox={`0 0 ${vbW} 30`} width={w} height={h} role="img" aria-label={`Stripe Index ${n} of 5: ${name}`}>
+      {STRIPE_PATHS.slice(0, n).map((d, i) => <path d={d} transform={`translate(${i * 8} 0)`} />)}
+    </svg>
+  </span>
+)}
+
+<style>
+  .stripe { position: relative; display: inline-block; color: var(--nw-carbon); }
+  svg { display: block; fill: var(--nw-carbon); }
+  .glyph {
+    display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent;
+    color: var(--nw-carbon); cursor: help; font: inherit;
+  }
+  .stripe-sm .glyph { min-height: 28px; }
+  .stripe-md .glyph { min-height: 44px; }
+  .stripe-lg .glyph { min-height: 64px; }
+  .name { font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+  .stripe-sm .name { font-size: 12px; }
+  .stripe-md .name { font-size: 14px; }
+  .stripe-lg .name { font-size: 18px; }
+  .tip {
+    position: absolute; top: calc(100% + 8px); z-index: 20; width: 272px;
+    padding: 14px 16px 16px; background: var(--nw-tooltip-bg); color: var(--nw-tooltip-fg);
+    border-radius: var(--nw-radius-tooltip); text-align: left; display: block;
+  }
+  .tip[hidden] { display: none; }
+  .tip-left { left: 0; }
+  .tip-right { right: 0; }
+  .tip > span { display: block; }
+  .tip-eyebrow { margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9C7C0; }
+  .tip-name { margin-bottom: 4px; font-family: var(--nw-font-serif); font-size: 20px; line-height: 1.25; }
+  .tip-def { margin-bottom: 10px; font-size: 14px; line-height: 1.5; }
+  .tip-note { font-family: var(--nw-font-serif); font-style: italic; font-size: 14px; line-height: 1.45; color: var(--nw-rule); }
+</style>
+
+<script>
+  // Hover or focus opens; tap/click pins open or closed; Escape or tapping elsewhere closes.
+  document.querySelectorAll<HTMLElement>('[data-stripe]').forEach((root) => {
+    const btn = root.querySelector('button')!;
+    const tip = root.querySelector<HTMLElement>('[role="tooltip"]')!;
+    let pinned = false;
+    const set = (open: boolean) => { tip.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    root.addEventListener('mouseenter', () => set(true));
+    root.addEventListener('mouseleave', () => { if (!pinned) set(false); });
+    btn.addEventListener('focus', () => set(true));
+    btn.addEventListener('blur', () => { pinned = false; set(false); });
+    btn.addEventListener('click', () => { pinned = !pinned; set(pinned); });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = false; set(false); } });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) { pinned = false; set(false); } });
+  });
+</script>

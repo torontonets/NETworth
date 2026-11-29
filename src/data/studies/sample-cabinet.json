@@ -1,0 +1,23 @@
+{
+  "study_id": "sample-cabinet",
+  "sample": true,
+  "title": "Phase 3 trial of cabozantinib to treat advanced neuroendocrine tumors",
+  "authors": ["Chan JA", "Geyer S", "Zemla T", "Knopp MV"],
+  "journal": "N Engl J Med",
+  "year": 2025,
+  "volume_pages": "392(7):653–665",
+  "doi": "10.1056/NEJMoa2403991",
+  "pmid": "39282913",
+  "publication_url": null,
+  "primary_tumour_sites": ["small-bowel", "pancreas", "other-gi", "lung", "other"],
+  "clinical_domains": ["systemic-therapy"],
+  "study_types": ["rct"],
+  "stripe_index": 2,
+  "question": "Does cabozantinib improve progression-free survival over placebo in previously treated, progressive extrapancreatic or pancreatic NETs? Two randomized, placebo-controlled cohorts (CABINET), 203 and 95 patients.",
+  "findings": "Median PFS 8.4 vs 3.9 months (HR 0.38) extrapancreatic; 13.8 vs 4.4 months (HR 0.23) pancreatic. Response 5% and 19%. Grade ≥3 adverse events 62–65% vs 23–27%.",
+  "so_what": "Adds an oral multikinase option after PRRT or targeted therapy across primary sites, with a larger effect in pancreatic NETs. Toxicity is substantial, so dosing, supportive care and sequencing against other later-line options need individual discussion.",
+  "caveats": "Progression-free survival benefit only; overall survival data immature at publication. Cohorts closed early at a planned interim analysis.",
+  "curated_by": "[Editor name]",
+  "published_at": "2026-11-19",
+  "version": 1
+}

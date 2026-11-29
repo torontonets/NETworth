@@ -1,0 +1,23 @@
+{
+  "study_id": "sample-e2211",
+  "sample": true,
+  "title": "Randomized study of temozolomide or temozolomide and capecitabine in patients with advanced pancreatic neuroendocrine tumors (ECOG-ACRIN E2211)",
+  "authors": ["Kunz PL", "Graham NT", "Catalano PJ", "Nimeiri HS"],
+  "journal": "J Clin Oncol",
+  "year": 2023,
+  "volume_pages": "41(7):1359–1369",
+  "doi": "10.1200/JCO.22.01013",
+  "pmid": "36260828",
+  "publication_url": null,
+  "primary_tumour_sites": ["pancreas"],
+  "clinical_domains": ["systemic-therapy"],
+  "study_types": ["rct"],
+  "stripe_index": 3,
+  "question": "In advanced pancreatic NETs, does adding capecitabine to temozolomide improve progression-free survival? Randomized trial, 144 patients.",
+  "findings": "Median PFS 22.7 vs 14.4 months (HR 0.58) favoring capecitabine/temozolomide; median OS 58.7 vs 53.8 months, not significantly different. MGMT deficiency was associated with response.",
+  "so_what": "Supports CAPTEM as the preferred alkylating regimen when cytoreduction or response is the goal in pancreatic NETs, and makes MGMT a candidate selection marker that still needs prospective validation before it should guide treatment.",
+  "caveats": null,
+  "curated_by": "[Editor name]",
+  "published_at": "2026-11-05",
+  "version": 1
+}

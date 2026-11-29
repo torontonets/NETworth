@@ -1,0 +1,46 @@
+/* NET Worth global styles. Tokens: src/styles/tokens.css (design handoff v1).
+   Page background is pure white by Julie's decision (29 Nov 2026). */
+:root { --nw-page: var(--nw-white); --nw-max: 1280px; --nw-gutter: 48px; }
+@media (max-width: 760px) { :root { --nw-gutter: 20px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--nw-page);
+  color: var(--nw-carbon);
+  font-family: var(--nw-font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+}
+img { max-width: 100%; }
+a { color: var(--nw-cerulean-ink); text-underline-offset: 3px; }
+a:hover { color: var(--nw-carbon); }
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--nw-cerulean-ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.wrap { max-width: var(--nw-max); margin: 0 auto; padding-left: var(--nw-gutter); padding-right: var(--nw-gutter); }
+.serif { font-family: var(--nw-font-serif); }
+.eyebrow {
+  margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--nw-ink-3);
+}
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  border-top: var(--nw-rule-section); padding-top: 16px;
+}
+.section-head h2 { margin: 0; font-family: var(--nw-font-serif); font-weight: 400; font-size: 34px; line-height: 1.15; }
+.skip { position: absolute; left: -9999px; top: 8px; }
+.skip:focus { left: 8px; z-index: 10; background: var(--nw-white); padding: 8px 12px; }
+.sample-banner {
+  margin: 0; padding: 10px 0; border-bottom: var(--nw-rule-item);
+  font-size: 13px; color: var(--nw-ink-2);
+}

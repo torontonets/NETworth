@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stripe Index — specification</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap">
+<style>body{margin:0;background:#FAF9F6}</style>
+</helmet>
+<div style="width:1200px;min-height:1300px;box-sizing:border-box;background:#FAF9F6;padding:64px 72px;font-family:'Inter',system-ui,sans-serif;color:#1C1D21;font-size:15px;line-height:1.55">
+<p style="margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6B6C73">Component specification</p>
+<h1 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:52px;line-height:1.05">The Stripe Index</h1>
+<p style="margin:16px 0 40px;max-width:720px;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:22px;line-height:1.4;color:#4A4B52">One to five hand-drawn strokes. More stripes mean greater specificity — not higher quality, certainty or importance.</p>
+
+<div style="border-top:1px solid #1C1D21">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:120px 260px minmax(0,1fr);gap:32px;align-items:center;padding:20px 0;border-bottom:1px solid #D9D6CE">
+<dc-import name="StripeIndex" level="{{l.n}}" size="lg" show-label="{{ false }}" hint-size="100px,64px"></dc-import>
+<p style="margin:0;font-family:'Newsreader',Georgia,serif;font-size:26px;line-height:1.2"><span style="font-style:italic;color:#6B6C73;font-size:18px">{{l.n}}</span>  {{l.name}}</p>
+<p style="margin:0;color:#4A4B52">{{l.def}}</p>
+</div>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:48px">
+<section>
+<h2 style="margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73">Sizes</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:16px"><span style="width:28px;font-size:13px;color:#6B6C73">sm</span><dc-import name="StripeIndex" level="3" size="sm" hint-size="140px,28px"></dc-import></div>
+<div style="display:flex;align-items:center;gap:16px"><span style="width:28px;font-size:13px;color:#6B6C73">md</span><dc-import name="StripeIndex" level="3" size="md" hint-size="160px,44px"></dc-import></div>
+<div style="display:flex;align-items:center;gap:16px"><span style="width:28px;font-size:13px;color:#6B6C73">lg</span><dc-import name="StripeIndex" level="3" size="lg" hint-size="220px,64px"></dc-import></div>
+</div>
+<p style="margin:16px 0 0;font-size:13px;color:#6B6C73">sm in lists and results · md on the study card · lg in explanations only.</p>
+</section>
+<section>
+<h2 style="margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73">Hover, focus and tap</h2>
+<div style="min-height:230px"><dc-import name="StripeIndex" level="4" size="md" open="{{ true }}" hint-size="300px,230px"></dc-import></div>
+<p style="margin:8px 0 0;font-size:13px;color:#6B6C73">Opens on hover or keyboard focus; on touch, tap to open and tap again to close. Inverse panel, no shadow.</p>
+</section>
+<section>
+<h2 style="margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73">Rules</h2>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px">
+<li>Carbon Black only. Never coloured by level.</li>
+<li>Show only the strokes for the level. No empty slots, so it never reads as a rating.</li>
+<li>Always paired with a visible label or an accessible name, e.g. “Stripe Index 4 of 5: Specialized knowledge.”</li>
+<li>One level per study. Editors assign it; final reviewers validate it.</li>
+</ul>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { levels: [
+      { n: 1, name: 'Must know', def: 'Foundational knowledge for most NET clinicians.' },
+      { n: 2, name: 'Should know', def: 'Broadly applicable evidence informing common decisions.' },
+      { n: 3, name: 'Good to know', def: 'Evidence relevant to specific clinical contexts.' },
+      { n: 4, name: 'Specialized knowledge', def: 'Uncommon or complex clinical scenarios.' },
+      { n: 5, name: 'Deep dive', def: 'Highly specific or rare clinical questions.' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

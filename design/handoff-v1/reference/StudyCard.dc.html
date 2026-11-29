@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#33677A;text-underline-offset:3px}a:hover{color:#1C1D21}
+a:focus-visible,button:focus-visible{outline:2px solid #33677A;outline-offset:3px}
+.share a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;color:#1C1D21;text-decoration:none;font-size:14px}
+.share a:hover{background:#F0EEE8}
+</style>
+</helmet>
+<article aria-labelledby="{{tid}}" style="box-sizing:border-box;width:100%;max-width:760px;background:#FAF9F6;color:#1C1D21;font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;padding:clamp(28px,5vw,56px) clamp(22px,5vw,60px) clamp(24px,4vw,40px)">
+<p style="margin:0 0 20px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6B6C73">Illustrative entry for design review</p>
+
+<dc-import name="StripeIndex" level="{{level}}" size="md" hint-size="180px,44px"></dc-import>
+
+<h2 id="{{tid}}" style="margin:14px 0 10px;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,32px);line-height:1.2;letter-spacing:-0.01em">{{title}}</h2>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#4A4B52">{{authors}} · <em>{{journal}}</em> · {{year}}</p>
+
+<ul aria-label="Tags" style="list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{tags}}" as="g" hint-placeholder-count="3">
+<li style="{{g.style}}"><span style="position:absolute;left:-9999px">{{g.kind}}: </span>{{g.label}}</li>
+</sc-for>
+</ul>
+
+<p style="margin:16px 0 0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px"><a href="{{doiUrl}}" target="_blank" rel="noopener" style="font-weight:600">Original publication ↗</a><span style="color:#6B6C73">{{vol}} · DOI {{doi}}</span><a href="{{pmUrl}}" target="_blank" rel="noopener">PMID {{pmid}}</a></p>
+
+<div style="border-top:1px solid #1C1D21;margin:28px 0 28px"></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px">
+<section>
+<h3 style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73">Question</h3>
+<p style="margin:0">{{question}}</p>
+</section>
+<section>
+<h3 style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73">Findings</h3>
+<p style="margin:0;font-variant-numeric:tabular-nums">{{findings}}</p>
+</section>
+</div>
+
+<section style="margin-top:36px">
+<h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:26px;line-height:1.1">So what?</h3>
+<sc-if value="{{annotated}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 190 18" aria-hidden="true" style="display:block;width:112px;height:11px;margin:4px 0 0 -3px" fill="none">
+<path d="M3,11 C38,4 96,3 186,7" stroke="#ECA72C" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M26,15 C72,10 120,10 158,12" stroke="#ECA72C" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+</sc-if>
+<p style="margin:10px 0 0;max-width:640px">{{sowhat}}</p>
+</section>
+
+<sc-if value="{{hasCaveats}}" hint-placeholder-val="{{ true }}">
+<section style="margin-top:32px;max-width:640px">
+<h3 style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73">Caveats</h3>
+<p style="margin:0;color:#4A4B52">{{caveats}}</p>
+</section>
+</sc-if>
+
+<footer style="margin-top:40px;padding-top:12px;border-top:1px solid #D9D6CE;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap">
+<p style="margin:0;font-size:13px;color:#6B6C73">Curated by <span style="color:#1C1D21">[Editor name]</span></p>
+<div style="position:relative">
+<button type="button" onClick="{{toggleShare}}" aria-expanded="{{shareExpanded}}" aria-haspopup="true" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:transparent;font:600 14px 'Inter',sans-serif;color:#33677A;cursor:pointer">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10V2.5M5 5.2L8 2.2l3 3M3.5 8.5v4.2c0 .5.4.8.8.8h7.4c.5 0 .8-.3.8-.8V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
+<sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}">
+<div class="share" role="menu" style="position:absolute;right:0;bottom:calc(100% + 6px);z-index:5;width:200px;padding:6px 0;background:#FFFFFF;border:1px solid #1C1D21;border-radius:2px">
+<a role="menuitem" href="{{mailUrl}}">Email</a>
+<a role="menuitem" href="{{xUrl}}" target="_blank" rel="noopener">X</a>
+<a role="menuitem" href="{{liUrl}}" target="_blank" rel="noopener">LinkedIn</a>
+<a role="menuitem" href="{{smsUrl}}">Message</a>
+<a role="menuitem" href="{{fbUrl}}" target="_blank" rel="noopener">Facebook</a>
+</div>
+</sc-if>
+</div>
+</footer>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"study":{"editor":"enum","options":["netter1","e2211"],"default":"netter1"},"variant":{"editor":"enum","options":["A","B"],"default":"A"},"$preview":{"width":880,"height":1250}}'>
+const STUDIES = {
+  netter1: {
+    level: 1, sites: ['Small bowel'], domains: ['Radionuclide therapy & theranostics'], types: ['Randomized controlled trial'],
+    title: 'Phase 3 trial of ¹⁷⁷Lu-Dotatate for midgut neuroendocrine tumors',
+    authors: 'Strosberg J, El-Haddad G, Wolin E, et al.', journal: 'N Engl J Med', year: 2017, vol: '376:125–135',
+    doi: '10.1056/NEJMoa1607427', pmid: '28076709',
+    question: 'Does ¹⁷⁷Lu-Dotatate improve progression-free survival over high-dose octreotide in progressive, SSTR-positive, well-differentiated midgut NETs after first-line somatostatin analogue? Phase 3 randomized trial, 229 patients.',
+    findings: '20-month PFS 65.2% vs 10.8% (¹⁷⁷Lu-Dotatate plus octreotide LAR 30 mg vs octreotide LAR 60 mg). Response 18% vs 3%. Grade 3–4 lymphopenia 9%; no early renal toxicity.',
+    sowhat: 'Established PRRT as the standard next step after SSA progression in SSTR-positive midgut NETs, and moved theranostics from salvage into sequencing decisions. Open questions remain on optimal timing relative to liver-directed therapy and surgery, and on long-term marrow and renal effects.',
+    caveats: 'Open-label design; the control arm used off-label high-dose octreotide; this report includes only an interim overall survival analysis.'
+  },
+  e2211: {
+    level: 3, sites: ['Pancreas'], domains: ['Systemic therapy'], types: ['Randomized controlled trial'],
+    title: 'Randomized study of temozolomide or temozolomide and capecitabine in patients with advanced pancreatic neuroendocrine tumors (ECOG-ACRIN E2211)',
+    authors: 'Kunz PL, Graham NT, Catalano PJ, et al.', journal: 'J Clin Oncol', year: 2023, vol: '41:1359–1369',
+    doi: '10.1200/JCO.22.01013', pmid: '36260828',
+    question: 'In advanced pancreatic NETs, does adding capecitabine to temozolomide improve progression-free survival? Randomized trial, 144 patients.',
+    findings: 'Median PFS 22.7 vs 14.4 months (HR 0.58) favoring capecitabine/temozolomide; median OS 58.7 vs 53.8 months, not significantly different. MGMT deficiency was associated with response.',
+    sowhat: 'Supports CAPTEM as the preferred alkylating regimen when cytoreduction or response is the goal in pancreatic NETs, and makes MGMT a candidate selection marker that still needs prospective validation before it should guide treatment.',
+    caveats: ''
+  }
+};
+const TAG = { site: ['Tumour site', '#C9E2D0'], domain: ['Clinical domain', '#E8DEEA'], type: ['Study design', '#DCE9EE'] };
+const tag = (k) => (label) => ({ label, kind: TAG[k][0], style: 'position:relative;padding:3px 10px;border-radius:6px;font-size:14px;line-height:1.5;color:#1C1D21;background:' + TAG[k][1] });
+class Component extends DCLogic {
+  state = { shareOpen: false };
+  renderVals() {
+    const key = this.props.study ?? 'netter1';
+    const s = STUDIES[key] || STUDIES.netter1;
+    const url = 'https://networth.example/study/' + key;
+    const text = s.title + ' — NET Worth';
+    return Object.assign({}, s, {
+      tid: 'study-' + key + '-' + (this.props.variant ?? 'A'),
+      tags: s.sites.map(tag('site')).concat(s.domains.map(tag('domain')), s.types.map(tag('type'))),
+      doiUrl: 'https://doi.org/' + s.doi,
+      pmUrl: 'https://pubmed.ncbi.nlm.nih.gov/' + s.pmid + '/',
+      hasCaveats: !!s.caveats,
+      annotated: (this.props.variant ?? 'A') === 'B',
+      shareOpen: this.state.shareOpen, shareExpanded: this.state.shareOpen ? 'true' : 'false',
+      toggleShare: () => this.setState({ shareOpen: !this.state.shareOpen }),
+      mailUrl: 'mailto:?subject=' + encodeURIComponent(text) + '&body=' + encodeURIComponent(url),
+      xUrl: 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url),
+      liUrl: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url),
+      smsUrl: 'sms:?&body=' + encodeURIComponent(text + ' ' + url),
+      fbUrl: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)
+    });
+  }
+}
+</script>
+</body>
+</html>

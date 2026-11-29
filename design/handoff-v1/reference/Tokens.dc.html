@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design tokens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap">
+<style>body{margin:0;background:#FAF9F6}</style>
+</helmet>
+<div style="width:1200px;min-height:1000px;box-sizing:border-box;background:#FAF9F6;padding:64px 72px;font-family:'Inter',system-ui,sans-serif;color:#1C1D21;font-size:14px;line-height:1.5">
+<p style="margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6B6C73">Version 1 · 29 November 2026</p>
+<h1 style="margin:0 0 40px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:52px;line-height:1.05">Design tokens</h1>
+
+<h2 style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73;border-top:1px solid #1C1D21;padding-top:12px">Colour · role · contrast on Warm White</h2>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 20px;margin-bottom:44px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="10">
+<div>
+<div style="{{c.sw}}"></div>
+<p style="margin:10px 0 0;font-weight:600">{{c.name}}</p>
+<p style="margin:0;font-variant-numeric:tabular-nums;color:#4A4B52">{{c.hex}} · {{c.cr}}</p>
+<p style="margin:2px 0 0;color:#6B6C73;font-size:13px">{{c.role}}</p>
+</div>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:56px">
+<section>
+<h2 style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73;border-top:1px solid #1C1D21;padding-top:12px">Type scale</h2>
+<p style="margin:0;font-family:'Newsreader',Georgia,serif;font-size:56px;line-height:1.05">Display 48–64</p>
+<p style="margin:12px 0 0;font-family:'Newsreader',Georgia,serif;font-size:34px">Section 34 · Newsreader</p>
+<p style="margin:10px 0 0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:44px;line-height:1">So what? 36–46 italic</p>
+<p style="margin:12px 0 0;font-family:'Newsreader',Georgia,serif;font-size:22px">So what? body 20–23 · Card title 26–33</p>
+<p style="margin:12px 0 0;font-size:16px">Body 16 · Inter, line height 1.6</p>
+<p style="margin:8px 0 0;font-size:13px;color:#4A4B52">Metadata 13–14 · Inter, tabular numerals for data</p>
+<p style="margin:8px 0 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73">Label 12 · Inter caps, tracked</p>
+</section>
+<section>
+<h2 style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B6C73;border-top:1px solid #1C1D21;padding-top:12px">Spacing · rules · shape</h2>
+<div style="display:flex;align-items:flex-end;gap:10px;margin-bottom:8px">
+<sc-for list="{{space}}" as="s" hint-placeholder-count="8">
+<div style="text-align:center"><div style="{{s.box}}"></div><p style="margin:4px 0 0;font-size:12px;color:#6B6C73">{{s.v}}</p></div>
+</sc-for>
+</div>
+<ul style="margin:16px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:#4A4B52">
+<li>Section rule 1px Carbon; item rule 1px #D9D6CE.</li>
+<li>Radius: 10px browse cards, 6px tags, 2px tooltip and menus, 0 elsewhere.</li>
+<li>No shadows, gradients or tinted callouts. Colour fills only on browse cards and taxonomy tags.</li>
+<li>Focus: 2px Cerulean-ink outline, 3px offset.</li>
+</ul>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1000}}'>
+const sw = (hex, border) => 'height:56px;background:' + hex + (border ? ';box-shadow:inset 0 0 0 1px #D9D6CE' : '');
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      colors: [
+        { name: 'Carbon Black', hex: '#1C1D21', cr: '16:1', role: 'Text, rules, Stripe Index', sw: sw('#1C1D21') },
+        { name: 'Ink 2', hex: '#4A4B52', cr: '8.2:1', role: 'Secondary text', sw: sw('#4A4B52') },
+        { name: 'Ink 3', hex: '#6B6C73', cr: '5.0:1', role: 'Labels, metadata', sw: sw('#6B6C73') },
+        { name: 'Rule', hex: '#D9D6CE', cr: 'decorative', role: 'Item dividers', sw: sw('#D9D6CE') },
+        { name: 'Warm White', hex: '#FAF9F6', cr: 'surface', role: 'Page and card surface', sw: sw('#FAF9F6', true) },
+        { name: 'Cerulean ink', hex: '#33677A', cr: '5.9:1', role: 'Links, actions, focus', sw: sw('#33677A') },
+        { name: 'Cerulean', hex: '#40798C', cr: '4.6:1', role: 'Study design card (white text); tag tint #DCE9EE', sw: sw('#40798C') },
+        { name: 'Honey Bronze', hex: '#ECA72C', cr: '2.0:1', role: 'Hand-drawn accents; dark text on it', sw: sw('#ECA72C') },
+        { name: 'Dusty Mauve', hex: '#A288A6', cr: '3.0:1', role: 'Clinical domain card; tag tint #E8DEEA', sw: sw('#A288A6') },
+        { name: 'Celadon', hex: '#B9D8C2', cr: 'surface', role: 'Tumour site card; tag tint #C9E2D0', sw: sw('#B9D8C2') }
+      ],
+      space: [4, 8, 12, 16, 24, 32, 48, 64].map((v) => ({ v, box: 'width:' + Math.min(v, 48) + 'px;height:' + v + 'px;background:#1C1D21' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

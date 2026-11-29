@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study card — variants</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap">
+<style>body{margin:0;background:#FFFFFF}</style>
+</helmet>
+<div style="width:1840px;min-height:1500px;box-sizing:border-box;background:#FFFFFF;padding:64px 80px;font-family:'Inter',system-ui,sans-serif;color:#1C1D21;display:flex;gap:80px;align-items:flex-start">
+<div style="flex:0 0 760px">
+<p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6B6C73">Variant A</p>
+<p style="margin:0 0 24px;font-family:'Newsreader',Georgia,serif;font-size:22px">Typography only — <em>So what?</em> marked by its italic serif heading; body at the same size as the rest.</p>
+<dc-import name="StudyCard" study="netter1" variant="A" hint-size="760px,1250px"></dc-import>
+</div>
+<div style="flex:0 0 760px">
+<p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6B6C73">Variant B</p>
+<p style="margin:0 0 24px;font-family:'Newsreader',Georgia,serif;font-size:22px">Adds one hand-drawn honey-bronze underline under <em>So what?</em> — subject to approval.</p>
+<dc-import name="StudyCard" study="netter1" variant="B" hint-size="760px,1270px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

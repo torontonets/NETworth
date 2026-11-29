@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NET Worth — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#33677A;text-underline-offset:3px}a:hover{color:#1C1D21}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #33677A;outline-offset:3px}
+.toc a{color:#1C1D21;text-decoration:none}.toc a:hover{color:#33677A;text-decoration:underline}
+@media (max-width:760px){.px{padding-left:20px!important;padding-right:20px!important}.hide-sm{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#FAF9F6;color:#1C1D21;font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55">
+
+<header class="px" style="max-width:1280px;margin:0 auto;padding:28px 48px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid #1C1D21">
+<a href="#top" aria-label="NET Worth home" style="display:block;line-height:0"><img src="/_blob/d3c989f0cd3fe7bd1c5bbc26f7ba46ec" alt="NET Worth — Evidence worth knowing in neuroendocrine oncology." style="height:72px;width:auto;display:block"></a>
+<nav aria-label="Main" style="display:flex;gap:28px;flex-wrap:wrap;font-size:14px;font-weight:500;padding-bottom:6px">
+<a href="#browse" style="color:#1C1D21;text-decoration:none">Browse</a>
+<a href="#stripe" style="color:#1C1D21;text-decoration:none">Stripe Index</a>
+<a href="#about" style="color:#1C1D21;text-decoration:none">About</a>
+</nav>
+</header>
+
+
+<main id="top">
+<section class="px" style="max-width:1280px;margin:0 auto;padding:72px 48px 80px;display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-end">
+<div style="flex:7 1 560px;min-width:0">
+<h1 style="margin:0"><img src="/_blob/d3c989f0cd3fe7bd1c5bbc26f7ba46ec" alt="NET Worth — Evidence worth knowing in neuroendocrine oncology." style="display:block;width:100%;max-width:680px;height:auto"></h1>
+<p style="margin:28px 0 40px;max-width:600px;font-size:18px;line-height:1.6;color:#4A4B52">A repository of the key studies to know in neuroendocrine oncology, curated to support the care of patients with neuroendocrine neoplasms.</p>
+<form role="search" onSubmit="{{onSearch}}" style="max-width:620px">
+<label for="q" style="display:block;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6B6C73;margin-bottom:8px">Search the repository</label>
+<div style="display:flex;align-items:flex-end;gap:16px;border-bottom:2px solid #1C1D21">
+<input id="q" type="search" placeholder="Trial name, drug, author or topic" style="flex:1;min-width:0;height:52px;border:0;background:transparent;font-family:'Newsreader',Georgia,serif;font-size:24px;color:#1C1D21;padding:0;outline-offset:6px">
+<button type="submit" style="height:52px;border:0;background:transparent;font:600 15px 'Inter',sans-serif;color:#33677A;cursor:pointer;padding:0 2px">Search →</button>
+</div>
+<p style="margin:12px 0 0;font-size:14px;color:#6B6C73">Or <a href="#browse">browse by domain, primary site or study type</a>.</p>
+</form>
+</div>
+<figure aria-hidden="true" style="flex:4 1 300px;min-width:0;max-width:440px;margin:0">
+<svg viewBox="0 0 520 300" style="width:100%;height:auto;display:block" fill="none">
+<path d="M8,258 C58,252 74,196 92,132 C102,96 116,82 120,112 C125,160 113,232 130,252 C143,266 152,204 152,142 C152,98 166,72 174,106 C182,152 172,232 188,254 C200,268 212,192 210,132 C208,92 224,66 232,100 C242,142 230,230 248,254 C260,268 272,196 270,136 C268,98 284,76 292,106 C302,152 290,228 308,252 C334,284 430,272 506,236" stroke="#1C1D21" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="506" cy="236" r="5" fill="#ECA72C"></circle>
+</svg>
+</figure>
+</section>
+
+<section id="browse" class="px" style="max-width:1280px;margin:0 auto;padding:0 48px 88px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #1C1D21;padding-top:16px;margin-bottom:28px">
+<h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:34px">Browse</h2>
+<span style="font-size:13px;color:#6B6C73">A study appears under every site, domain and design that applies.</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div>
+<button type="button" onClick="{{g.toggle}}" aria-expanded="{{g.expanded}}" aria-controls="{{g.listId}}" style="{{g.cardStyle}}">
+<sc-if value="{{g.isSite}}" hint-placeholder-val="{{ true }}"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 11V7a2 2 0 012-2h4M21 5h4a2 2 0 012 2v4M27 21v4a2 2 0 01-2 2h-4M11 27H7a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></sc-if>
+<sc-if value="{{g.isDomain}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M9 18l4-4 4 5 3-6 3 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+<sc-if value="{{g.isType}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 9c-2.5-2-6-2.6-10-2v17c4-.6 7.5 0 10 2 2.5-2 6-2.6 10-2V7c-4-.6-7.5 0-10 2zM16 9v17" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></sc-if>
+<span style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:36px;font-size:24px;font-weight:500;line-height:1.2">{{g.title}}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="{{g.chev}}"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span style="display:block;margin-top:14px;font-size:17px;line-height:1.4">{{g.sub}}</span>
+</button>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{ false }}">
+<ul id="{{g.listId}}" style="list-style:none;margin:8px 0 0;padding:4px 0;border-top:1px solid #1C1D21">
+<sc-for list="{{g.items}}" as="o" hint-placeholder-count="5">
+<li style="border-bottom:1px solid #D9D6CE"><a href="#browse" style="display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:4px 2px;font-family:'Newsreader',Georgia,serif;font-size:19px;color:#1C1D21;text-decoration:none">{{o}}<span aria-hidden="true" style="color:#33677A;font-family:'Inter',sans-serif;font-size:15px">→</span></a></li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="px" style="max-width:1280px;margin:0 auto;padding:0 48px 88px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #1C1D21;padding-top:16px;margin-bottom:8px">
+<h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:34px">Recently added</h2>
+<a href="#browse" style="font-size:14px;font-weight:500">All studies →</a>
+</div>
+<p style="margin:0 0 16px;font-size:13px;color:#6B6C73">Newest first. Illustrative entries for design review; dates added are placeholders.</p>
+<ol style="list-style:none;margin:0;padding:0">
+<sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+<li style="display:flex;flex-wrap:wrap;gap:6px 32px;padding:22px 0;border-bottom:1px solid #D9D6CE;align-items:baseline">
+<p style="flex:0 0 120px;margin:0;font-size:13px;font-weight:600;letter-spacing:0.04em;color:#6B6C73;font-variant-numeric:tabular-nums">{{r.added}}</p>
+<div style="flex:1 1 520px;min-width:0">
+<a href="CardVariants.dc.html" style="font-family:'Newsreader',Georgia,serif;font-size:23px;line-height:1.3;color:#1C1D21;text-decoration:none">{{r.title}}</a>
+<p style="margin:6px 0 0;font-size:14px;color:#6B6C73">{{r.cite}} · {{r.tags}}</p>
+</div>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section id="stripe" class="px" style="max-width:1280px;margin:0 auto;padding:0 48px 96px">
+<div style="border-top:1px solid #1C1D21;padding-top:16px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-start">
+<div style="flex:1 1 340px;min-width:0;max-width:440px">
+<h2 style="margin:0 0 16px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:34px">Zebra Stripe Index</h2>
+<p style="margin:0 0 12px;font-family:'Newsreader',Georgia,serif;font-size:26px;line-height:1.25">Every stripe tells a different story.</p>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#4A4B52">From the evidence everyone should know to the nuances that make neuroendocrine oncology so heterogeneous.</p>
+</div>
+<ol style="flex:1 1 520px;min-width:0;list-style:none;margin:0;padding:0">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="5">
+<li style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid #D9D6CE">
+<dc-import name="StripeIndex" level="{{l.n}}" size="md" show-label="{{ false }}" hint-size="80px,44px"></dc-import>
+<div><p style="margin:0;font-size:19px;font-weight:600">{{l.name}}</p><p style="margin:4px 0 0;font-size:16px;line-height:1.5;color:#4A4B52">{{l.def}}</p></div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+</main>
+
+<footer id="about" class="px" style="max-width:1280px;margin:0 auto;padding:32px 48px 56px;border-top:1px solid #1C1D21;display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between;font-size:14px;color:#4A4B52">
+<p style="margin:0;max-width:560px">Curated by an independent editorial team of NET clinicians. For education; not a substitute for clinical judgment.</p>
+<nav aria-label="Footer" style="display:flex;gap:24px;flex-wrap:wrap"><a href="#about">About</a><a href="#about">Methodology</a><a href="#about">Disclosures</a><a href="#about">Contact</a><a href="#about">Add to home screen</a></nav>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  state = { open: null };
+  renderVals() {
+    const G = [
+      { id: 'site', title: 'By tumour site', sub: 'Disease-specific evidence', bg: '#B9D8C2', fg: '#1C1D21',
+        items: ['Small bowel', 'Pancreas', 'Other gastrointestinal', 'Lung', 'Other'] },
+      { id: 'domain', title: 'By clinical domain', sub: 'Clinical questions and management', bg: '#A288A6', fg: '#1C1D21',
+        items: ['Epidemiology & natural history', 'Biology, pathology & molecular profiling', 'Surgery & perioperative care', 'Systemic therapy', 'Radionuclide therapy & theranostics', 'Liver-directed & locoregional therapies', 'Survivorship', 'Endocrine syndrome and management', 'Healthcare delivery'] },
+      { id: 'type', title: 'By study design', sub: 'Research methodology', bg: '#40798C', fg: '#FFFFFF',
+        items: ['Randomized controlled trial', 'Observational study', 'Meta-analysis / review', 'Guidelines / guidance', 'Translational research', 'Other'] }
+    ];
+    return {
+      groups: G.map((g) => {
+        const open = this.state.open === g.id;
+        return Object.assign({}, g, {
+          open, expanded: open ? 'true' : 'false', listId: 'browse-' + g.id,
+          isSite: g.id === 'site', isDomain: g.id === 'domain', isType: g.id === 'type',
+          cardStyle: 'display:block;width:100%;min-height:168px;box-sizing:border-box;padding:22px 24px;border:0;border-radius:10px;text-align:left;cursor:pointer;font-family:Inter,system-ui,sans-serif;background:' + g.bg + ';color:' + g.fg,
+          chev: 'flex:none;transition:transform .15s;transform:rotate(' + (open ? '180' : '0') + 'deg)',
+          toggle: () => this.setState({ open: open ? null : g.id })
+        });
+      }),
+      recent: [
+        { added: '[Date added]', title: 'Phase 3 trial of cabozantinib to treat advanced neuroendocrine tumors', cite: 'Chan JA, et al. N Engl J Med. 2025;392:653–665', tags: 'Systemic therapy · Randomized controlled trial' },
+        { added: '[Date added]', title: 'Randomized study of temozolomide or temozolomide and capecitabine in advanced pancreatic neuroendocrine tumors (ECOG-ACRIN E2211)', cite: 'Kunz PL, et al. J Clin Oncol. 2023;41:1359–1369', tags: 'Pancreas · Systemic therapy · Randomized controlled trial' },
+        { added: '[Date added]', title: 'Overview of the 2022 WHO classification of neuroendocrine neoplasms', cite: 'Rindi G, et al. Endocr Pathol. 2022;33:115–154', tags: 'Biology, pathology & molecular profiling · Meta-analysis / review' },
+        { added: '[Date added]', title: 'Phase 3 trial of 177Lu-Dotatate for midgut neuroendocrine tumors', cite: 'Strosberg J, et al. N Engl J Med. 2017;376:125–135', tags: 'Small bowel · Radionuclide therapy & theranostics · Randomized controlled trial' }
+      ],
+      levels: [
+        { n: 1, name: 'Must know', def: 'Foundational knowledge for most NET clinicians.' },
+        { n: 2, name: 'Should know', def: 'Broadly applicable evidence informing common decisions.' },
+        { n: 3, name: 'Good to know', def: 'Evidence relevant to specific clinical contexts.' },
+        { n: 4, name: 'Specialized knowledge', def: 'Uncommon or complex clinical scenarios.' },
+        { n: 5, name: 'Deep dive', def: 'Highly specific or rare clinical questions.' }
+      ],
+      onSearch: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

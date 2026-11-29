@@ -4,7 +4,7 @@
 
 NET Worth is an independent, international, expert-curated evidence repository for healthcare professionals in neuroendocrine oncology. Each study card gives a short question, findings and a "So what?" interpretation written by an invited editor and approved by a project lead (Julie Hallet or Thor).
 
-Project status: **Milestone 1 complete (29 Nov 2026).** Next: Milestone 2, environments and accounts. The site is a placeholder showing the logo only.
+Project status: **Milestone 2 (environments and accounts) awaiting sign-off.** The site is a placeholder showing the logo only.
 
 Live site: https://torontonets.github.io/NETworth/ (published automatically from `main` by `.github/workflows/deploy.yml`).
 

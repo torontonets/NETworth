@@ -5,11 +5,11 @@ Only these accounts are needed. Do not create Vercel, Supabase or Cloudflare acc
 | Service | Needed for | When | Cost | Status |
 |---|---|---|---|---|
 | GitHub (`torontonets` organization) | Code, docs, hosting (Pages), automation | Now | $0 | Done |
-| Google account for NET Worth | Owns the editor Form, queue Sheet and Apps Script | Milestone 2 | $0 | To do (Q2: dedicated account recommended) |
-| GoatCounter | Website analytics | Milestone 7 | $0 (non-commercial) | Later |
+| Google account (Julie's personal) | Owns the editor Form, queue Sheets and Apps Script | Milestone 2 | $0 | Done: Drive folder `NET Worth/` with TEST and LIVE queues |
+| GoatCounter (Julie's existing account) | Website analytics | Milestone 7 | $0 (non-commercial) | Account exists; site added in Milestone 7 |
 | Domain registrar | Custom domain | Before wide public sharing | ≈ US$10–20/year | Later (Q3) |
 
-## Creating the NET Worth Google account (Milestone 2)
+## Creating a dedicated NET Worth Google account (not used for now; for a future handover)
 
 Why a separate account: the Form, Sheet and scripts belong to NET Worth rather than to one person's inbox, and can be handed over by sharing one login with a successor.
 

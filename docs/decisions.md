@@ -23,3 +23,6 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-29 | Page background pure white (#FFFFFF) instead of Warm White (#FAF9F6) from design v1 | Julie | Project thread |
 | 2026-11-29 | Site uses the approved transparent logo derivative (`networth-logo-master-transparent.png`). It suits white and light backgrounds; a version for dark backgrounds needs a designer-made, approved derivative (Q25) | Julie | Project thread |
 | 2026-11-29 | Milestone 1 signed off (see `milestones/milestone-1.md`). Milestone 2 starts only on Julie's go-ahead | Julie | Project thread |
+| 2026-11-29 | Julie's personal Google account owns the editorial Form, Sheets and scripts (Q2); transfer at handover | Julie | Project thread |
+| 2026-11-29 | No second owner (Thor) on GitHub or Google for now (Q4) | Julie | Project thread |
+| 2026-11-29 | `main` protected by ruleset: pull request + passing `build` check, 0 approvals | Julie | Milestone 2 |

@@ -1,0 +1,34 @@
+:root {
+  --nw-carbon: #1C1D21;
+  --nw-ink-2: #4A4B52;
+  --nw-ink-3: #6B6C73;
+  --nw-rule: #D9D6CE;
+  --nw-warm-white: #FAF9F6;
+  --nw-white: #FFFFFF;
+  --nw-cerulean: #40798C;
+  --nw-cerulean-ink: #33677A;
+  --nw-honey-bronze: #ECA72C;
+  --nw-dusty-mauve: #A288A6;
+  --nw-celadon: #B9D8C2;
+  --nw-tag-site: #C9E2D0;
+  --nw-tag-domain: #E8DEEA;
+  --nw-tag-design: #DCE9EE;
+  --nw-tooltip-bg: #1C1D21;
+  --nw-tooltip-fg: #FAF9F6;
+  --nw-menu-hover: #F0EEE8;
+  --nw-font-serif: 'Newsreader', Georgia, serif;
+  --nw-font-sans: 'Inter', system-ui, sans-serif;
+  --nw-space-4: 4px;
+  --nw-space-8: 8px;
+  --nw-space-12: 12px;
+  --nw-space-16: 16px;
+  --nw-space-24: 24px;
+  --nw-space-32: 32px;
+  --nw-space-48: 48px;
+  --nw-space-64: 64px;
+  --nw-radius-card: 10px;
+  --nw-radius-tag: 6px;
+  --nw-radius-tooltip: 2px;
+  --nw-rule-section: 1px solid #1C1D21;
+  --nw-rule-item: 1px solid #D9D6CE;
+}

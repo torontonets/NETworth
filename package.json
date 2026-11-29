@@ -1,0 +1,14 @@
+{
+  "name": "networth",
+  "private": true,
+  "type": "module",
+  "description": "NET Worth: evidence worth knowing in neuroendocrine oncology",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  }
+}

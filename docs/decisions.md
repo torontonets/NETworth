@@ -22,3 +22,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-29 | Lean architecture adopted: Astro + TypeScript, GitHub Pages, studies as JSON in GitHub, Google Forms/Sheets/Apps Script, GoatCounter. Next.js, Vercel and Supabase not used in Phase 1 | Julie | `05-architecture-review.md`, ADRs 0001–0007 |
 | 2026-11-29 | Page background pure white (#FFFFFF) instead of Warm White (#FAF9F6) from design v1 | Julie | Project thread |
 | 2026-11-29 | Site uses the approved transparent logo derivative (`networth-logo-master-transparent.png`). It suits white and light backgrounds; a version for dark backgrounds needs a designer-made, approved derivative (Q25) | Julie | Project thread |
+| 2026-11-29 | Milestone 1 signed off (see `milestones/milestone-1.md`). Milestone 2 starts only on Julie's go-ahead | Julie | Project thread |

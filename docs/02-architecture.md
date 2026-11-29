@@ -1,6 +1,6 @@
 # 02 · Recommended architecture
 
-Status: recommendation for Julie's approval · 29 November 2026
+Status: **accepted** 29 November 2026 · Decision records: [`adr/`](adr/) · Comparison with Next.js/Vercel/Supabase: [`05-architecture-review.md`](05-architecture-review.md)
 
 ## In one paragraph
 
@@ -37,7 +37,7 @@ Editors submit through a Google Form. Submissions land in a private Google Sheet
 | Need (from the brief) | Recommendation | Plain-language note |
 |---|---|---|
 | Version control, source of truth | GitHub, `torontonets/NETworth`, public (from 29 Nov 2026) | Drafts, editor details and secrets are never stored here |
-| Website framework | **Astro** (with plain HTML/CSS and minimal JavaScript) | Builds ordinary web pages from templates and data. Widely used for content sites, so easy to hand over |
+| Website framework | **Astro** with TypeScript (plain HTML/CSS and minimal JavaScript) | Builds ordinary web pages from templates and data. Widely used for content sites, so easy to hand over |
 | Public hosting (production) | **GitHub Pages** (Julie's choice, 29 Nov 2026), built and published by GitHub Actions | Rebuilds automatically when `main` changes. Serving a site from a *private* repo needs a paid GitHub plan; see "Private repository and GitHub Pages" below |
 | Development and testing environment | An automatic build-and-test check on every pull request (and a local preview for developers) + a separate **test copy** of the Form and Sheet | GitHub Pages has one live site per repository and no per-change preview addresses, so changes are tested on your computer before merging. Test submissions never touch the real queue |
 | Day-to-day workflow | Entirely in the web browser on github.com (Julie's choice, 29 Nov 2026) | Review and merge pull requests online; the live site updates within minutes. Developers can still run the site locally with Node.js |

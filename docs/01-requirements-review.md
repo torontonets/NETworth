@@ -69,6 +69,7 @@ Grouped by the milestone that needs the answer. I will ask these one at a time a
 - **Q7.** Permanent URL format for a study, e.g. `networth.org/studies/NW-0001` or `…/studies/NW-0001-everolimus-radiant-4`. Once published, this cannot change.
 - **Q8.** Citation style for the "full citation" (e.g., Vancouver/NLM or AMA) and how many authors to show on the card before "et al."
 - **Q9.** "Study type" or "Study design" as the public label (I-3); "tumour" or "tumor" (I-5).
+- **Q10a.** Page background is now pure white (Julie, 29 Nov). Should study cards and other surfaces also be white, or keep Warm White (#FAF9F6) from design v1?
 - **Q10.** Dark mode at launch, or light only until dark tokens are approved? (Design brief asks for dark variants; handoff lists them as open.)
 
 ### Needed before Milestone 4 (browse, search, filters)

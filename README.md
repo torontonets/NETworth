@@ -27,6 +27,9 @@ Then open http://localhost:4321/NETworth/ .
 | [docs/02-architecture.md](docs/02-architecture.md) | Recommended technical design, costs, security, backups |
 | [docs/03-implementation-plan.md](docs/03-implementation-plan.md) | Staged milestones and acceptance tests |
 | [docs/04-milestone-1-guide.md](docs/04-milestone-1-guide.md) | Step-by-step setup of the repository and local environment |
+| [docs/05-architecture-review.md](docs/05-architecture-review.md) | Why the lean stack, not Next.js + Vercel + Supabase |
+| [docs/06-accounts-and-services.md](docs/06-accounts-and-services.md) | The only accounts needed, and where secrets live |
+| [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/decisions.md](docs/decisions.md) | Log of decisions made and by whom |
 | [design/handoff-v1/](design/handoff-v1/) | Approved design v1: tokens, logo, Stripe Index glyphs, prototypes |
 

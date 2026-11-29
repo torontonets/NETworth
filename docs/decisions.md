@@ -17,6 +17,8 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-29 | Host the public site on GitHub Pages (keep everything on GitHub) rather than Cloudflare Pages | Julie | Project thread |
 | 2026-11-29 | Start on `torontonets.github.io/NETworth`; add a custom domain later | Julie | Project thread |
 | 2026-11-29 | Make the repository public (no GitHub Team cost; drafts and secrets never stored in it) | Julie | Project thread |
-| — | Rest of architecture (Astro + Google Sheets/Apps Script + JSON in GitHub) | *Pending Julie's approval* | `02-architecture.md` |
 | 2026-11-29 | Keep the Editors' Guide and Claude Code/Design briefs out of the public repo (private project files only); design handoff package (tokens, logo, glyphs, prototypes) stays in the repo | Julie | Project thread |
 | 2026-11-29 | Work online only (github.com in the browser); no local install for Julie. Site published to GitHub Pages by GitHub Actions on every merge to `main` | Julie | Project thread |
+| 2026-11-29 | Lean architecture adopted: Astro + TypeScript, GitHub Pages, studies as JSON in GitHub, Google Forms/Sheets/Apps Script, GoatCounter. Next.js, Vercel and Supabase not used in Phase 1 | Julie | `05-architecture-review.md`, ADRs 0001–0007 |
+| 2026-11-29 | Page background pure white (#FFFFFF) instead of Warm White (#FAF9F6) from design v1 | Julie | Project thread |
+| 2026-11-29 | Site uses the approved transparent logo derivative (`networth-logo-master-transparent.png`). It suits white and light backgrounds; a version for dark backgrounds needs a designer-made, approved derivative (Q25) | Julie | Project thread |

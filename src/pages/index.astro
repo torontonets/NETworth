@@ -30,11 +30,12 @@ const recent = studies.slice(0, 6);
         <p class="hint">Or <a href="#browse">browse by domain, primary site or study type</a>.</p>
       </form>
     </div>
-    <figure class="ink" aria-hidden="true">
-      <svg viewBox="0 0 520 300" fill="none">
-        <path d="M8,258 C58,252 74,196 92,132 C102,96 116,82 120,112 C125,160 113,232 130,252 C143,266 152,204 152,142 C152,98 166,72 174,106 C182,152 172,232 188,254 C200,268 212,192 210,132 C208,92 224,66 232,100 C242,142 230,230 248,254 C260,268 272,196 270,136 C268,98 284,76 292,106 C302,152 290,228 308,252 C334,284 430,272 506,236" stroke="#1C1D21" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="506" cy="236" r="5" fill="#ECA72C" />
-      </svg>
+    <figure class="ink">
+      <picture>
+        <source type="image/webp" srcset={`${base}/images/homepage-illustration-640.webp 640w, ${base}/images/homepage-illustration-1100.webp 1100w`} sizes="(max-width: 760px) 100vw, 520px" />
+        <img src={`${base}/images/homepage-illustration-1100.png`} width="1100" height="562" loading="eager" decoding="async"
+          alt="Illustration: four clinicians, three in white coats and one in surgical scrubs, gather around a laptop showing a list of studies with Stripe Index marks; one points at the screen." />
+      </picture>
     </figure>
   </section>
 
@@ -108,7 +109,7 @@ const recent = studies.slice(0, 6);
 </Base>
 
 <style>
-  .hero { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-end; padding-top: 72px; padding-bottom: 80px; }
+  .hero { display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
   .hero-text { flex: 7 1 560px; min-width: 0; }
   h1 { margin: 0; line-height: 0; }
   h1 img { display: block; width: 100%; max-width: 680px; height: auto; }
@@ -123,8 +124,8 @@ const recent = studies.slice(0, 6);
   .field input::placeholder { color: var(--nw-ink-3); }
   .field button { height: 52px; border: 0; background: transparent; padding: 0 2px; font: 600 15px var(--nw-font-sans); color: var(--nw-cerulean-ink); cursor: pointer; }
   .hint { margin: 12px 0 0; font-size: 14px; color: var(--nw-ink-3); }
-  .ink { flex: 4 1 300px; min-width: 0; max-width: 440px; margin: 0; }
-  .ink svg { width: 100%; height: auto; display: block; }
+  .ink { flex: 5 1 340px; min-width: 0; max-width: 520px; margin: 0; }
+  .ink img { width: 100%; height: auto; display: block; }
 
   .block { padding-bottom: 88px; }
   .aside, .note { font-size: 13px; color: var(--nw-ink-3); }
@@ -174,7 +175,7 @@ const recent = studies.slice(0, 6);
   @media (max-width: 760px) {
     .hero { padding-top: 40px; padding-bottom: 56px; }
     .field input { font-size: 18px; }
-    .ink { max-width: 320px; }
+    .ink { max-width: 480px; }
     .block { padding-bottom: 64px; }
     .section-head h2, .stripe-intro h2 { font-size: 30px; }
     .rtitle { font-size: 21px; }

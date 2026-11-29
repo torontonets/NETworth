@@ -12,10 +12,14 @@ Status: design preview awaiting Julie's review · 29 November 2026. Not to be me
 - Data contract in code: controlled vocabularies with stable IDs (`src/data/taxonomy.ts`), validation of tags, Stripe level and word limits at build time (`src/lib/studies.ts`); an invalid record stops the build
 - Four sample records (`src/data/studies/sample-*.json`), flagged `"sample": true` and labelled on screen. Bibliographic metadata verified against PubMed on 29 Nov 2026; narrative text is illustrative and not editorially reviewed
 
+## Changes after review (29 Nov 2026)
+
+- Q6 decided: card titles stay in Newsreader
+- Homepage: the line doodle beside the hero is replaced by Julie's illustration of clinicians around a laptop (`public/images/homepage-illustration-*`, WebP at 640 and 1100 px with a PNG fallback, descriptive alt text). The illustration contains a hand-drawn rendering of the logo; it is used as supplied, as an illustration, and is not a logo derivative
+
 ## Open for Julie's decision
 
 - Q5 Stripe Index wording: design v1 wording used
-- Q6 Card title typeface: Newsreader used (design v1 default)
 - Q10a Card surface: white, matching the page
 - Stripe Index position on the card: top-left above the title (design v1 handoff) vs top right (design brief)
 - I-2 Share options: WhatsApp and Bluesky not yet in the menu

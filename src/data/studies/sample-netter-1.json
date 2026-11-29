@@ -1,0 +1,23 @@
+{
+  "study_id": "sample-netter-1",
+  "sample": true,
+  "title": "Phase 3 trial of ¹⁷⁷Lu-Dotatate for midgut neuroendocrine tumors",
+  "authors": ["Strosberg J", "El-Haddad G", "Wolin E", "Hendifar A"],
+  "journal": "N Engl J Med",
+  "year": 2017,
+  "volume_pages": "376(2):125–135",
+  "doi": "10.1056/NEJMoa1607427",
+  "pmid": "28076709",
+  "publication_url": null,
+  "primary_tumour_sites": ["small-bowel"],
+  "clinical_domains": ["radionuclide"],
+  "study_types": ["rct"],
+  "stripe_index": 1,
+  "question": "Does ¹⁷⁷Lu-Dotatate improve progression-free survival over high-dose octreotide in progressive, SSTR-positive, well-differentiated midgut NETs after first-line somatostatin analogue? Phase 3 randomized trial, 229 patients.",
+  "findings": "20-month PFS 65.2% vs 10.8% (¹⁷⁷Lu-Dotatate plus octreotide LAR 30 mg vs octreotide LAR 60 mg). Response 18% vs 3%. Grade 3–4 lymphopenia 9%; no early renal toxicity.",
+  "so_what": "Established PRRT as the standard next step after SSA progression in SSTR-positive midgut NETs, and moved theranostics from salvage into sequencing decisions. Open questions remain on optimal timing relative to liver-directed therapy and surgery, and on long-term marrow and renal effects.",
+  "caveats": "Open-label design; the control arm used off-label high-dose octreotide; this report includes only an interim overall survival analysis.",
+  "curated_by": "[Editor name]",
+  "published_at": "2026-11-12",
+  "version": 1
+}

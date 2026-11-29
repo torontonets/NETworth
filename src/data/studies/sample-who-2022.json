@@ -1,0 +1,38 @@
+{
+  "study_id": "sample-who-2022",
+  "sample": true,
+  "title": "Overview of the 2022 WHO classification of neuroendocrine neoplasms",
+  "authors": [
+    "Rindi G",
+    "Mete O",
+    "Uccella S",
+    "Basturk O"
+  ],
+  "journal": "Endocr Pathol",
+  "year": 2022,
+  "volume_pages": "33(1):115–154",
+  "doi": "10.1007/s12022-022-09708-2",
+  "pmid": "35294740",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi",
+    "lung",
+    "other"
+  ],
+  "clinical_domains": [
+    "biology-pathology"
+  ],
+  "study_types": [
+    "meta-review"
+  ],
+  "stripe_index": 1,
+  "question": "How does the 2022 WHO classification define and name neuroendocrine neoplasms across body sites?",
+  "findings": "Distinguishes well-differentiated NETs (graded G1–G3, Ki67-based) from poorly differentiated NECs; clarifies MiNEN and amphicrine tumors, and biomarkers separating G3 NETs from NECs.",
+  "so_what": "The shared vocabulary for pathology reports, trial eligibility and multidisciplinary discussion. Clinicians should check which edition a study used before comparing grades or outcomes across publications.",
+  "caveats": null,
+  "curated_by": "[Editor name]",
+  "published_at": "2026-10-29",
+  "version": 1
+}

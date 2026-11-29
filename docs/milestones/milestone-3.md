@@ -1,0 +1,23 @@
+# Milestone 3 · Homepage, study card and Stripe Index
+
+Status: design preview awaiting Julie's review · 29 November 2026. Not to be merged (merging publishes) until approved.
+
+## Built
+
+- Design system from `design/handoff-v1/tokens.css`; white page background (Julie's decision)
+- Homepage: header, hero with approved transparent logo, search field (search itself arrives in Milestone 4), browse cards (one open at a time), recently added, Zebra Stripe Index, footer
+- Study card and permanent study pages (`/studies/<id>/`), variant A ("So what?" by typography only)
+- Stripe Index component: 1–5 hand-drawn strokes from the handoff; button with explanation on hover, keyboard focus and tap; Escape closes
+- Share menu (Email, X, LinkedIn, Message, Facebook) per design v1
+- Data contract in code: controlled vocabularies with stable IDs (`src/data/taxonomy.ts`), validation of tags, Stripe level and word limits at build time (`src/lib/studies.ts`); an invalid record stops the build
+- Four sample records (`src/data/studies/sample-*.json`), flagged `"sample": true` and labelled on screen. Bibliographic metadata verified against PubMed on 29 Nov 2026; narrative text is illustrative and not editorially reviewed
+
+## Open for Julie's decision
+
+- Q5 Stripe Index wording: design v1 wording used
+- Q6 Card title typeface: Newsreader used (design v1 default)
+- Q10a Card surface: white, matching the page
+- Stripe Index position on the card: top-left above the title (design v1 handoff) vs top right (design brief)
+- I-2 Share options: WhatsApp and Bluesky not yet in the menu
+- I-3 Label "study design" (browse card, tags) vs "study type" (taxonomy)
+- Browse links and "All studies" point back to the homepage until Milestone 4

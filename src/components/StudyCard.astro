@@ -1,0 +1,81 @@
+---
+// Study card per design handoff v1 §2 (variant A: typography only).
+import StripeIndex from './StripeIndex.astro';
+import Tags from './Tags.astro';
+import ShareMenu from './ShareMenu.astro';
+import { type Study, shortAuthors, sourceUrl } from '../lib/studies';
+interface Props { study: Study; permalink: string; headingLevel?: 1 | 2; }
+const { study: s, permalink, headingLevel = 1 } = Astro.props;
+const H = headingLevel === 1 ? 'h1' : 'h2';
+const src = sourceUrl(s);
+const tid = `title-${s.study_id}`;
+---
+<article class="card" aria-labelledby={tid}>
+  {s.sample && <p class="eyebrow sample">Illustrative entry for design review</p>}
+  <StripeIndex level={s.stripe_index} size="md" />
+  <H id={tid} class="title">{s.title}</H>
+  <p class="meta">{shortAuthors(s.authors)} · <em>{s.journal}</em> · {s.year}</p>
+  <div class="tags"><Tags study={s} /></div>
+  <p class="source">
+    {src && <a href={src} target="_blank" rel="noopener" class="orig">Original publication <span aria-hidden="true">↗</span></a>}
+    <span class="ids">
+      {s.volume_pages && <span>{s.volume_pages}</span>}
+      {s.doi && <span>DOI {s.doi}</span>}
+    </span>
+    {s.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noopener">PMID {s.pmid}</a>}
+  </p>
+  <hr />
+  <div class="qf">
+    <section>
+      <h2 class="eyebrow label">Question</h2>
+      <p>{s.question}</p>
+    </section>
+    <section>
+      <h2 class="eyebrow label">Findings</h2>
+      <p class="num">{s.findings}</p>
+    </section>
+  </div>
+  <section class="sowhat">
+    <h2>So what?</h2>
+    <p>{s.so_what}</p>
+  </section>
+  {s.caveats && (
+    <section class="caveats">
+      <h2 class="eyebrow label">Caveats</h2>
+      <p>{s.caveats}</p>
+    </section>
+  )}
+  <footer>
+    <p class="curator">Curated by <span>{s.curated_by}</span></p>
+    <ShareMenu title={s.title} url={permalink} />
+  </footer>
+</article>
+<style>
+  .card { max-width: 760px; font-size: 16px; line-height: 1.6; }
+  .sample { margin-bottom: 16px; font-size: 11px; letter-spacing: 0.12em; }
+  .title {
+    margin: 14px 0 10px; font-family: var(--nw-font-serif); font-weight: 500;
+    font-size: clamp(26px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .meta { margin: 0; font-size: 15px; line-height: 1.55; color: var(--nw-ink-2); }
+  .tags { margin-top: 16px; }
+  .source { margin: 16px 0 0; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+  .orig { font-weight: 600; }
+  .ids { display: inline-flex; flex-wrap: wrap; gap: 4px 18px; color: var(--nw-ink-3); }
+  hr { border: 0; border-top: var(--nw-rule-section); margin: 28px 0; }
+  .qf { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 40px; }
+  .label { margin: 0 0 6px; letter-spacing: 0.1em; }
+  section p { margin: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sowhat { margin-top: 36px; }
+  .sowhat h2 { margin: 0; font-family: var(--nw-font-serif); font-style: italic; font-weight: 500; font-size: 26px; line-height: 1.1; }
+  .sowhat p { margin-top: 10px; max-width: 640px; }
+  .caveats { margin-top: 32px; max-width: 640px; }
+  .caveats p { color: var(--nw-ink-2); }
+  footer {
+    margin-top: 40px; padding-top: 12px; border-top: var(--nw-rule-item);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+  }
+  .curator { margin: 0; font-size: 13px; color: var(--nw-ink-3); }
+  .curator span { color: var(--nw-carbon); }
+</style>

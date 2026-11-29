@@ -1,0 +1,30 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<header class="wrap site-header">
+  <div class="inner">
+    <a class="logo" href={`${base}/`} aria-label="NET Worth home">
+      <img src={`${base}/brand/networth-logo-master-transparent.png`} alt="" width="1431" height="534" />
+    </a>
+    <nav aria-label="Main">
+      <a href={`${base}/#browse`}>Browse</a>
+      <a href={`${base}/#stripe-index`}>Stripe Index</a>
+      <a href={`${base}/#about`}>About</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .inner {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
+    padding-top: 24px; padding-bottom: 18px; border-bottom: var(--nw-rule-section);
+  }
+  .logo { display: block; line-height: 0; }
+  .logo img { height: 72px; width: auto; display: block; }
+  nav { display: flex; gap: 28px; flex-wrap: wrap; font-size: 14px; font-weight: 500; padding-bottom: 6px; }
+  nav a { color: var(--nw-carbon); text-decoration: none; min-height: 24px; }
+  nav a:hover { color: var(--nw-cerulean-ink); text-decoration: underline; }
+  @media (max-width: 760px) {
+    .logo img { height: 52px; }
+    nav { gap: 20px; }
+  }
+</style>

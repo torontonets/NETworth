@@ -1,0 +1,36 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title?: string; description?: string; }
+const { title, description = 'Evidence worth knowing in neuroendocrine oncology.' } = Astro.props;
+const fullTitle = title ? `${title} · NET Worth` : 'NET Worth · Evidence worth knowing in neuroendocrine oncology';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <p class="sample-banner">
+        Design preview. Studies shown are illustrative samples for review, not editorially approved NET Worth content.
+      </p>
+    </div>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

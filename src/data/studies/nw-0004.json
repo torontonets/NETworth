@@ -1,0 +1,39 @@
+{
+  "study_id": "nw-0004",
+  "sample": false,
+  "title": "Survival over two decades in neuroendocrine neoplasms care",
+  "authors": [
+    "Hallet J",
+    "Meloche-Dumas L",
+    "Sarzo C",
+    "Armah J",
+    "Ding A",
+    "Chan W",
+    "Singh S"
+  ],
+  "journal": "JNCI Cancer Spectr",
+  "year": 2026,
+  "volume_pages": null,
+  "doi": "10.1093/jncics/pkag111",
+  "pmid": "42873586",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi"
+  ],
+  "clinical_domains": [
+    "epidemiology"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "Has overall survival for gastro-entero-pancreatic NENs improved over two decades of new therapies and care models? Population-based cohort of 9,420 patients diagnosed 2000–2019.",
+  "findings": "More recent years of diagnosis associated with better OS (adjusted HR 0.91; 95% CI 0.83–0.99 for 2009-13), driven by changes for non-metastatic disease and pancreatic, gastric and rectal primaries.",
+  "so_what": "Survival gains in GEP-NENs over this period appear to reflect earlier detection of indolent disease rather than better treatment of advanced disease. \nPopulation-level benefit from newer systemic and radionuclide therapies is not yet evident, and metastatic disease remains the main unmet need.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

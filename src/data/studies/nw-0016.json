@@ -1,0 +1,40 @@
+{
+  "study_id": "nw-0016",
+  "sample": false,
+  "title": "Critical appraisal of the adequacy of surgical indications for non-functioning pancreatic neuroendocrine tumours",
+  "authors": [
+    "Partelli S",
+    "Battistella A",
+    "Andreasi V",
+    "Muffatti F",
+    "Tamburrino D",
+    "Pecorelli N",
+    "Crippa S",
+    "Balzano G",
+    "Falconi M"
+  ],
+  "journal": "BJS Open",
+  "year": 2024,
+  "volume_pages": "8(4)",
+  "doi": "10.1093/bjsopen/zrae083",
+  "pmid": "39107074",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "pancreas"
+  ],
+  "clinical_domains": [
+    "surgery",
+    "healthcare-delivery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "How often is surgery for resectable non-functioning pancreatic NETs potentially inappropriate, and can preoperative features predict it? Single high-volume center cohort, 384 patients, Milan, 2002–2022. Potential overtreatment: no aggressive histology (G1, T1–T2, N0, M0, no vascular or perineural invasion) and no recurrence; undertreatment: recurrence within 1 year.",
+  "findings": "Surgery was classified as potential overtreatment in 129 (34%) and undertreatment in 25 (6%). Radiological size <25.5 mm (OR 6.6), body/tail location and surgery before 2015 predicted overtreatment. 26% of potentially overtreated patients developed exocrine insufficiency. Undertreated patients had worse survival.",
+  "so_what": "Even at a high-volume expert center, about one in three resections for non-functioning pancreatic NETs may have been unnecessary, with lasting pancreatic insufficiency as the cost. Tumor size is the most useful preoperative guide; management strategies should shift further toward surveillance for small, low-risk tumors.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

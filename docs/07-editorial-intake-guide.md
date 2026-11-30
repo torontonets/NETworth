@@ -11,10 +11,10 @@ You need: your Google account (the one that owns the NET Worth folder) and a web
 ## Part A · Put the script into the TEST Sheet (5 min)
 
 1. Open the Sheet **NET Worth editorial queue – TEST** (Google Drive → NET Worth → TEST – for trying things out).
-2. Menu **Extensions → Apps Script**. A new tab opens with a file called `Code.gs` containing a few lines.
+2. Menu **Extensions → Apps Script**. A new tab opens with a file called `Code.gs`. It may be empty or hold a few placeholder lines; either is fine.
 3. At the top left, click **Untitled project** and rename it `NET Worth editorial – TEST`.
 4. In another tab, open the script file: the link Claude gives you, or `editorial/apps-script/Code.gs` in the repository. Click the **Raw** button, then select everything (⌘ + A on Mac, Ctrl + A on Windows) and copy.
-5. Back in Apps Script, click inside `Code.gs`, select everything, and paste over it.
+5. Back in Apps Script, click inside `Code.gs`, select anything already there, and paste. The file should now be several hundred lines long and start with `/**  NET Worth · editorial intake`.
 6. Click the **Save** icon (or ⌘ + S / Ctrl + S).
 
 ## Part B · One setting (1 min)

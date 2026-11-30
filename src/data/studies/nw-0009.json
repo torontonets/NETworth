@@ -1,0 +1,38 @@
+{
+  "study_id": "nw-0009",
+  "sample": false,
+  "title": "Hepatic micrometastases outside macrometastases are present in all patients with ileal neuroendocrine primary tumour at the time of liver resection",
+  "authors": [
+    "Fossmark R",
+    "Balto TM",
+    "Martinsen TC",
+    "Grønbech JE",
+    "Munkvold B",
+    "Mjønes PG",
+    "Waldum HL"
+  ],
+  "journal": "Scand J Gastroenterol",
+  "year": 2019,
+  "volume_pages": "54(8):1003–1007",
+  "doi": "10.1080/00365521.2019.1647281",
+  "pmid": "31368380",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "Are neuroendocrine micrometastases present in apparently normal liver at the time of resection for small intestinal NET liver metastases? Immunohistochemistry (chromogranin A, synaptophysin) of resected liver tissue from patients with ileal G1–G2 NETs, versus colorectal cancer controls. Single center, Norway, 1998–2018.",
+  "findings": "All patients had multiple micrometastases outside the macrometastases, up to 14 mm away; none of the controls had neuroendocrine cells. Over a median 5.5 years of follow-up, 60% developed radiologic recurrence, all including the liver.",
+  "so_what": "Resection of small intestinal NET liver metastases should be considered cytoreductive and not curative. R0 resection is not achievable in NETs liver metastases, even when imaging suggests complete clearance is feasible. This supports parenchymal-sparing approaches anatomic resection for wide margins.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

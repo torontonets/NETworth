@@ -26,7 +26,7 @@ export const LEADS: Person[] = [
     coi: 'Speaking honoraria from Ipsen Biopharmaceuticals and Novartis Oncology, and advisory board fee from Curium. Holds the Canada Research Chair in Patient-centred and Quality Cancer Surgery.',
   },
   {
-    name: 'Thorvadur Halfdanarson',
+    name: 'Thor R. Halfdanarson',
     credentials: 'MD',
     title: 'Professor of Oncology',
     specialty: 'Medical Oncology',

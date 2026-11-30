@@ -77,7 +77,7 @@ Use the TEST row **nw-0001** (CLARINET).
 2. **Approve and publish.** Click the row → **NET Worth → Approve and publish selected study** → **Yes**.
    - Expected: status `approved`, `github_pr` holds a link. Open it: a pull request on GitHub with one file, `src/data/studies/test-nw-0001.json`, and "Auto-merge enabled".
    - After 2–3 minutes the pull request merges itself. Within 10 minutes the status becomes `published` (or click **Check publication status**).
-   - Open `https://torontonets.github.io/NETworth/studies/test-nw-0001/`: the study is there.
+   - Open `https://networthoncology.net/studies/test-nw-0001/`: the study is there.
 3. **Edit after approval.** Change one word in **so_what**. Expected: status goes back to `ready_for_review` at once; the website still shows the old text.
 4. **Correction.** Approve and publish again. Expected: same web address, now showing "Version 2, updated …" next to Curated by.
 5. **No shortcuts.** Type `approved` into the status cell of any row. Expected: it changes back, with a message.

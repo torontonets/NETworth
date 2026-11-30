@@ -58,3 +58,5 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Email notification to approvers when a processed submission is waiting (ready_for_review, revision_required, duplicate); addresses in Script property NOTIFY_EMAILS, never in the repository | Julie | Milestone 7 |
 | 2026-11-30 | Home-screen icon approved (zebra head cropped from the master). Team details: institutions, then city and country once; "MSc"; Mayo "Centre" kept. Homepage shows page links top right (no small logo); Team added to the main navigation | Julie | Milestone 7 |
 | 2026-11-30 | Round "Add to home screen" button fixed bottom right on every page; opens a dialog with iPhone and Android steps; hidden once installed | Julie | Milestone 7 |
+| 2026-11-30 | Milestone 7 signed off ("it all seems to work well and looks really good") | Julie | Milestone 7 |
+| 2026-11-30 | Custom domain: networthoncology.net is the address; .org and .com forward to it; site stays hidden from search engines until launch (Milestone 8) | Julie | Project chat |

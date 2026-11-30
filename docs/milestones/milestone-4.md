@@ -35,7 +35,7 @@ Status: built on sample data, awaiting Julie's review · 30 November 2026.
 
 | Question | Default |
 |---|---|
-| Q11 Filter logic | OR within a category, AND across categories |
+| Q11 Filter logic | **Decided (Julie, 30 Nov 2026):** OR within a category, AND across categories |
 | Q12 Unknown primary | Tagged under "Other" (as in CLARINET and RADIANT-4) |
 | Q13 Sort options | Newest added (default), publication year, Stripe Index 1→5, best match when searching |
 | Q14 Synonyms | Starter list above, pending editor review |

@@ -1,6 +1,6 @@
 {
-  "study_id": "test-nw-0001",
-  "sample": true,
+  "study_id": "nw-0001",
+  "sample": false,
   "title": "Incidence and Survival of Gastro-Entero-Pancreatic Neuroendocrine Neoplasms in the Contemporary Era",
   "authors": [
     "Hallet J",

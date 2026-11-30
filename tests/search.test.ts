@@ -7,7 +7,7 @@ import { toRec } from '../src/lib/records.ts';
 import { run, emptyState, normalize, fromParams, toParams, type State } from '../src/lib/search.ts';
 import { CLINICAL_DOMAINS, PRIMARY_SITES, STUDY_TYPES } from '../src/data/taxonomy.ts';
 
-const dir = new URL('../src/data/studies/', import.meta.url);
+const dir = new URL('./fixtures/studies/', import.meta.url);
 const recs = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => toRec(JSON.parse(readFileSync(new URL(f, dir), 'utf8'))));
 const ids = (s: Partial<State>) => run(recs, { ...emptyState(), ...s }).recs.map((r) => r.id);
 const allowed = { site: PRIMARY_SITES.map((x) => x.id), domain: CLINICAL_DOMAINS.map((x) => x.id), type: STUDY_TYPES.map((x) => x.id), stripe: ['1', '2', '3', '4', '5'] };

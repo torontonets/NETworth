@@ -1,0 +1,44 @@
+{
+  "study_id": "nw-0008",
+  "sample": false,
+  "title": "Survival and Symptomatic Relief After Cytoreductive Hepatectomy for Neuroendocrine Tumor Liver Metastases: Long-Term Follow-up Evaluation of More Than 500 Patients",
+  "authors": [
+    "Gudmundsdottir H",
+    "Habermann EB",
+    "Vierkant RA",
+    "Starlinger P",
+    "Thiels CA",
+    "Warner SG",
+    "Smoot RL",
+    "Truty MJ",
+    "Kendrick ML",
+    "Halfdanarson TR",
+    "Nagorney DM",
+    "Cleary SP"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2023,
+  "volume_pages": "30(8):4840–4851",
+  "doi": "10.1245/s10434-023-13372-z",
+  "pmid": "37208566",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "What are the long-term survival and symptom outcomes after cytoreductive hepatectomy for well-differentiated NET liver metastases? Single-institution cohort of 546 patients, Mayo Clinic, 2000–2020.",
+  "findings": "Median OS 122 months; median PFS 17 months. Major complications 20%, 90-day mortality 1.6%. Symptomatic relief in 96%; median symptom-free interval 41 months. Better symptom-free survival with higher levels of cytoreduction.",
+  "so_what": "In selected patients, cytoreductive hepatectomy is safe and associated with long survival and durable symptom control, but it is rarely curative: most patients progress within 2 years. Ki-67, liver tumor burden, and primary site predicted survival and should inform selection.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

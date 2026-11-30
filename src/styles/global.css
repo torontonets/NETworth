@@ -44,3 +44,6 @@ a:hover { color: var(--nw-carbon); }
   margin: 0; padding: 10px 0; border-bottom: var(--nw-rule-item);
   font-size: 13px; color: var(--nw-ink-2);
 }
+
+/* Room for the round Add to home screen button, so it never covers the last line. */
+body { padding-bottom: 72px; }

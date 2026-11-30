@@ -1,0 +1,27 @@
+{
+  "header": { "type": "esummary", "version": "0.3" },
+  "result": {
+    "uids": ["25014687"],
+    "25014687": {
+      "uid": "25014687",
+      "pubdate": "2014 Jul 17",
+      "epubdate": "",
+      "source": "N Engl J Med",
+      "authors": [
+        { "name": "Caplin ME", "authtype": "Author", "clusterid": "" },
+        { "name": "Pavel M", "authtype": "Author", "clusterid": "" },
+        { "name": "Ćwikła JB", "authtype": "Author", "clusterid": "" },
+        { "name": "CLARINET Investigators", "authtype": "CollectiveName", "clusterid": "" }
+      ],
+      "title": "Lanreotide in metastatic enteropancreatic neuroendocrine tumors.",
+      "volume": "371",
+      "issue": "3",
+      "pages": "224-33",
+      "articleids": [
+        { "idtype": "pubmed", "idtypen": 1, "value": "25014687" },
+        { "idtype": "doi", "idtypen": 3, "value": "10.1056/NEJMoa1316158" }
+      ],
+      "fulljournalname": "The New England journal of medicine"
+    }
+  }
+}

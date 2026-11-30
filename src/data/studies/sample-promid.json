@@ -1,0 +1,23 @@
+{
+  "study_id": "sample-promid",
+  "sample": true,
+  "title": "Placebo-controlled, double-blind, prospective, randomized study on the effect of octreotide LAR in the control of tumor growth in patients with metastatic neuroendocrine midgut tumors: a report from the PROMID Study Group",
+  "authors": ["Rinke A", "Müller HH", "Schade-Brittinger C", "Klose KJ"],
+  "journal": "J Clin Oncol",
+  "year": 2009,
+  "volume_pages": "27(28):4656–4663",
+  "doi": "10.1200/JCO.2009.22.8510",
+  "pmid": "19704057",
+  "publication_url": null,
+  "primary_tumour_sites": ["small-bowel"],
+  "clinical_domains": ["systemic-therapy", "endocrine-syndrome"],
+  "study_types": ["rct"],
+  "stripe_index": 2,
+  "question": "Does octreotide LAR delay tumor progression in treatment-naive, well-differentiated metastatic midgut NETs, functioning or not? Placebo-controlled randomized trial, 85 patients.",
+  "findings": "Median time to progression 14.3 vs 6.0 months (HR 0.34). Functioning and nonfunctioning tumors responded similarly. Overall survival not significantly different.",
+  "so_what": "First randomized evidence that somatostatin analogs have an antiproliferative effect beyond symptom control, the basis for using them early in metastatic midgut NETs.",
+  "caveats": "Small trial reported at a planned interim analysis; few deaths limited the survival comparison.",
+  "curated_by": "[Editor name]",
+  "published_at": "2026-10-08",
+  "version": 1
+}

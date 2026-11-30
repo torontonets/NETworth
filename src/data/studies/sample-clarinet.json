@@ -1,0 +1,23 @@
+{
+  "study_id": "sample-clarinet",
+  "sample": true,
+  "title": "Lanreotide in metastatic enteropancreatic neuroendocrine tumors (CLARINET)",
+  "authors": ["Caplin ME", "Pavel M", "Ćwikła JB", "Phan AT"],
+  "journal": "N Engl J Med",
+  "year": 2014,
+  "volume_pages": "371(3):224–233",
+  "doi": "10.1056/NEJMoa1316158",
+  "pmid": "25014687",
+  "publication_url": null,
+  "primary_tumour_sites": ["pancreas", "small-bowel", "other-gi", "other"],
+  "clinical_domains": ["systemic-therapy"],
+  "study_types": ["rct"],
+  "stripe_index": 2,
+  "question": "Does lanreotide control tumor growth in nonfunctioning, somatostatin receptor-positive grade 1–2 enteropancreatic NETs (Ki-67 below 10%)? Placebo-controlled randomized trial, 204 patients.",
+  "findings": "Median PFS not reached with lanreotide vs 18.0 months with placebo (HR 0.47). 24-month PFS 65.1% vs 33.0%. No difference in overall survival or quality of life.",
+  "so_what": "Established somatostatin analogs as first-line antiproliferative therapy for advanced, well-differentiated enteropancreatic NETs, including pancreatic primaries and patients with large hepatic tumor burden.",
+  "caveats": "Most patients had stable disease before enrollment, so benefit in rapidly progressing tumors is less certain.",
+  "curated_by": "[Editor name]",
+  "published_at": "2026-10-22",
+  "version": 1
+}

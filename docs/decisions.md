@@ -31,3 +31,5 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Remove "More stripes mean greater specificity, not higher quality" from the Stripe Index explanation | Julie | Milestone 3 |
 | 2026-11-30 | Batch small changes: one open pull request per round of feedback, merged once | Julie | Project thread |
 | 2026-11-30 | Milestone 3 signed off (see `milestones/milestone-3.md`). Milestone 4 starts only on Julie's go-ahead | Julie | Project thread |
+| 2026-11-30 | Milestone 4 started. Provisional defaults pending Julie's review: OR within / AND across filter categories (Q11); unknown primary under Other (Q12); sorts newest added, year, Stripe Index, best match (Q13); "date added" = date published on NET Worth (Q15) | Claude (defaults) | `milestones/milestone-4.md` |
+| 2026-11-30 | Search runs in the visitor's browser with no extra library; synonym list kept as an editable file (`src/data/synonyms.ts`) for editors to review (Q14) | Claude | `milestones/milestone-4.md` |

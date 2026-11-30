@@ -1,0 +1,319 @@
+---
+// Studies: browse, keyword search and filters. All studies are rendered into
+// the page; the script below filters and sorts them in the visitor's browser
+// and keeps the choices in the web address. Without JavaScript the full list
+// still shows, newest first.
+import Base from '../../layouts/Base.astro';
+import StripeIndex from '../../components/StripeIndex.astro';
+import { studies, shortAuthors } from '../../lib/studies';
+import { toRec } from '../../lib/records';
+import { CLINICAL_DOMAINS, PRIMARY_SITES, STUDY_TYPES, labelOf } from '../../data/taxonomy';
+import { STRIPE_LEVELS } from '../../data/stripe';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const recs = studies.map(toRec);
+const years = studies.map((s) => s.year);
+const yearOptions: number[] = [];
+for (let y = Math.max(...years); y >= Math.min(...years); y--) yearOptions.push(y);
+const dims = [
+  { key: 'site', legend: 'Tumour site', options: PRIMARY_SITES.map((o) => ({ id: o.id, label: o.label })) },
+  { key: 'domain', legend: 'Clinical domain', options: CLINICAL_DOMAINS.map((o) => ({ id: o.id, label: o.label })) },
+  { key: 'type', legend: 'Study design', options: STUDY_TYPES.map((o) => ({ id: o.id, label: o.label })) },
+];
+const allowed = {
+  site: PRIMARY_SITES.map((o) => o.id),
+  domain: CLINICAL_DOMAINS.map((o) => o.id),
+  type: STUDY_TYPES.map((o) => o.id),
+  stripe: STRIPE_LEVELS.map((l) => String(l.level)),
+};
+---
+<Base title="Studies" description="Search and browse expert-curated studies in neuroendocrine oncology.">
+  <div class="wrap page">
+    <header class="head">
+      <h1>Studies</h1>
+      <form role="search" class="search" id="search-form" action={`${base}/studies/`}>
+        <label for="q" class="eyebrow">Search the repository</label>
+        <div class="field">
+          <input id="q" name="q" type="search" placeholder="Trial name, drug, author or topic" autocomplete="off" />
+          <button type="submit">Search <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="hint">Abbreviations work too: PRRT, SSA, pNET, SI-NET, CAPTEM.</p>
+      </form>
+    </header>
+
+    <div class="layout">
+      <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters" hidden>
+        Filters <span id="active-count"></span>
+      </button>
+
+      <aside class="filters" id="filters" aria-label="Filters" hidden>
+        <div class="fhead">
+          <p class="eyebrow">Filter</p>
+          <button type="button" class="linkish" id="clear" hidden>Clear all</button>
+        </div>
+        {dims.map((d) => (
+          <fieldset>
+            <legend>{d.legend}</legend>
+            {d.options.map((o) => (
+              <label class="opt">
+                <input type="checkbox" name={d.key} value={o.id} />
+                <span class="olabel">{o.label}</span>
+                <span class="count" data-count={`${d.key}:${o.id}`}></span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <fieldset>
+          <legend>Stripe Index</legend>
+          {STRIPE_LEVELS.map((l) => (
+            <label class="opt">
+              <input type="checkbox" name="stripe" value={String(l.level)} />
+              <span class="olabel"><span class="sglyph"><StripeIndex level={l.level} size="sm" interactive={false} /></span>{l.name}</span>
+              <span class="count" data-count={`stripe:${l.level}`}></span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset class="years">
+          <legend>Publication year</legend>
+          <label>From
+            <select name="from"><option value="">Any</option>{yearOptions.map((y) => <option value={y}>{y}</option>)}</select>
+          </label>
+          <label>To
+            <select name="to"><option value="">Any</option>{yearOptions.map((y) => <option value={y}>{y}</option>)}</select>
+          </label>
+        </fieldset>
+        <button type="button" class="show-results" id="show-results">Show <span id="show-n"></span></button>
+      </aside>
+
+      <section class="results" aria-labelledby="result-count">
+        <div class="rhead">
+          <p id="result-count" class="rcount" aria-live="polite">{studies.length} studies</p>
+          <label class="sort" id="sort-wrap" hidden>Sort
+            <select name="sort" id="sort">
+              <option value="relevance">Best match</option>
+              <option value="added">Newest added</option>
+              <option value="year">Publication year</option>
+              <option value="stripe">Stripe Index, 1 to 5</option>
+            </select>
+          </label>
+        </div>
+
+        <ol class="list" id="list">
+          {studies.map((s) => (
+            <li data-id={s.study_id}>
+              <div class="glyph-cell"><StripeIndex level={s.stripe_index} size="sm" interactive={false} /></div>
+              <div class="entry">
+                <a href={`${base}/studies/${s.study_id}/`} class="rtitle">{s.title}</a>
+                <p class="cite">{shortAuthors(s.authors)} <em>{s.journal}</em>. {s.year}{s.volume_pages ? `;${s.volume_pages}` : ''}</p>
+                <p class="tagline">
+                  {[
+                    ...s.primary_tumour_sites.map((id) => labelOf(PRIMARY_SITES, id)),
+                    ...s.clinical_domains.map((id) => labelOf(CLINICAL_DOMAINS, id)),
+                    ...s.study_types.map((id) => labelOf(STUDY_TYPES, id)),
+                  ].join(' · ')}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="empty" id="empty" hidden>
+          <p class="etitle">No studies match.</p>
+          <p class="ebody">Try fewer filters, a broader year range or a different word.</p>
+          <button type="button" class="linkish" id="clear-empty">Clear search and filters</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="application/json" id="search-data" set:html={JSON.stringify({ recs, allowed })} />
+</Base>
+
+<style>
+  .page { padding-top: 40px; padding-bottom: 88px; }
+  h1 { margin: 0 0 28px; font-family: var(--nw-font-serif); font-weight: 400; font-size: 44px; line-height: 1.1; }
+  .search { max-width: 720px; }
+  .search label { display: block; margin-bottom: 8px; }
+  .field { display: flex; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--nw-carbon); }
+  .field input {
+    flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; padding: 0;
+    font-family: var(--nw-font-serif); font-size: 24px; color: var(--nw-carbon); outline-offset: 6px;
+  }
+  .field input::placeholder { color: var(--nw-ink-3); }
+  .field input::-webkit-search-cancel-button { cursor: pointer; }
+  .field button { height: 52px; border: 0; background: transparent; padding: 0 2px; font: 600 15px var(--nw-font-sans); color: var(--nw-cerulean-ink); cursor: pointer; }
+  .hint { margin: 12px 0 0; font-size: 14px; color: var(--nw-ink-3); }
+
+  .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 56px; margin-top: 48px; border-top: var(--nw-rule-section); padding-top: 20px; }
+  .filters-toggle, .show-results { display: none; }
+
+  .fhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  fieldset { margin: 0; padding: 0 0 18px; border: 0; border-bottom: var(--nw-rule-item); min-width: 0; }
+  legend { padding: 18px 0 0; margin-bottom: 8px; font-family: var(--nw-font-serif); font-size: 19px; }
+  .opt { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 15px; cursor: pointer; }
+  .opt input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--nw-carbon); cursor: pointer; }
+  .olabel { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+  .sglyph { display: inline-flex; width: 40px; flex: none; }
+  .count { font-size: 13px; color: var(--nw-ink-3); font-variant-numeric: tabular-nums; }
+  .opt.zero { color: var(--nw-ink-3); }
+  .years { display: flex; gap: 16px; flex-wrap: wrap; }
+  .years legend { width: 100%; }
+  .years label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--nw-ink-3); }
+  select {
+    min-width: 108px; height: 38px; padding: 0 8px; border: 1px solid var(--nw-carbon); border-radius: 0;
+    background: var(--nw-white); font: 15px var(--nw-font-sans); color: var(--nw-carbon);
+  }
+  .linkish { border: 0; background: transparent; padding: 0; font: 500 14px var(--nw-font-sans); color: var(--nw-cerulean-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .linkish:hover { color: var(--nw-carbon); }
+
+  .rhead { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; min-height: 40px; }
+  .rcount { margin: 0; font-size: 14px; font-weight: 600; color: var(--nw-ink-2); }
+  .sort { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--nw-ink-3); }
+  .list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .list li { display: flex; gap: 6px 28px; padding: 22px 0; border-bottom: var(--nw-rule-item); align-items: baseline; }
+  .list li[hidden] { display: none; }
+  .glyph-cell { flex: 0 0 56px; }
+  .entry { flex: 1 1 auto; min-width: 0; }
+  .rtitle { font-family: var(--nw-font-serif); font-size: 22px; line-height: 1.3; color: var(--nw-carbon); text-decoration: none; }
+  .rtitle:hover { color: var(--nw-cerulean-ink); text-decoration: underline; }
+  .cite { margin: 6px 0 0; font-size: 14px; color: var(--nw-ink-3); }
+  .tagline { margin: 4px 0 0; font-size: 14px; color: var(--nw-ink-2); }
+  .empty { padding: 40px 0; border-bottom: var(--nw-rule-item); }
+  .etitle { margin: 0 0 6px; font-family: var(--nw-font-serif); font-size: 26px; }
+  .ebody { margin: 0 0 14px; color: var(--nw-ink-2); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); margin-top: 32px; padding-top: 16px; }
+    .filters-toggle:not([hidden]) {
+      display: flex; align-items: center; gap: 8px; justify-self: start; height: 44px; padding: 0 16px;
+      border: 1px solid var(--nw-carbon); background: var(--nw-white); font: 600 15px var(--nw-font-sans); color: var(--nw-carbon); cursor: pointer;
+    }
+    .filters:not(.open) { display: none; }
+    .show-results {
+      display: block; width: 100%; height: 48px; margin-top: 16px; border: 0; background: var(--nw-carbon);
+      color: var(--nw-white); font: 600 16px var(--nw-font-sans); cursor: pointer;
+    }
+    .filters { margin-top: 12px; border-bottom: var(--nw-rule-section); padding-bottom: 12px; }
+    .results { margin-top: 16px; }
+  }
+  @media (max-width: 760px) {
+    .page { padding-top: 24px; padding-bottom: 64px; }
+    h1 { font-size: 34px; margin-bottom: 20px; }
+    .field input { font-size: 18px; }
+    .list li { flex-direction: column; gap: 8px; padding: 18px 0; }
+    .glyph-cell { flex: none; }
+    .rtitle { font-size: 20px; }
+  }
+</style>
+
+<script>
+  import { run, fromParams, toParams, effectiveSort, DIMS, type Rec, type State, type Dim } from '../../lib/search';
+
+  const { recs, allowed } = JSON.parse(document.getElementById('search-data')!.textContent!) as { recs: Rec[]; allowed: Record<Dim, string[]> };
+  const form = document.getElementById('search-form') as HTMLFormElement;
+  const q = document.getElementById('q') as HTMLInputElement;
+  const filters = document.getElementById('filters')!;
+  const toggle = document.getElementById('filters-toggle') as HTMLButtonElement;
+  const activeCount = document.getElementById('active-count')!;
+  const clearBtn = document.getElementById('clear')!;
+  const list = document.getElementById('list')!;
+  const items = new Map([...list.querySelectorAll<HTMLLIElement>('li[data-id]')].map((li) => [li.dataset.id!, li]));
+  const count = document.getElementById('result-count')!;
+  const empty = document.getElementById('empty')!;
+  const sortSel = document.getElementById('sort') as HTMLSelectElement;
+  const fromSel = filters.querySelector<HTMLSelectElement>('select[name="from"]')!;
+  const toSel = filters.querySelector<HTMLSelectElement>('select[name="to"]')!;
+  const boxes = [...filters.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+
+  // Show the controls only now that JavaScript is running.
+  filters.hidden = false;
+  toggle.hidden = false;
+  document.getElementById('sort-wrap')!.hidden = false;
+
+  let state: State = fromParams(new URLSearchParams(location.search), allowed);
+
+  function readControls(): State {
+    const s = { ...state, q: q.value };
+    for (const d of DIMS) s[d] = boxes.filter((b) => b.name === d && b.checked).map((b) => b.value);
+    s.from = fromSel.value ? Number(fromSel.value) : null;
+    s.to = toSel.value ? Number(toSel.value) : null;
+    s.sort = sortSel.value as State['sort'];
+    return s;
+  }
+
+  function writeControls(s: State) {
+    q.value = s.q;
+    for (const b of boxes) b.checked = s[b.name as Dim].includes(b.value);
+    fromSel.value = s.from === null ? '' : String(s.from);
+    toSel.value = s.to === null ? '' : String(s.to);
+    sortSel.value = effectiveSort(s);
+  }
+
+  function render(push = false) {
+    const { recs: hits, counts } = run(recs, state);
+    // Reorder and show matching studies; hide the rest.
+    const shown = new Set(hits.map((r) => r.id));
+    for (const r of hits) list.appendChild(items.get(r.id)!);
+    for (const [id, li] of items) li.hidden = !shown.has(id);
+    const n = hits.length;
+    document.getElementById('show-n')!.textContent = `${n} ${n === 1 ? 'study' : 'studies'}`;
+    count.textContent = `${n} ${n === 1 ? 'study' : 'studies'}${state.q.trim() ? ` for “${state.q.trim()}”` : ''}`;
+    empty.hidden = n > 0;
+    for (const el of filters.querySelectorAll<HTMLElement>('[data-count]')) {
+      const [d, v] = el.dataset.count!.split(':') as [Dim, string];
+      const c = counts[d][v] ?? 0;
+      el.textContent = String(c);
+      el.closest('.opt')!.classList.toggle('zero', c === 0);
+    }
+    // "Best match" is offered only when there are search words.
+    sortSel.querySelector<HTMLOptionElement>('option[value="relevance"]')!.disabled = !state.q.trim();
+    sortSel.value = effectiveSort(state);
+    const active = DIMS.reduce((a, d) => a + state[d].length, 0) + (state.from !== null ? 1 : 0) + (state.to !== null ? 1 : 0);
+    activeCount.textContent = active ? `(${active})` : '';
+    clearBtn.hidden = active === 0;
+    const params = toParams(state).toString().replace(/%2C/g, ',');
+    const url = `${location.pathname}${params ? `?${params}` : ''}`;
+    if (url !== `${location.pathname}${location.search}`) history[push ? 'pushState' : 'replaceState'](null, '', url);
+  }
+
+  function update(push = false) {
+    const prevQ = state.q.trim();
+    state = readControls();
+    // New search words switch to best match; clearing them returns to newest.
+    if (state.q.trim() && !prevQ && sortSel.value === 'added') state.sort = 'relevance';
+    if (!state.q.trim() && state.sort === 'relevance') state.sort = 'added';
+    render(push);
+  }
+
+  let timer: number | undefined;
+  q.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => update(), 250); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); update(true); });
+  filters.addEventListener('change', () => update(true));
+  sortSel.addEventListener('change', () => update(true));
+  const clearAll = (keepQuery: boolean) => {
+    state = { ...state, q: keepQuery ? state.q : '', site: [], domain: [], type: [], stripe: [], from: null, to: null };
+    if (!state.q.trim()) state.sort = 'added';
+    writeControls(state);
+    render(true);
+  };
+  clearBtn.addEventListener('click', () => clearAll(true));
+  document.getElementById('clear-empty')!.addEventListener('click', () => { clearAll(false); q.focus(); });
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    filters.classList.toggle('open', open);
+  });
+  document.getElementById('show-results')!.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    filters.classList.remove('open');
+    count.scrollIntoView({ block: 'start' });
+    toggle.focus({ preventScroll: true });
+  });
+  window.addEventListener('popstate', () => {
+    state = fromParams(new URLSearchParams(location.search), allowed);
+    writeControls(state);
+    render();
+  });
+
+  writeControls(state);
+  render();
+</script>

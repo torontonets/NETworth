@@ -9,9 +9,17 @@ const { study: s, permalink, headingLevel = 1 } = Astro.props;
 const H = headingLevel === 1 ? 'h1' : 'h2';
 const src = sourceUrl(s);
 const tid = `title-${s.study_id}`;
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <article class="card" aria-labelledby={tid}>
   {s.sample && <p class="eyebrow sample">Illustrative entry for design review</p>}
+  {s.withdrawn && (
+    <div class="withdrawn" role="note">
+      <p class="eyebrow">Withdrawn {fmt(s.withdrawn.date)}</p>
+      <p>{s.withdrawn.reason}</p>
+      <p class="withdrawn-more">NET Worth no longer recommends this summary. The publication details are kept so that existing links still work.</p>
+    </div>
+  )}
   <StripeIndex level={s.stripe_index} size="md" />
   <H id={tid} class="title">{s.title}</H>
   <p class="meta">{shortAuthors(s.authors)} · <em>{s.journal}</em> · {s.year}</p>
@@ -24,6 +32,7 @@ const tid = `title-${s.study_id}`;
     </span>
     {s.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noopener">PMID {s.pmid}</a>}
   </p>
+  {!s.withdrawn && (<>
   <hr />
   <div class="qf">
     <section>
@@ -45,14 +54,19 @@ const tid = `title-${s.study_id}`;
       <p>{s.caveats}</p>
     </section>
   )}
+  </>)}
   <footer>
-    <p class="curator">Curated by <span>{s.curated_by}</span></p>
-    <ShareMenu title={s.title} url={permalink} />
+    <p class="curator">Curated by <span>{s.curated_by}</span>{s.version > 1 && s.updated_on && <> · Version {s.version}, updated {fmt(s.updated_on)}</>}</p>
+    {!s.withdrawn && <ShareMenu title={s.title} url={permalink} />}
   </footer>
 </article>
 <style>
   .card { max-width: 760px; font-size: 16px; line-height: 1.6; }
   .sample { margin-bottom: 16px; font-size: 11px; letter-spacing: 0.12em; }
+  .withdrawn { margin: 0 0 24px; padding: 12px 0; border-top: var(--nw-rule-section); border-bottom: var(--nw-rule-item); }
+  .withdrawn p { margin: 0; }
+  .withdrawn .eyebrow { margin-bottom: 6px; letter-spacing: 0.1em; }
+  .withdrawn-more { margin-top: 6px !important; font-size: 14px; color: var(--nw-ink-2); }
   .title {
     margin: 14px 0 10px; font-family: var(--nw-font-serif); font-weight: 500;
     font-size: clamp(26px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.01em;

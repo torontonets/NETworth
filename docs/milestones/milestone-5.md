@@ -1,6 +1,6 @@
 # Milestone 5 · Editorial intake (TEST copy)
 
-Status: built, awaiting Julie's setup and test in the TEST Sheet · 30 November 2026.
+Status: **signed off by Julie, 30 November 2026** (PR #11 merged).
 
 ## Built
 
@@ -72,3 +72,9 @@ Status: built, awaiting Julie's setup and test in the TEST Sheet · 30 November 
 ## How it was tested
 
 `npm test`: 20 tests pass (12 for the script, 8 for search). The script also passes a JavaScript syntax check. The live end-to-end test is Part F of `docs/07-editorial-intake-guide.md`.
+
+## Sign-off (30 Nov 2026)
+
+Julie set up both Sheets and confirmed submissions work end to end in the LIVE Sheet: a PubMed ID (41842405) came back `ready_for_review` with DOI, title, all authors, journal, year and volume filled in, and a BJS Open link was flagged for a hand-entered DOI. She chose not to run the full Part F table; the cases it covers (duplicate, invalid identifier, word limit, non-editor account) are covered by the automated tests. Milestone 5 signed off; Milestone 6 started.
+
+Housekeeping carried to Milestone 8: the LIVE Sheet still runs with `ENV` unset (so its form is titled "TEST") and holds two test rows.

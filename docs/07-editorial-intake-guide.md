@@ -89,7 +89,11 @@ To fix a row and run it again, click the row, then **NET Worth → Re-check sele
 | `duplicate` | Same DOI or PMID as an existing row. Nothing is merged or deleted | Julie decides |
 | `processing_error` | PubMed or Crossref did not respond. Retried automatically every hour, 3 times | Usually nobody |
 | `rejected` | Not from an account on the Editors list | Nobody |
-| `approved`, `published`, `archived` | Milestone 6 | — |
+| `approved` | Approved; on its way to the website | Script and GitHub (a few minutes) |
+| `published` | On the website | — |
+| `archived` | Withdrawn: page kept with a notice | — |
+
+Approval and publishing: see [guide 08](08-approval-and-publishing-guide.md).
 
 ## Updating the script later
 

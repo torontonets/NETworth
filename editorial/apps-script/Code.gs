@@ -1,5 +1,5 @@
 /**
- * NET Worth · editorial intake (Milestone 5)
+ * NET Worth · editorial intake, approval and publication (Milestones 5 and 6)
  * Google Apps Script bound to the editorial queue Google Sheet.
  *
  * Source of truth: editorial/apps-script/Code.gs in github.com/torontonets/NETworth.
@@ -15,17 +15,28 @@
  *    ready_for_review, revision_required, duplicate, rejected or processing_error.
  *  - retryProcessingErrors(): hourly; retries rows whose metadata lookup failed
  *    because PubMed or Crossref was temporarily unavailable (3 attempts max).
+ *  - approveSelected(): menu, approvers only (Julie, Thor). Records who approved
+ *    and a fingerprint of the exact content, then sends the study to GitHub as
+ *    a pull request that merges itself once the site's build check passes.
+ *  - withdrawSelected(): menu, approvers only. Republishes the study with a
+ *    withdrawal notice; its web address stays live (open question Q18).
+ *  - syncPublications(): every 5 minutes; marks studies published (or
+ *    archived) once GitHub has merged them.
+ *  - handleEdit(): any edit to a study's content after approval sends it back to
+ *    ready_for_review (open question Q17); the website keeps the approved version.
  *
  * Rules kept here on purpose
  *  - Metadata is never invented. A field that PubMed and Crossref do not
  *    provide stays empty and is listed in metadata_flags.
  *  - Possible duplicates are flagged, never merged or deleted.
  *  - Re-processing never overwrites a cell someone has filled in.
- *  - No secrets are needed for this milestone. Optional settings live in
- *    Project Settings → Script properties (see SETTINGS below), never in GitHub.
+ *  - Nothing is published without an approver's click, and only the exact
+ *    content that was approved is published.
+ *  - The one secret (GITHUB_TOKEN) lives only in Project Settings → Script
+ *    properties, never in GitHub. Published records never contain email addresses.
  *
  * The functions in section 2 are pure (no Google services) and are tested in
- * tests/editorial.test.ts. Sections 3–6 use Google services.
+ * tests/editorial.test.ts. Sections 3–7 use Google services.
  */
 
 // ============================================================ 0. Start here
@@ -50,11 +61,26 @@ function setUpNetWorth() {
 
   var editors = ensureTab_(NW.TABS.editors, NW.EDITOR_HEADERS, 1);
   var me = Session.getEffectiveUser().getEmail().toLowerCase();
-  if (editors.getLastRow() < 2) editors.appendRow([me, '', 'yes', '']);
-  protectForOwner_(editors, 'Only the owner can change who may submit.');
+  if (editors.getLastRow() < 2) editors.appendRow([me, '', 'yes', '', 'yes']);
+  // The owner is always an approver.
+  var emap = headerMap_(editors);
+  editorRows_().forEach(function (r, i) {
+    if (String(r[0]).trim().toLowerCase() === me && !String(r[4] || '').trim()) editors.getRange(i + 2, emap.approver).setValue('yes');
+  });
+  protectForOwner_(editors, 'Only the owner can change who may submit or approve.');
 
+  // Approvers need to write the Audit log when they approve, so they are
+  // allowed to edit it; nobody else is.
   var audit = ensureTab_(NW.TABS.audit, NW.AUDIT_HEADERS, 2);
-  protectForOwner_(audit, 'Audit log: written by the script only.');
+  protectForOwner_(audit, 'Audit log: written by the script only.', approverEmails_());
+
+  // Columns the script fills during approval: a warning appears if someone types in them.
+  var qmap = headerMap_(queue);
+  NW.SCRIPT_COLUMNS.forEach(function (h) {
+    var range = queue.getRange(1, qmap[h], queue.getMaxRows(), 1);
+    var p = queue.getProtections(SpreadsheetApp.ProtectionType.RANGE).filter(function (x) { return x.getDescription() === 'script:' + h; })[0] || range.protect();
+    p.setDescription('script:' + h).setWarningOnly(true);
+  });
 
   // Form: created once; settings refreshed on every run.
   var form = null;
@@ -76,10 +102,12 @@ function setUpNetWorth() {
 
   // Triggers: replace ours, leave any others alone.
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (['handleFormSubmit', 'retryProcessingErrors'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
+    if (['handleFormSubmit', 'retryProcessingErrors', 'handleEdit', 'syncPublications'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('handleFormSubmit').forForm(form).onFormSubmit().create();
   ScriptApp.newTrigger('retryProcessingErrors').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('handleEdit').forSpreadsheet(ss).onEdit().create();
+  ScriptApp.newTrigger('syncPublications').timeBased().everyMinutes(5).create();
 
   audit_('', 'setup', me, '', '', 'Setup run (' + env_() + ').');
   // No pop-up here: when run from the script editor, a pop-up waits in the Sheet
@@ -87,13 +115,14 @@ function setUpNetWorth() {
   console.log('NET Worth setup complete (' + env_() + ').');
   console.log('Link for editors: ' + form.getPublishedUrl());
   console.log('Edit the form (owner only): ' + form.getEditUrl());
+  console.log(props.getProperty('GITHUB_TOKEN') ? 'Publishing to GitHub: set up.' : 'Publishing to GitHub: not set up (no GITHUB_TOKEN).');
   ss.toast('Setup complete. Use NET Worth → Show form links for the form addresses.', 'NET Worth', 10);
 }
 
 // ============================================================ 1. Settings
 
 var NW = {
-  // Statuses from the project brief. Milestone 5 uses the first seven.
+  // Statuses from the project brief. archived = withdrawn from the website.
   STATUSES: [
     'submitted', 'processing', 'ready_for_review', 'revision_required', 'duplicate',
     'processing_error', 'rejected', 'approved', 'published', 'archived',
@@ -108,10 +137,21 @@ var NW = {
     'question', 'findings', 'so_what', 'caveats', 'metadata_flags', 'duplicate_of',
     'approved_by', 'approved_at', 'approved_version_hash', 'published_at', 'updated_at',
     'version', 'notes', 'submitter_notes', 'attempts',
+    // Added in Milestone 6 (setup appends them at the end of an existing Sheet).
+    'curated_by', 'withdrawn_reason', 'github_pr',
   ],
 
+  // Columns whose change after approval needs a new approval (Q17: any change).
+  CONTENT_COLUMNS: [
+    'doi', 'pmid', 'publication_url', 'title', 'authors', 'journal', 'year', 'citation',
+    'primary_tumour_sites', 'clinical_domains', 'study_types', 'stripe_index',
+    'question', 'findings', 'so_what', 'caveats', 'curated_by',
+  ],
+  // Filled by the script during approval and publication.
+  SCRIPT_COLUMNS: ['approved_by', 'approved_at', 'approved_version_hash', 'published_at', 'version', 'withdrawn_reason', 'github_pr'],
+
   TABS: { queue: 'Queue', editors: 'Editors', audit: 'Audit log', raw: 'Form responses (raw)' },
-  EDITOR_HEADERS: ['email', 'name', 'active', 'domains (optional)'],
+  EDITOR_HEADERS: ['email', 'name', 'active', 'domains (optional)', 'approver'],
   AUDIT_HEADERS: ['when', 'study_id', 'action', 'by', 'from_status', 'to_status', 'details'],
 
   // Must match src/data/taxonomy.ts and src/data/stripe.ts (a test checks this).
@@ -173,6 +213,10 @@ var NW = {
 //   NCBI_EMAIL     Contact address sent to PubMed, as NCBI asks of automated tools.
 //   NCBI_API_KEY   Raises PubMed's rate limit. Not needed at NET Worth's volume.
 //   CROSSREF_MAILTO Contact address sent to Crossref ("polite pool").
+//   GITHUB_TOKEN   Fine-grained GitHub token, this repository only, Contents and
+//                  Pull requests read/write. Without it nothing can be published.
+//                  Put it ONLY in the Sheet that is meant to publish.
+//   GITHUB_REPO    Default torontonets/NETworth.
 // Set by setup, do not edit: FORM_ID.
 
 // ============================================================ 2. Pure logic (tested)
@@ -465,6 +509,120 @@ function decideStatus(x) {
   return { status: 'ready_for_review', notes: notes };
 }
 
+// ---- Approval and publication (Milestone 6)
+
+/** Is this email an active approver? rows = Editors tab rows [email, name, active, domains, approver]. */
+function isApprover(rows, email) {
+  var e = String(email || '').trim().toLowerCase();
+  var yes = function (v) { return ['yes', 'y', 'true'].indexOf(String(v == null ? '' : v).trim().toLowerCase()) >= 0; };
+  return !!e && (rows || []).some(function (r) {
+    return String(r[0] || '').trim().toLowerCase() === e && yes(r[2]) && yes(r[4]);
+  });
+}
+
+/** Name of an editor from the Editors tab, '' if none. Never the email. */
+function editorName(rows, email) {
+  var e = String(email || '').trim().toLowerCase();
+  var hit = (rows || []).filter(function (r) { return String(r[0] || '').trim().toLowerCase() === e; })[0];
+  return hit ? String(hit[1] || '').trim() : '';
+}
+
+function splitList_(s, sep) {
+  return String(s == null ? '' : s).split(sep).map(function (x) { return x.trim(); }).filter(Boolean);
+}
+
+/** Public file name of a study. TEST studies get a test- prefix so they never collide with real ones. */
+function publishedId(studyId, env) {
+  return (env === 'LIVE' ? '' : 'test-') + String(studyId).trim().toLowerCase();
+}
+
+/** Version the next publication will carry: 1 the first time, then one more each time. */
+function nextVersion(row) {
+  return String(row.published_at || '').trim() ? (Number(row.version) || 1) + 1 : 1;
+}
+
+/**
+ * The public record (same shape as src/data/studies/*.json) built from a
+ * queue row. o: { env, version, publishedAt (yyyy-MM-dd), today, withdrawn }.
+ */
+function recordFromRow(row, o) {
+  var text = function (v) { return String(v == null ? '' : v).trim(); };
+  var orNull = function (v) { return text(v) || null; };
+  var rec = {
+    study_id: publishedId(row.study_id, o.env),
+    sample: o.env !== 'LIVE',
+    title: text(row.title),
+    authors: splitList_(row.authors, ';'),
+    journal: text(row.journal),
+    year: Number(row.year) || 0,
+    volume_pages: orNull(row.citation),
+    doi: orNull(row.doi),
+    pmid: orNull(row.pmid),
+    publication_url: orNull(row.publication_url),
+    primary_tumour_sites: splitList_(row.primary_tumour_sites, ','),
+    clinical_domains: splitList_(row.clinical_domains, ','),
+    study_types: splitList_(row.study_types, ','),
+    stripe_index: Number(row.stripe_index) || 0,
+    question: text(row.question),
+    findings: text(row.findings),
+    so_what: text(row.so_what),
+    caveats: orNull(row.caveats),
+    curated_by: text(row.curated_by),
+    published_at: o.publishedAt || o.today,
+    version: o.version,
+  };
+  if (o.version > 1) rec.updated_on = o.today;
+  if (o.withdrawn) rec.withdrawn = { date: o.today, reason: text(o.withdrawn) };
+  return rec;
+}
+
+/** Problems that stop a record from being published, as plain sentences. */
+function checkRecord(rec) {
+  var out = [];
+  if (!rec.title) out.push('Title is missing.');
+  if (!rec.authors.length) out.push('Authors are missing.');
+  if (!rec.journal) out.push('Journal is missing.');
+  if (!/^\d{4}$/.test(String(rec.year))) out.push('Year is missing or not a 4-digit year.');
+  if (!rec.doi && !rec.pmid && !rec.publication_url) out.push('Add a DOI, a PMID or a link to the publication.');
+  var dims = [['primary_tumour_sites', NW.SITES, 'Primary tumour site'], ['clinical_domains', NW.DOMAINS, 'Clinical domain'], ['study_types', NW.TYPES, 'Study type']];
+  dims.forEach(function (d) {
+    var ok = d[1].map(function (x) { return x.id; });
+    if (!rec[d[0]].length) out.push(d[2] + ': at least one is needed.');
+    rec[d[0]].forEach(function (v) { if (ok.indexOf(v) < 0) out.push(d[2] + ': "' + v + '" is not a known choice.'); });
+  });
+  if ([1, 2, 3, 4, 5].indexOf(rec.stripe_index) < 0) out.push('Stripe Index must be 1 to 5.');
+  out = out.concat(checkNarrative(rec));
+  if (!rec.curated_by) out.push('Curated by is empty: add the editor\'s name in the Editors tab or the curated_by column.');
+  else if (rec.curated_by.indexOf('@') >= 0) out.push('Curated by must be a name, not an email address.');
+  if (rec.withdrawn && !rec.withdrawn.reason) out.push('A withdrawal needs a reason.');
+  return out;
+}
+
+/**
+ * The approved content as one text, used for the approval fingerprint.
+ * Version, dates and the sample flag are left out: only what an approver reads counts.
+ */
+function contentText(rec) {
+  var keys = ['study_id', 'title', 'authors', 'journal', 'year', 'volume_pages', 'doi', 'pmid', 'publication_url',
+    'primary_tumour_sites', 'clinical_domains', 'study_types', 'stripe_index', 'question', 'findings', 'so_what', 'caveats', 'curated_by'];
+  return JSON.stringify(keys.map(function (k) { return [k, rec[k] == null ? null : rec[k]]; }));
+}
+
+/** Branch name for one publication; one per study and version, so re-runs reuse it. */
+function branchName(publicId, version) {
+  return 'publish/' + publicId + '-v' + version;
+}
+
+function versionFromBranch(ref) {
+  var m = String(ref || '').match(/-v(\d+)$/);
+  return m ? Number(m[1]) : null;
+}
+
+function prNumberFromUrl(url) {
+  var m = String(url || '').match(/\/pull\/(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+
 // ============================================================ 3. PubMed and Crossref
 
 /** Temporary failure (network, rate limit, server error): worth retrying later. */
@@ -600,10 +758,37 @@ function setStatus_(row, to, by, details) {
   row.status = to;
 }
 
-function activeEditors_() {
+/** Editors tab rows, by column name order of NW.EDITOR_HEADERS: [email, name, active, domains, approver]. */
+function editorRows_() {
   var sh = ss_().getSheetByName(NW.TABS.editors);
   if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues();
+  var map = headerMap_(sh);
+  var values = sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues();
+  return values.map(function (v) {
+    return NW.EDITOR_HEADERS.map(function (h) { return map[h] ? v[map[h] - 1] : ''; });
+  });
+}
+
+function activeEditors_() { return editorRows_(); }
+
+function approverEmails_() {
+  var rows = editorRows_();
+  return rows.filter(function (r) { return isApprover(rows, r[0]); }).map(function (r) { return String(r[0]).trim().toLowerCase(); });
+}
+
+function today_() {
+  return Utilities.formatDate(new Date(), ss_().getSpreadsheetTimeZone() || 'Etc/UTC', 'yyyy-MM-dd');
+}
+
+/** A date cell as yyyy-MM-dd (Sheets turns typed dates into Date objects). */
+function isoDate_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, ss_().getSpreadsheetTimeZone() || 'Etc/UTC', 'yyyy-MM-dd');
+  return String(v || '').trim().slice(0, 10);
+}
+
+/** Who is using the menu. Blank if Google will not say. */
+function currentUser_() {
+  return String(Session.getActiveUser().getEmail() || Session.getEffectiveUser().getEmail() || '').trim().toLowerCase();
 }
 
 // ============================================================ 5. Intake
@@ -719,6 +904,11 @@ function recheckSelected() {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('NET Worth')
     .addItem('Re-check selected study', 'recheckSelected')
+    .addSeparator()
+    .addItem('Approve and publish selected study', 'approveSelected')
+    .addItem('Withdraw selected study', 'withdrawSelected')
+    .addItem('Check publication status', 'checkPublicationsNow')
+    .addSeparator()
     .addItem('Show form links', 'showFormLinks')
     .addSeparator()
     .addItem('Set up (first time, safe to repeat)', 'setUpNetWorth')
@@ -742,13 +932,17 @@ function ensureTab_(name, headers, index) {
   return sh;
 }
 
-function protectForOwner_(sh, description) {
+function protectForOwner_(sh, description, alsoAllowed) {
   var existing = sh.getProtections(SpreadsheetApp.ProtectionType.SHEET);
   var p = existing.length ? existing[0] : sh.protect();
   p.setDescription(description);
   var me = Session.getEffectiveUser();
+  var keep = [me.getEmail().toLowerCase()].concat(alsoAllowed || []);
   p.addEditor(me);
-  p.removeEditors(p.getEditors().filter(function (u) { return u.getEmail() !== me.getEmail(); }));
+  p.removeEditors(p.getEditors().filter(function (u) { return keep.indexOf(u.getEmail().toLowerCase()) < 0; }));
+  (alsoAllowed || []).forEach(function (email) {
+    try { p.addEditor(email); } catch (e) { console.log('Could not allow ' + email + ' (share the Sheet with them first).'); }
+  });
   if (p.canDomainEdit()) p.setDomainEdit(false);
 }
 
@@ -802,4 +996,261 @@ function showFormLinks() {
   if (!id) return SpreadsheetApp.getUi().alert('Run NET Worth → Set up first.');
   var form = FormApp.openById(id);
   SpreadsheetApp.getUi().alert('Link for editors:\n' + form.getPublishedUrl() + '\n\nEdit the form:\n' + form.getEditUrl());
+}
+
+// ============================================================ 7. Approval and publication
+
+var GITHUB_API = 'https://api.github.com';
+
+function repo_() { return PropertiesService.getScriptProperties().getProperty('GITHUB_REPO') || 'torontonets/NETworth'; }
+
+/** One GitHub API call. Returns parsed JSON, null for 404; throws with GitHub's message otherwise. */
+function gh_(method, path, body) {
+  var token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) throw new Error('Publishing is not set up in this Sheet (no GITHUB_TOKEN in Script properties).');
+  var opts = {
+    method: method, muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+  };
+  if (body) { opts.contentType = 'application/json'; opts.payload = JSON.stringify(body); }
+  var res = UrlFetchApp.fetch(GITHUB_API + path, opts);
+  var code = res.getResponseCode();
+  var json = null;
+  try { json = res.getContentText() ? JSON.parse(res.getContentText()) : {}; } catch (e) { json = {}; }
+  if (code === 404) return null;
+  if (code >= 300) {
+    var why = code === 401 ? 'the GitHub token is wrong or has expired' : code === 403 ? 'the GitHub token does not have permission' : (json && json.message) || ('HTTP ' + code);
+    throw new Error('GitHub refused (' + code + '): ' + why + '.');
+  }
+  return json;
+}
+
+/** The record for a row, with its current fingerprint. */
+function buildRecord_(row, withdrawn) {
+  var editors = editorRows_();
+  var r = {};
+  for (var k in row) r[k] = row[k];
+  if (!String(r.curated_by || '').trim()) r.curated_by = editorName(editors, row.submitted_by);
+  var rec = recordFromRow(r, {
+    env: env_(), version: nextVersion(r), publishedAt: isoDate_(r.published_at), today: today_(), withdrawn: withdrawn,
+  });
+  return { rec: rec, hash: fingerprint_(rec) };
+}
+
+function fingerprint_(rec) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, contentText(rec), Utilities.Charset.UTF_8);
+  return Utilities.base64Encode(bytes);
+}
+
+/**
+ * Send one record to GitHub as a pull request that merges itself when the
+ * site's build check passes. Safe to repeat: the same study and version reuse
+ * the same branch and pull request, and the file is always the study's own,
+ * so a study can never appear twice.
+ */
+function publishRecord_(rec, approverName) {
+  var repo = repo_(), owner = repo.split('/')[0];
+  var branch = branchName(rec.study_id, rec.version);
+  var path = 'src/data/studies/' + rec.study_id + '.json';
+  var open = gh_('get', '/repos/' + repo + '/pulls?state=open&head=' + encodeURIComponent(owner + ':' + branch)) || [];
+  if (open.length) return { pr: open[0], note: '' };
+
+  var main = gh_('get', '/repos/' + repo + '/git/ref/heads/main');
+  if (!gh_('get', '/repos/' + repo + '/git/ref/heads/' + branch)) {
+    gh_('post', '/repos/' + repo + '/git/refs', { ref: 'refs/heads/' + branch, sha: main.object.sha });
+  }
+  var existing = gh_('get', '/repos/' + repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch));
+  var action = rec.withdrawn ? 'Withdraw' : rec.version > 1 ? 'Update' : 'Publish';
+  var message = action + ' ' + rec.study_id + ' (version ' + rec.version + '): ' + rec.title;
+  var file = { message: message, branch: branch,
+    content: Utilities.base64Encode(JSON.stringify(rec, null, 2) + '\n', Utilities.Charset.UTF_8) };
+  if (existing && existing.sha) file.sha = existing.sha;
+  gh_('put', '/repos/' + repo + '/contents/' + path, file);
+
+  var pr = gh_('post', '/repos/' + repo + '/pulls', {
+    title: message, head: branch, base: 'main',
+    body: action + ' of study ' + rec.study_id + ', version ' + rec.version + ', approved by ' + approverName +
+      ' in the NET Worth editorial queue (' + env_() + ').' + (rec.withdrawn ? '\n\nReason: ' + rec.withdrawn.reason : '') +
+      '\n\nOpened automatically by the editorial script. It merges itself once the build check passes.',
+  });
+  var note = '';
+  try {
+    var auto = gh_('post', '/graphql', {
+      query: 'mutation($id: ID!) { enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: SQUASH}) { clientMutationId } }',
+      variables: { id: pr.node_id },
+    });
+    if (auto && auto.errors && auto.errors.length) note = ' Automatic merge is not on, so merge the pull request on GitHub (' + auto.errors[0].message + ').';
+  } catch (e) {
+    note = ' Automatic merge is not on, so merge the pull request on GitHub (' + e.message + ').';
+  }
+  return { pr: pr, note: note };
+}
+
+/** The Queue row the user has selected, or null after telling them why. */
+function selectedRow_() {
+  var ui = SpreadsheetApp.getUi();
+  var sh = ss_().getActiveSheet();
+  if (sh.getName() !== NW.TABS.queue) { ui.alert('Select a study row in the Queue tab first.'); return null; }
+  var rowNum = sh.getActiveRange().getRow();
+  var row = readQueue_().filter(function (r) { return r._row === rowNum; })[0];
+  if (!row || !row.study_id) { ui.alert('Select a study row in the Queue tab first.'); return null; }
+  return row;
+}
+
+function requireApprover_() {
+  var me = currentUser_();
+  if (isApprover(editorRows_(), me)) return me;
+  SpreadsheetApp.getUi().alert(me
+    ? 'Only approvers can do this. ' + me + ' is not marked approver = yes in the Editors tab.'
+    : 'Google did not say which account is using the Sheet, so approval is not possible. Reload the Sheet and try again.');
+  return null;
+}
+
+/** Menu: approve the selected study and publish it. Also retries a failed publication. */
+function approveSelected() {
+  var ui = SpreadsheetApp.getUi();
+  var row = selectedRow_();
+  if (!row) return;
+  var me = requireApprover_();
+  if (!me) return;
+  if (String(row.github_pr || '').trim()) return ui.alert(row.study_id + ' is already waiting on GitHub:\n' + row.github_pr + '\n\nUse NET Worth → Check publication status.');
+  if (['ready_for_review', 'approved'].indexOf(row.status) < 0) {
+    return ui.alert(row.study_id + ' is ' + row.status + '. Only a study that is ready_for_review can be approved.' +
+      (row.status === 'duplicate' || row.status === 'revision_required' ? ' If it is fine as it is, set its status to ready_for_review first.' : ''));
+  }
+  var b = buildRecord_(row);
+  var problems = checkRecord(b.rec);
+  if (problems.length) return ui.alert(row.study_id + ' cannot be published yet:\n\n• ' + problems.join('\n• '));
+  if (row.status === 'approved' && row.approved_version_hash !== b.hash) {
+    setStatus_(row, 'ready_for_review', me, 'Content changed after approval.');
+    writeFields_(row._row, { notes: 'Content changed after approval: approve again to publish it.' });
+    return ui.alert(row.study_id + ' changed after it was approved, so it needs a new approval. Choose Approve and publish again.');
+  }
+  var answer = ui.alert('Approve and publish ' + b.rec.study_id + '?',
+    b.rec.title + '\n\nVersion ' + b.rec.version + (b.rec.version > 1 ? ' (an update: the same web address keeps working)' : '') +
+    '.\nIt appears on the website about 5 minutes after GitHub\'s check passes.', ui.ButtonSet.YES_NO);
+  if (answer !== ui.Button.YES) return;
+
+  var name = editorName(editorRows_(), me) || 'an editor-in-chief';
+  if (row.status !== 'approved') {
+    writeFields_(row._row, { approved_by: me, approved_at: now_(), approved_version_hash: b.hash, curated_by: b.rec.curated_by });
+    setStatus_(row, 'approved', me, 'Approved version ' + b.rec.version + '.');
+  }
+  try {
+    var out = publishRecord_(b.rec, name);
+    writeFields_(row._row, { github_pr: out.pr.html_url, notes: 'Sent to GitHub (pull request #' + out.pr.number + ').' + out.note });
+    audit_(row.study_id, 'publish_requested', me, 'approved', 'approved', out.pr.html_url + out.note);
+    ui.alert(b.rec.study_id + ' sent to GitHub.\n\nIts status changes to published within about 10 minutes.' + out.note);
+  } catch (e) {
+    writeFields_(row._row, { notes: 'Approved, but publication failed: ' + e.message + ' Choose Approve and publish again once fixed.' });
+    audit_(row.study_id, 'publish_failed', me, 'approved', 'approved', e.message);
+    ui.alert('Approved, but publication failed:\n\n' + e.message);
+  }
+}
+
+/** Menu: withdraw a published study. Its page stays, with a withdrawal notice (Q18). */
+function withdrawSelected() {
+  var ui = SpreadsheetApp.getUi();
+  var row = selectedRow_();
+  if (!row) return;
+  var me = requireApprover_();
+  if (!me) return;
+  if (row.status !== 'published') return ui.alert(row.study_id + ' is ' + row.status + '. Only a published study can be withdrawn.');
+  if (String(row.github_pr || '').trim()) return ui.alert(row.study_id + ' is already waiting on GitHub:\n' + row.github_pr);
+  var reply = ui.prompt('Withdraw ' + row.study_id + '?', 'Reason, shown on the study page (for example: "Retracted by the journal on 2 March 2027."):', ui.ButtonSet.OK_CANCEL);
+  if (reply.getSelectedButton() !== ui.Button.OK) return;
+  var reason = reply.getResponseText().trim();
+  if (!reason) return ui.alert('A reason is needed. Nothing was changed.');
+  var b = buildRecord_(row, reason);
+  try {
+    var out = publishRecord_(b.rec, editorName(editorRows_(), me) || 'an editor-in-chief');
+    writeFields_(row._row, { withdrawn_reason: reason, github_pr: out.pr.html_url, notes: 'Withdrawal sent to GitHub (pull request #' + out.pr.number + ').' + out.note });
+    audit_(row.study_id, 'withdraw_requested', me, 'published', 'published', reason + ' · ' + out.pr.html_url);
+    ui.alert('Withdrawal sent to GitHub. The status changes to archived within about 10 minutes.' + out.note);
+  } catch (e) {
+    audit_(row.study_id, 'withdraw_failed', me, 'published', 'published', e.message);
+    ui.alert('Withdrawal failed, nothing changed on the website:\n\n' + e.message);
+  }
+}
+
+/**
+ * Every 5 minutes: for each study waiting on GitHub, record the outcome.
+ * Merged → published (or archived for a withdrawal). Closed without merging → back to review.
+ */
+function syncPublications() {
+  readQueue_().forEach(function (row) {
+    var n = prNumberFromUrl(row.github_pr);
+    if (!n) return;
+    var pr;
+    try { pr = gh_('get', '/repos/' + repo_() + '/pulls/' + n); } catch (e) { console.log(row.study_id + ': ' + e.message); return; }
+    if (!pr || (pr.state === 'open')) return;
+    var withdrawal = !!String(row.withdrawn_reason || '').trim();
+    if (pr.merged) {
+      var version = versionFromBranch(pr.head.ref) || nextVersion(row);
+      var day = String(pr.merged_at || '').slice(0, 10) || today_();
+      writeFields_(row._row, { version: version, github_pr: '', notes: (withdrawal ? 'Withdrawn' : 'Published') + ' on the website (version ' + version + ', ' + day + ').' });
+      if (!String(row.published_at || '').trim()) writeFields_(row._row, { published_at: day });
+      audit_(row.study_id, withdrawal ? 'withdrawn' : 'published', 'script', row.status, '', pr.html_url);
+      try { gh_('delete', '/repos/' + repo_() + '/git/refs/heads/' + pr.head.ref); } catch (e) { /* branch already gone */ }
+      var now = findRow_(row.study_id);
+      // Edited while GitHub was publishing? The approved version is online; the edit needs approval.
+      var changed = !withdrawal && fingerprint_(buildRecordAsPublished_(now, version)) !== now.approved_version_hash;
+      if (withdrawal) setStatus_(now, 'archived', 'script', 'Withdrawn: ' + row.withdrawn_reason);
+      else if (changed) {
+        setStatus_(now, 'ready_for_review', 'script', 'Published the approved version; later edits need approval.');
+        writeFields_(now._row, { notes: 'Version ' + version + ' is online. The row was edited after approval: approve again to publish the edits.' });
+      } else setStatus_(now, 'published', 'script', 'Version ' + version + ' is online.');
+    } else {
+      writeFields_(row._row, { github_pr: '', withdrawn_reason: '', notes: 'The pull request was closed on GitHub without publishing. ' +
+        (withdrawal ? 'The study is still online.' : 'Approve and publish again when ready.') });
+      audit_(row.study_id, 'publish_cancelled', 'script', row.status, '', pr.html_url);
+      if (!withdrawal) setStatus_(findRow_(row.study_id), 'ready_for_review', 'script', 'Publication cancelled on GitHub.');
+    }
+  });
+}
+
+/** Fingerprint input for a row as it stands, ignoring version (the fingerprint ignores it anyway). */
+function buildRecordAsPublished_(row, version) {
+  var r = {};
+  for (var k in row) r[k] = row[k];
+  return recordFromRow(r, { env: env_(), version: version, publishedAt: isoDate_(r.published_at), today: today_() });
+}
+
+/** Menu: check GitHub now instead of waiting for the 5-minute check. */
+function checkPublicationsNow() {
+  syncPublications();
+  var waiting = readQueue_().filter(function (r) { return prNumberFromUrl(r.github_pr); });
+  SpreadsheetApp.getUi().alert(waiting.length
+    ? 'Still waiting on GitHub: ' + waiting.map(function (r) { return r.study_id; }).join(', ') + '.\nGitHub usually takes 1–3 minutes to check a study.'
+    : 'Nothing is waiting on GitHub.');
+}
+
+/**
+ * Edit trigger (installed by setup). Q17: any change to an approved or published
+ * study's content needs a new approval. Status cannot be typed as approved,
+ * published or archived: only the menu does that.
+ */
+function handleEdit(e) {
+  var range = e && e.range;
+  if (!range || range.getSheet().getName() !== NW.TABS.queue || range.getRow() < 2) return;
+  var sh = range.getSheet(), map = headerMap_(sh), by = (e.user && e.user.getEmail && e.user.getEmail()) || 'someone with edit access';
+  var cols = [];
+  for (var h in map) if (map[h] >= range.getColumn() && map[h] < range.getColumn() + range.getNumColumns()) cols.push(h);
+
+  if (cols.length === 1 && cols[0] === 'status' && range.getNumRows() === 1 && e.value !== e.oldValue &&
+      ['approved', 'published', 'archived'].indexOf(e.value) >= 0) {
+    range.setValue(e.oldValue || 'ready_for_review');
+    ss_().toast('Use the NET Worth menu to approve, publish or withdraw a study.', 'Status not changed', 8);
+    audit_(sh.getRange(range.getRow(), map.study_id).getValue(), 'blocked', by, e.oldValue || '', e.value, 'Status typed by hand; reverted.');
+    return;
+  }
+  if (!cols.some(function (c) { return NW.CONTENT_COLUMNS.indexOf(c) >= 0; })) return;
+  for (var r = range.getRow(); r < range.getRow() + range.getNumRows(); r++) {
+    var row = readQueue_().filter(function (x) { return x._row === r; })[0];
+    if (!row || ['approved', 'published'].indexOf(row.status) < 0) continue;
+    if (String(row.github_pr || '').trim()) continue; // syncPublications handles edits made while GitHub is publishing
+    setStatus_(row, 'ready_for_review', by, 'Edited after approval (' + cols.join(', ') + ').');
+    writeFields_(row._row, { notes: 'Edited after approval: approve again to publish the change.' +
+      (row.published_at ? ' The website keeps showing the approved version until then.' : '') });
+  }
 }

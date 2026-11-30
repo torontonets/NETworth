@@ -102,7 +102,8 @@ const allowed = {
             <li data-id={s.study_id}>
               <div class="glyph-cell"><StripeIndex level={s.stripe_index} size="sm" interactive={false} /></div>
               <div class="entry">
-                <a href={`${base}/studies/${s.study_id}/`} class="rtitle">{s.title}</a>
+                <a href={`${base}/studies/${s.study_id}/`} class="rtitle">{s.topic ?? s.title}</a>
+                {s.topic && <p class="paper">{s.title}</p>}
                 <p class="cite">{shortAuthors(s.authors)} <em>{s.journal}</em>. {s.year}{s.volume_pages ? `;${s.volume_pages}` : ''}</p>
                 <p class="tagline">
                   {[
@@ -175,6 +176,7 @@ const allowed = {
   .entry { flex: 1 1 auto; min-width: 0; }
   .rtitle { font-family: var(--nw-font-serif); font-size: 22px; line-height: 1.3; color: var(--nw-carbon); text-decoration: none; }
   .rtitle:hover { color: var(--nw-cerulean-ink); text-decoration: underline; }
+  .paper { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--nw-ink-2); }
   .cite { margin: 6px 0 0; font-size: 14px; color: var(--nw-ink-3); }
   .tagline { margin: 4px 0 0; font-size: 14px; color: var(--nw-ink-2); }
   .empty { padding: 40px 0; border-bottom: var(--nw-rule-item); }

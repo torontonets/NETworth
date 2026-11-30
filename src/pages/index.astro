@@ -78,7 +78,8 @@ const recent = studies.slice(0, 6);
         <li>
           <p class="date"><time datetime={s.published_at}>{fmt(s.published_at)}</time></p>
           <div class="entry">
-            <a href={`${base}/studies/${s.study_id}/`} class="rtitle">{s.title}</a>
+            <a href={`${base}/studies/${s.study_id}/`} class="rtitle">{s.topic ?? s.title}</a>
+                {s.topic && <p class="paper">{s.title}</p>}
             <p class="cite">
               {shortAuthors(s.authors)} <em>{s.journal}</em>. {s.year}{s.volume_pages ? `;${s.volume_pages}` : ''}
             </p>
@@ -160,6 +161,7 @@ const recent = studies.slice(0, 6);
   .entry { flex: 1 1 520px; min-width: 0; }
   .rtitle { font-family: var(--nw-font-serif); font-size: 23px; line-height: 1.3; color: var(--nw-carbon); text-decoration: none; }
   .rtitle:hover { color: var(--nw-cerulean-ink); text-decoration: underline; }
+  .paper { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--nw-ink-2); }
   .cite { margin: 6px 0 0; font-size: 14px; color: var(--nw-ink-3); }
   .rtags { margin-top: 10px; }
 

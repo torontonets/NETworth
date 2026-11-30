@@ -239,3 +239,16 @@ test('notifications: addresses come from the setting, the email names the study 
   assert.match(m.body, /https:\/\/sheet/);
   assert.deepEqual(plain(ctx.NOTIFY_STATUSES), ['ready_for_review', 'revision_required', 'duplicate']);
 });
+
+test('topic: optional headline; records without one keep their approval fingerprint', () => {
+  const o = { env: 'LIVE', version: 1, publishedAt: '', today: '2026-12-01' };
+  const without = plain(ctx.recordFromRow(queueRow, o));
+  assert.equal('topic' in without, false);
+  const withTopic = plain(ctx.recordFromRow({ ...queueRow, topic: '  Lanreotide in advanced GEP-NETs ' }, o));
+  assert.equal(withTopic.topic, 'Lanreotide in advanced GEP-NETs');
+  assert.deepEqual(validateStudy(withTopic), []);
+  assert.equal(ctx.contentText(without).includes('topic'), false, 'old fingerprints unchanged');
+  assert.notEqual(ctx.contentText(withTopic), ctx.contentText(without));
+  const long = plain(ctx.recordFromRow({ ...queueRow, topic: Array(13).fill('w').join(' ') }, o));
+  assert.deepEqual(validateStudy(long), ['topic: 13 words (limit 12)']);
+});

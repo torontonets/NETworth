@@ -139,13 +139,15 @@ var NW = {
     'version', 'notes', 'submitter_notes', 'attempts',
     // Added in Milestone 6 (setup appends them at the end of an existing Sheet).
     'curated_by', 'withdrawn_reason', 'github_pr',
+    // Added 1 Dec 2026: short headline shown above the paper title.
+    'topic',
   ],
 
   // Columns whose change after approval needs a new approval (Q17: any change).
   CONTENT_COLUMNS: [
     'doi', 'pmid', 'publication_url', 'title', 'authors', 'journal', 'year', 'citation',
     'primary_tumour_sites', 'clinical_domains', 'study_types', 'stripe_index',
-    'question', 'findings', 'so_what', 'caveats', 'curated_by',
+    'question', 'findings', 'so_what', 'caveats', 'curated_by', 'topic',
   ],
   // Filled by the script during approval and publication.
   SCRIPT_COLUMNS: ['approved_by', 'approved_at', 'approved_version_hash', 'published_at', 'version', 'withdrawn_reason', 'github_pr'],
@@ -192,6 +194,7 @@ var NW = {
   ],
 
   WORD_LIMITS: { question: 50, findings: 50, so_what: 50, caveats: 30, total: 180 },
+  TOPIC_WORDS: 12,
   MAX_ATTEMPTS: 3,
   TITLE_SIMILARITY: 0.85,
 
@@ -202,6 +205,7 @@ var NW = {
     domains: 'Clinical domain',
     types: 'Study type',
     stripe: 'Stripe Index',
+    topic: 'Topic',
     question: 'Question',
     findings: 'Findings',
     so_what: 'So what?',
@@ -242,6 +246,7 @@ function checkNarrative(f) {
     if (k !== 'caveats' && n === 0) out.push(names[k] + ' is empty.');
     if (n > L[k]) out.push(names[k] + ' has ' + n + ' words (limit ' + L[k] + ').');
   });
+  if (f.topic != null && wordCount(f.topic) > NW.TOPIC_WORDS) out.push('Topic has ' + wordCount(f.topic) + ' words (limit ' + NW.TOPIC_WORDS + ').');
   var total = wordCount(f.question) + wordCount(f.findings) + wordCount(f.so_what) + wordCount(f.caveats);
   if (total > L.total) out.push('Narrative has ' + total + ' words in total (limit ' + L.total + ').');
   return out;
@@ -492,6 +497,7 @@ function parseSubmission(answers, email) {
     findings: text(Q.findings),
     so_what: text(Q.so_what),
     caveats: text(Q.caveats),
+    topic: text(Q.topic),
     submitter_notes: text(Q.notes),
     problems: unknown.length ? ['Unrecognized choices: ' + unknown.join('; ') + '.'] : [],
   };
@@ -576,6 +582,7 @@ function recordFromRow(row, o) {
     published_at: o.publishedAt || o.today,
     version: o.version,
   };
+  if (text(row.topic)) rec.topic = text(row.topic);
   if (o.version > 1) rec.updated_on = o.today;
   if (o.withdrawn) rec.withdrawn = { date: o.today, reason: text(o.withdrawn) };
   return rec;
@@ -610,7 +617,10 @@ function checkRecord(rec) {
 function contentText(rec) {
   var keys = ['study_id', 'title', 'authors', 'journal', 'year', 'volume_pages', 'doi', 'pmid', 'publication_url',
     'primary_tumour_sites', 'clinical_domains', 'study_types', 'stripe_index', 'question', 'findings', 'so_what', 'caveats', 'curated_by'];
-  return JSON.stringify(keys.map(function (k) { return [k, rec[k] == null ? null : rec[k]]; }));
+  var pairs = keys.map(function (k) { return [k, rec[k] == null ? null : rec[k]]; });
+  // topic was added later: only part of the fingerprint when filled, so earlier approvals stay valid.
+  if (rec.topic) pairs.push(['topic', rec.topic]);
+  return JSON.stringify(pairs);
 }
 
 /** Branch name for one publication; one per study and version, so re-runs reuse it. */
@@ -844,7 +854,7 @@ function handleFormSubmit(e) {
       study_id: studyId, status: 'submitted', submitted_at: now_(), submitted_by: sub.submitted_by,
       raw_identifier: sub.raw_identifier, primary_tumour_sites: sub.primary_tumour_sites,
       clinical_domains: sub.clinical_domains, study_types: sub.study_types, stripe_index: sub.stripe_index,
-      question: sub.question, findings: sub.findings, so_what: sub.so_what, caveats: sub.caveats,
+      question: sub.question, findings: sub.findings, so_what: sub.so_what, caveats: sub.caveats, topic: sub.topic,
       submitter_notes: sub.submitter_notes, notes: sub.problems.join(' '), version: 1, attempts: 0, updated_at: now_(),
     };
     var row = [];
@@ -1023,7 +1033,7 @@ function buildForm_(form) {
     .setCollectEmail(true);
   try { form.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED); } catch (e) { /* older API: setCollectEmail is enough */ }
 
-  if (form.getItems().length) { syncChoices_(form); return false; }
+  if (form.getItems().length) { syncChoices_(form); ensureTopicItem_(form); return false; }
 
   var para = function (title, help, n, required) {
     form.addParagraphTextItem().setTitle(title).setHelpText(help).setRequired(required).setValidation(wordValidation_(n));
@@ -1041,10 +1051,29 @@ function buildForm_(form) {
   var s = form.addMultipleChoiceItem().setTitle(Q.stripe).setRequired(true)
     .setHelpText('How specific is this evidence? Specificity, not quality.');
   s.setChoices(stripeChoices().map(function (c) { return s.createChoice(c); }));
+  addTopicItem_(form);
   narrativeSpecs_().forEach(function (p) { para(p.title, p.help, p.limit, p.required); });
   form.addParagraphTextItem().setTitle(Q.notes).setRequired(false)
     .setHelpText('Anything Julie or Thor should know. Not published.');
   return true;
+}
+
+function addTopicItem_(form) {
+  var n = NW.TOPIC_WORDS;
+  var v = FormApp.createTextValidation().requireTextMatchesPattern('^\\s*\\S+(\\s+\\S+){0,' + (n - 1) + '}\\s*$')
+    .setHelpText('Please keep this to ' + n + ' words or fewer.').build();
+  return form.addTextItem().setTitle(NW.Q.topic).setRequired(true).setValidation(v)
+    .setHelpText('Up to ' + n + ' words. A short headline shown above the paper title, e.g. "Cabozantinib after progression in advanced NETs".');
+}
+
+/** Existing form without the Topic question: add it, placed right after the Stripe Index. */
+function ensureTopicItem_(form) {
+  var items = form.getItems();
+  if (items.some(function (it) { return it.getTitle() === NW.Q.topic; })) return;
+  var item = addTopicItem_(form);
+  var stripeAt = -1;
+  items.forEach(function (it, i) { if (it.getTitle() === NW.Q.stripe) stripeAt = i; });
+  if (stripeAt >= 0) form.moveItem(item.getIndex(), stripeAt + 1);
 }
 
 /** The four narrative questions: title, help text, word limit. */

@@ -1,0 +1,41 @@
+{
+  "study_id": "test-nw-0001",
+  "sample": true,
+  "title": "Incidence and Survival of Gastro-Entero-Pancreatic Neuroendocrine Neoplasms in the Contemporary Era",
+  "authors": [
+    "Hallet J",
+    "Meloche-Dumas L",
+    "Sarzo C",
+    "Court C",
+    "Armah J",
+    "Ding A",
+    "Chan WC",
+    "Singh S"
+  ],
+  "journal": "JAMA Netw Open",
+  "year": 2026,
+  "volume_pages": "9(6):e2616492",
+  "doi": "10.1001/jamanetworkopen.2026.16492",
+  "pmid": "42234426",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi"
+  ],
+  "clinical_domains": [
+    "epidemiology",
+    "survivorship"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "How have incidence, overall survival and cancer-specific survival of gastro-entero-pancreatic NENs changed over two decades? Population-based cohort of 12,877 adults in Ontario, Canada, 2000–2023.",
+  "findings": "Incidence rose from 1.83 to 7.46 per 100,000 per year, almost entirely nonmetastatic disease. Ten-year overall survival 63.3%; cancer-specific survival 76.4% (93.6% without, 51.3% with synchronous metastases).",
+  "so_what": "The rising burden of GEP-NENs appears driven by detection of nonmetastatic disease, not more advanced presentations. With long survival, prevalence and demand for surveillance and survivorship care will keep growing. Site- and metastasis-stratified estimates offer contemporary benchmarks for counseling and trial design.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

@@ -59,9 +59,16 @@ Status: built, awaiting Julie's setup and test in the TEST Sheet · 30 November 
 ## Known limits
 
 - PubMed and Crossref could not be reached from the build environment, so the network calls were not exercised there. The parsers were tested against response samples in the documented formats. **Julie's TEST run (guide Part F) is the end-to-end check.**
-- A web link that contains no DOI and is not a PubMed address gets no metadata. It is flagged for details to be added by hand.
+- For a web link with no DOI in it, the script reads the article page's standard `citation_doi` tag. Some journals block automated reading; then the row is flagged for the DOI or details to be added by hand.
 - The form is created in the top level of My Drive; the guide asks Julie to move it into the TEST folder. Moving it automatically would need the script to have full Drive access, which is not worth the extra permission.
+
+## Fixes after Julie's first run (30 Nov 2026)
+
+- Setup ended with a pop-up that waited for a click and timed out when run from the editor. It now writes to the log and shows a non-blocking message.
+- `setUpNetWorth` moved to the top of the file so it is the function selected by default.
+- **Bug:** an editor with an empty `name` cell was treated as not on the list, so the first real submissions were `rejected`. The check now uses only email and `active`, with a test for this case.
+- Links without a DOI: the DOI is now read from the journal page when possible (BJS Open test case).
 
 ## How it was tested
 
-`npm test`: 18 tests pass (10 for the script, 8 for search). The script also passes a JavaScript syntax check. The live end-to-end test is Part F of `docs/07-editorial-intake-guide.md`.
+`npm test`: 20 tests pass (12 for the script, 8 for search). The script also passes a JavaScript syntax check. The live end-to-end test is Part F of `docs/07-editorial-intake-guide.md`.

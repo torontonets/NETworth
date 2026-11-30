@@ -99,4 +99,4 @@ When Claude changes `Code.gs`:
 
 ## Moving to LIVE (Milestone 8)
 
-Repeat Parts A–E in the **LIVE** Sheet, with `ENV` = `LIVE`. That creates a separate LIVE form, so test submissions never reach the real queue.
+Repeat Parts A–E in the **LIVE** Sheet, with `ENV` = `LIVE` set **before** running setup. That creates a separate LIVE form, so test submissions never reach the real queue. Rename the LIVE form file in Drive to **NET Worth study submission – LIVE** so the two are easy to tell apart.

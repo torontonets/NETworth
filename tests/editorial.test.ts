@@ -129,3 +129,19 @@ test('script spelling list matches the website search list', async () => {
   const { SPELLING } = await import('../src/data/synonyms.ts');
   assert.deepEqual(plain(ctx.SPELLING), SPELLING);
 });
+
+test('editor check works whether or not the name column is filled in', () => {
+  assert.equal(ctx.isActiveEditor([['juliehallet@example.org', '', 'yes']], 'JulieHallet@example.org'), true);
+  assert.equal(ctx.isActiveEditor([['a@example.org', 'A', 'Yes ']], 'a@example.org'), true);
+  assert.equal(ctx.isActiveEditor([['a@example.org', 'A', true]], 'a@example.org'), true);
+  assert.equal(ctx.isActiveEditor([['a@example.org', 'A', 'no']], 'a@example.org'), false);
+  assert.equal(ctx.isActiveEditor([['a@example.org', 'A', 'yes']], 'b@example.org'), false);
+  assert.equal(ctx.isActiveEditor([], ''), false);
+});
+
+test('a DOI is read from a journal article page', () => {
+  assert.equal(ctx.extractDoiFromHtml('<head><meta name="citation_doi" content="10.1000/example.123"></head>'), '10.1000/example.123');
+  assert.equal(ctx.extractDoiFromHtml("<meta content='doi:10.1056/NEJMoa1316158' name='dc.identifier'>"), '10.1056/NEJMoa1316158');
+  assert.equal(ctx.extractDoiFromHtml('<meta name="dc.Identifier" content="https://doi.org/10.1200/JCO.22.01013">'), '10.1200/JCO.22.01013');
+  assert.equal(ctx.extractDoiFromHtml('<meta name="description" content="no doi here">'), '');
+});

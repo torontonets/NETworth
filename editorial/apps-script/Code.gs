@@ -233,6 +233,17 @@ function normalizeIdentifier(raw) {
   return out;
 }
 
+/**
+ * DOI from an article web page's HTML, using the standard tags most journals
+ * publish for Google Scholar (citation_doi, dc.identifier). '' if none.
+ */
+function extractDoiFromHtml(html) {
+  var h = String(html || '');
+  var m = h.match(/<meta[^>]+name=["'](?:citation_doi|dc\.identifier|DC\.Identifier|prism\.doi)["'][^>]*content=["']\s*(?:doi:|https?:\/\/(?:dx\.)?doi\.org\/)?(10\.\d{4,9}\/[^"'\s]+)["']/i) ||
+    h.match(/<meta[^>]+content=["']\s*(?:doi:|https?:\/\/(?:dx\.)?doi\.org\/)?(10\.\d{4,9}\/[^"'\s]+)["'][^>]*name=["'](?:citation_doi|dc\.identifier|prism\.doi)["']/i);
+  return m ? m[1] : '';
+}
+
 /** PubMed abbreviates page ranges ("224-33"); write them in full ("224–233"). */
 function expandPages(p) {
   var s = String(p || '').trim();
@@ -389,6 +400,19 @@ function stripeChoices() {
   return NW.STRIPE.map(function (l) { return l.level + ' · ' + l.name + ': ' + l.definition; });
 }
 
+/**
+ * Is this email an active editor? rows = Editors tab rows [email, name, active].
+ * The name column may be empty; only email and active matter.
+ */
+function isActiveEditor(rows, email) {
+  var e = String(email || '').trim().toLowerCase();
+  if (!e) return false;
+  return (rows || []).some(function (r) {
+    var active = String(r[2] == null ? '' : r[2]).trim().toLowerCase();
+    return String(r[0] || '').trim().toLowerCase() === e && ['yes', 'y', 'true'].indexOf(active) >= 0;
+  });
+}
+
 /** Next study ID: nw-0001, nw-0002 … (format pending open question Q7). */
 function nextStudyId(existing) {
   var max = 0;
@@ -494,10 +518,24 @@ function fetchCrossref_(doi) {
 }
 
 /** Metadata for a cleaned-up identifier. Throws TemporaryError if a source is down. */
+/** Try to read the DOI from a publisher's article page. Never throws. */
+function doiFromPage_(url) {
+  try {
+    var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+    return res.getResponseCode() === 200 ? extractDoiFromHtml(res.getContentText()) : '';
+  } catch (e) {
+    return '';
+  }
+}
+
 function getMetadata_(ident) {
+  if (!ident.pmid && !ident.doi && ident.url) {
+    var found = doiFromPage_(ident.url);
+    if (found) ident = { raw: ident.raw, doi: found, pmid: '', url: ident.url, error: '' };
+  }
   if (!ident.pmid && !ident.doi) {
     return { doi: '', pmid: '', title: '', authors: [], journal: '', year: '', citation: '', urlOnly: true,
-      flags: ['Link is not a DOI or PubMed address: add the study details by hand.'] };
+      flags: ['No DOI found at this link (the journal page may block automated reading): add the DOI, or the study details, by hand.'] };
   }
   var pmid = ident.pmid || pmidFromDoi_(ident.doi);
   var pm = pmid ? fetchPubmed_(pmid) : null;
@@ -564,14 +602,8 @@ function setStatus_(row, to, by, details) {
 
 function activeEditors_() {
   var sh = ss_().getSheetByName(NW.TABS.editors);
-  if (!sh || sh.getLastRow() < 2) return {};
-  var out = {};
-  sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues().forEach(function (r) {
-    var email = String(r[0] || '').trim().toLowerCase();
-    var active = String(r[2] || '').trim().toLowerCase();
-    if (email && (active === 'yes' || active === 'y' || active === 'true')) out[email] = String(r[1] || '').trim();
-  });
-  return out;
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues();
 }
 
 // ============================================================ 5. Intake
@@ -612,7 +644,7 @@ function processStudy_(studyId, by) {
   if (!row) return;
   setStatus_(row, 'processing', by);
 
-  var authorized = !!activeEditors_()[String(row.submitted_by).toLowerCase()];
+  var authorized = isActiveEditor(activeEditors_(), row.submitted_by);
   if (!authorized) return finish_(row, decideStatus({ authorized: false }), by);
 
   var ident = normalizeIdentifier(row.raw_identifier);

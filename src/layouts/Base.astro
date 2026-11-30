@@ -44,8 +44,21 @@ const fullTitle = title ? `${title} · NET Worth` : 'NET Worth · Evidence worth
         Design preview. Studies shown are illustrative samples for review, not editorially approved NET Worth content.
       </p>
     </div>
-    {header && <Header />}
+    {header ? <Header /> : (
+      <nav class="wrap home-nav" aria-label="Main">
+        <a href={`${base}/studies/`}>Browse</a>
+        <a href="#stripe-index">Stripe Index</a>
+        <a href={`${base}/about/`}>About</a>
+        <a href={`${base}/team/`}>Team</a>
+      </nav>
+    )}
     <main id="main"><slot /></main>
     <Footer />
   </body>
 </html>
+<style>
+  .home-nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px 28px; padding-top: 20px; font-size: 14px; font-weight: 500; }
+  .home-nav a { color: var(--nw-carbon); text-decoration: none; min-height: 24px; }
+  .home-nav a:hover { color: var(--nw-cerulean-ink); text-decoration: underline; }
+  @media (max-width: 760px) { .home-nav { justify-content: flex-start; gap: 8px 20px; } }
+</style>

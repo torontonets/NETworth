@@ -6,7 +6,9 @@ export interface Person {
   credentials: string;
   title: string;
   specialty: string;
-  centres: string[];
+  /** Institutions, one per line; then city and country once, below them. */
+  institutions: string[];
+  location: string;
   photo: string | null;
   /** Conflicts of interest, as stated by the person. null = not yet received (never shown as "None"). */
   coi: string | null;
@@ -15,13 +17,14 @@ export interface Person {
 export const LEADS: Person[] = [
   {
     name: 'Julie Hallet',
-    credentials: 'MD MSC FRCSC FSSO',
+    credentials: 'MD MSc FRCSC FSSO',
     title: 'Associate Professor of Surgery',
     specialty: 'Surgical Oncology',
-    centres: [
-      'University of Toronto, Toronto, Ontario, Canada',
-      'Susan Leslie Clinic for Neuroendocrine Tumors - Sunnybrook Health Sciences Centre, Toronto, Ontario, Canada',
+    institutions: [
+      'University of Toronto',
+      'Susan Leslie Clinic for Neuroendocrine Tumors - Sunnybrook Health Sciences Centre',
     ],
+    location: 'Toronto, Ontario, Canada',
     photo: 'julie-hallet',
     coi: 'Speaking honoraria from Ipsen Biopharmaceuticals and Novartis Oncology, and advisory board fee from Curium. Holds the Canada Research Chair in Patient-centred and Quality Cancer Surgery.',
   },
@@ -30,7 +33,8 @@ export const LEADS: Person[] = [
     credentials: 'MD',
     title: 'Professor of Oncology',
     specialty: 'Medical Oncology',
-    centres: ['Mayo Clinic Comprehensive Cancer Centre, Rochester, MN, USA'],
+    institutions: ['Mayo Clinic Comprehensive Cancer Centre'],
+    location: 'Rochester, MN, USA',
     photo: 'thorvardur-halfdanarson',
     coi: null,
   },
@@ -41,7 +45,8 @@ const placeholder = (specialty: string): Person => ({
   credentials: '[Credentials]',
   title: '[Title]',
   specialty,
-  centres: ['[Centre, city, country]'],
+  institutions: ['[Institution]'],
+  location: '[City, country]',
   photo: null,
   coi: null,
 });

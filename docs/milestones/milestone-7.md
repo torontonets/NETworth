@@ -26,7 +26,7 @@ Status: built, awaiting Julie's review · 30 November 2026.
 | Item | Default | Needs |
 |---|---|---|
 | Q24 Page text | Drafted from the brief and Editors' Guide | Curator names, photos and disclosures; Thor's disclosures |
-| Q25 Home-screen icon | Zebra head cropped from the master | Julie's approval |
+| Q25 Home-screen icon | Zebra head cropped from the master | **Approved by Julie, 30 Nov 2026** |
 | Q22 Share channels | As above | Julie to confirm |
 | Q21 Search analytics | Count only | Julie to confirm |
 | Q26 License for summaries | Not stated on the site | Julie's decision before launch |

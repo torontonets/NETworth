@@ -9,7 +9,7 @@ const { study } = Astro.props as { study: Study };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const permalink = new URL(`${base}/studies/${study.study_id}/`, Astro.site).toString();
 ---
-<Base title={study.title} description={study.so_what}>
+<Base title={study.topic ?? study.title} description={study.so_what}>
   <div class="wrap page">
     <p class="back"><a href={`${base}/studies/`}><span aria-hidden="true">←</span> All studies</a></p>
     <StudyCard study={study} permalink={permalink} />

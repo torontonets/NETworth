@@ -21,7 +21,10 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
     </div>
   )}
   <StripeIndex level={s.stripe_index} size="md" />
-  <H id={tid} class="title">{s.title}</H>
+  {s.topic ? (<>
+    <H id={tid} class="title">{s.topic}</H>
+    <p class="paper">{s.title}</p>
+  </>) : <H id={tid} class="title">{s.title}</H>}
   <p class="meta">{shortAuthors(s.authors)} · <em>{s.journal}</em> · {s.year}</p>
   <div class="tags"><Tags study={s} /></div>
   <p class="source">
@@ -57,7 +60,7 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
   </>)}
   <footer>
     <p class="curator">Curated by <span>{s.curated_by}</span>{s.version > 1 && s.updated_on && <> · Version {s.version}, updated {fmt(s.updated_on)}</>}</p>
-    {!s.withdrawn && <ShareMenu title={s.title} url={permalink} />}
+    {!s.withdrawn && <ShareMenu title={s.topic ?? s.title} url={permalink} />}
   </footer>
 </article>
 <style>
@@ -71,6 +74,7 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
     margin: 14px 0 10px; font-family: var(--nw-font-serif); font-weight: 500;
     font-size: clamp(26px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.01em;
   }
+  .paper { margin: 0 0 4px; font-family: var(--nw-font-serif); font-size: 18px; line-height: 1.35; color: var(--nw-carbon); }
   .meta { margin: 0; font-size: 15px; line-height: 1.55; color: var(--nw-ink-2); }
   .tags { margin-top: 16px; }
   .source { margin: 16px 0 0; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }

@@ -3,18 +3,19 @@ import { CLINICAL_DOMAINS, PRIMARY_SITES, STUDY_TYPES, labelOf } from '../data/t
 import type { Study } from '../lib/studies';
 interface Props { study: Study; }
 const { study } = Astro.props;
+// Study design first (Julie, 1 Dec 2026), then tumour site, then clinical domain.
 const tags = [
+  ...study.study_types.map((id) => ({ kind: 'Study design', cls: 'design', label: labelOf(STUDY_TYPES, id) })),
   ...study.primary_tumour_sites.map((id) => ({ kind: 'Tumour site', cls: 'site', label: labelOf(PRIMARY_SITES, id) })),
   ...study.clinical_domains.map((id) => ({ kind: 'Clinical domain', cls: 'domain', label: labelOf(CLINICAL_DOMAINS, id) })),
-  ...study.study_types.map((id) => ({ kind: 'Study design', cls: 'design', label: labelOf(STUDY_TYPES, id) })),
 ];
 ---
 <ul class="tags" aria-label="Classification">
   {tags.map((t) => <li class={t.cls}><span class="visually-hidden">{t.kind}: </span>{t.label}</li>)}
 </ul>
 <style>
-  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  li { padding: 3px 10px; border-radius: var(--nw-radius-tag); font-size: 14px; line-height: 1.5; color: var(--nw-carbon); }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  li { padding: 1px 7px; border-radius: var(--nw-radius-tag); font-size: 12px; line-height: 1.5; color: var(--nw-carbon); }
   .site { background: var(--nw-tag-site); }
   .domain { background: var(--nw-tag-domain); }
   .design { background: var(--nw-tag-design); }

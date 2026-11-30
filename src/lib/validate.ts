@@ -22,6 +22,7 @@ export interface Study {
   findings: string;
   so_what: string;
   caveats: string | null;
+  topic?: string | null; // short headline above the title (added 1 Dec 2026; older records have none)
   curated_by: string;
   published_at: string; // date added to NET Worth (ISO)
   version: number; // 1 when first published; one more for each correction
@@ -30,6 +31,7 @@ export interface Study {
 }
 
 export const WORD_LIMITS = { question: 50, findings: 50, so_what: 50, caveats: 30, total: 180 } as const;
+export const TOPIC_WORDS = 12;
 
 export const wordCount = (s: string | null | undefined) => (s ? s.trim().split(/\s+/).filter(Boolean).length : 0);
 
@@ -61,6 +63,7 @@ export function validateStudy(s: Study): string[] {
     if (f !== 'caveats' && n === 0) e.push(`${f}: required`);
     if (n > WORD_LIMITS[f]) e.push(`${f}: ${n} words (limit ${WORD_LIMITS[f]})`);
   }
+  if (s.topic != null && wordCount(s.topic) > TOPIC_WORDS) e.push(`topic: ${wordCount(s.topic)} words (limit ${TOPIC_WORDS})`);
   const total = wordCount(s.question) + wordCount(s.findings) + wordCount(s.so_what) + wordCount(s.caveats);
   if (total > WORD_LIMITS.total) e.push(`narrative: ${total} words (limit ${WORD_LIMITS.total})`);
   return e;

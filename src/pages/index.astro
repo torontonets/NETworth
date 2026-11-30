@@ -5,6 +5,8 @@ import { studies, shortAuthors } from '../lib/studies';
 import { CLINICAL_DOMAINS, PRIMARY_SITES, STUDY_TYPES, labelOf } from '../data/taxonomy';
 import { STRIPE_LEVELS } from '../data/stripe';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const countFor = (key: 'site' | 'domain' | 'type', id: string) =>
+  studies.filter((s) => (key === 'site' ? s.primary_tumour_sites : key === 'domain' ? s.clinical_domains : s.study_types).includes(id)).length;
 const groups = [
   { id: 'site', title: 'By tumour site', sub: 'Disease-specific evidence', cls: 'g-site', icon: 'site', items: PRIMARY_SITES },
   { id: 'domain', title: 'By clinical domain', sub: 'Clinical questions and management', cls: 'g-domain', icon: 'domain', items: CLINICAL_DOMAINS },
@@ -21,7 +23,7 @@ const recent = studies.slice(0, 6);
           alt="NET Worth — Evidence worth knowing in neuroendocrine oncology." />
       </h1>
       <p class="purpose">A repository of the key studies to know in neuroendocrine oncology, curated to support the care of patients with neuroendocrine neoplasms.</p>
-      <form role="search" class="search" action={`${base}/`} onsubmit="return false">
+      <form role="search" class="search" action={`${base}/studies/`} method="get">
         <label for="q" class="eyebrow">Search the repository</label>
         <div class="field">
           <input id="q" name="q" type="search" placeholder="Trial name, drug, author or topic" autocomplete="off" />
@@ -55,7 +57,10 @@ const recent = studies.slice(0, 6);
             <span class="gsub">{g.sub}</span>
           </button>
           <ul id={`browse-${g.id}`} class="glist" hidden>
-            {g.items.map((o) => <li><a href="#browse" data-pending>{o.label}<span aria-hidden="true">→</span></a></li>)}
+            {g.items.map((o) => {
+              const n = countFor(g.id as 'site' | 'domain' | 'type', o.id);
+              return <li><a href={`${base}/studies/?${g.id}=${o.id}`}>{o.label}<span class="n">{n} {n === 1 ? 'study' : 'studies'}<span aria-hidden="true"> →</span></span></a></li>;
+            })}
           </ul>
         </div>
       ))}
@@ -65,7 +70,7 @@ const recent = studies.slice(0, 6);
   <section class="wrap block">
     <div class="section-head">
       <h2>Recently added</h2>
-      <a href="#browse" class="all">All studies <span aria-hidden="true">→</span></a>
+      <a href={`${base}/studies/`} class="all">All studies <span aria-hidden="true">→</span></a>
     </div>
     <p class="note">Newest first. Illustrative entries for design review; dates added are placeholders.</p>
     <ol class="recent">
@@ -151,7 +156,7 @@ const recent = studies.slice(0, 6);
     display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 4px 2px;
     font-family: var(--nw-font-serif); font-size: 19px; color: var(--nw-carbon); text-decoration: none;
   }
-  .glist a span { color: var(--nw-cerulean-ink); font-family: var(--nw-font-sans); font-size: 15px; }
+  .glist a .n { flex: none; color: var(--nw-cerulean-ink); font-family: var(--nw-font-sans); font-size: 14px; }
   .glist a:hover { color: var(--nw-cerulean-ink); }
 
   .recent { list-style: none; margin: 0; padding: 0; }

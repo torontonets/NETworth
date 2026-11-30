@@ -11,7 +11,7 @@ const permalink = new URL(`${base}/studies/${study.study_id}/`, Astro.site).toSt
 ---
 <Base title={study.title} description={study.so_what}>
   <div class="wrap page">
-    <p class="back"><a href={`${base}/`}><span aria-hidden="true">←</span> All studies</a></p>
+    <p class="back"><a href={`${base}/studies/`}><span aria-hidden="true">←</span> All studies</a></p>
     <StudyCard study={study} permalink={permalink} />
   </div>
 </Base>

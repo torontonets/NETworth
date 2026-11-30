@@ -1,0 +1,23 @@
+{
+  "study_id": "sample-radiant-4",
+  "sample": true,
+  "title": "Everolimus for the treatment of advanced, non-functional neuroendocrine tumours of the lung or gastrointestinal tract (RADIANT-4): a randomised, placebo-controlled, phase 3 study",
+  "authors": ["Yao JC", "Fazio N", "Singh S", "Buzzoni R"],
+  "journal": "Lancet",
+  "year": 2016,
+  "volume_pages": "387(10022):968–977",
+  "doi": "10.1016/S0140-6736(15)00817-X",
+  "pmid": "26703889",
+  "publication_url": null,
+  "primary_tumour_sites": ["lung", "small-bowel", "other-gi", "other"],
+  "clinical_domains": ["systemic-therapy"],
+  "study_types": ["rct"],
+  "stripe_index": 3,
+  "question": "Does everolimus prolong progression-free survival in advanced, progressive, nonfunctional, well-differentiated NETs of lung or gastrointestinal origin? Randomized 2:1 against placebo, 302 patients.",
+  "findings": "Median PFS 11.0 vs 3.9 months (HR 0.48). Interim overall survival favored everolimus (HR 0.64) without reaching significance. Stomatitis was the most common grade 3–4 toxicity.",
+  "so_what": "Provides one of the few randomized options for progressive lung NETs and supports everolimus after somatostatin analogs in nonfunctioning gastrointestinal NETs.",
+  "caveats": "Excluded functioning tumors and carcinoid syndrome. Lung subgroup was small.",
+  "curated_by": "[Editor name]",
+  "published_at": "2026-10-15",
+  "version": 1
+}

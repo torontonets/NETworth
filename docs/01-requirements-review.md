@@ -74,7 +74,7 @@ Grouped by the milestone that needs the answer. I will ask these one at a time a
 
 ### Needed before Milestone 4 (browse, search, filters)
 
-- **Q11.** Filter logic: OR within a dimension, AND across dimensions (as suggested). Example: Pancreas OR Small bowel, AND Systemic therapy.
+- **Q11.** *Decided (30 Nov 2026): OR within a dimension, AND across dimensions.* Example: Pancreas OR Small bowel, AND Systemic therapy.
 - **Q12.** Does "unknown primary" belong under Other? (Open in every document.)
 - **Q13.** Sort options on results (e.g., date added, publication year, Stripe Index).
 - **Q14.** A starter list of NET synonyms and abbreviations for search (e.g., PRRT, SSA, pNET, SI-NET, 177Lu-DOTATATE, CgA). Editors may be best placed to supply this.

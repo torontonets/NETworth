@@ -4,7 +4,7 @@
 
 NET Worth is an independent, international, expert-curated evidence repository for healthcare professionals in neuroendocrine oncology. Each study card gives a short question, findings and a "So what?" interpretation written by an invited editor and approved by a project lead (Julie Hallet or Thor).
 
-Project status: **Milestone 3 (homepage, study card, Stripe Index) signed off 30 Nov 2026.** The live site is a design preview with clearly labelled sample studies and is hidden from search engines. Milestone 4 (browse, search, filters) starts on Julie's go-ahead.
+Project status: **Milestone 3 (homepage, study card, Stripe Index) signed off 30 Nov 2026.** The live site is a design preview with clearly labelled sample studies and is hidden from search engines. Milestone 4 (browse, search, filters) built on sample data and awaiting review.
 
 Live site: https://torontonets.github.io/NETworth/ (published automatically from `main` by `.github/workflows/deploy.yml`).
 
@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:4321/NETworth/ .
+Then open http://localhost:4321/NETworth/ . Run the automated tests with `npm test`.
 
 ## Start here
 

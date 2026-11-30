@@ -1,0 +1,23 @@
+{
+  "study_id": "sample-seer-trends",
+  "sample": true,
+  "title": "Trends in the incidence, prevalence, and survival outcomes in patients with neuroendocrine tumors in the United States",
+  "authors": ["Dasari A", "Shen C", "Halperin D", "Zhao B"],
+  "journal": "JAMA Oncol",
+  "year": 2017,
+  "volume_pages": "3(10):1335–1342",
+  "doi": "10.1001/jamaoncol.2017.0589",
+  "pmid": "28448665",
+  "publication_url": null,
+  "primary_tumour_sites": ["small-bowel", "pancreas", "other-gi", "lung", "other"],
+  "clinical_domains": ["epidemiology"],
+  "study_types": ["observational"],
+  "stripe_index": 1,
+  "question": "How have NET incidence, prevalence and survival changed in the United States? SEER population-based study, 64,971 patients, 1973–2012.",
+  "findings": "Age-adjusted incidence rose 6.4-fold, to 6.98 per 100,000, across all sites, stages and grades. Estimated 20-year prevalence 171,321. Survival improved over time, most for distant-stage pancreatic NETs.",
+  "so_what": "NETs are no longer rare in practice: rising incidence and long survival mean a growing prevalent population needing long-term follow-up, specialist access and survivorship planning.",
+  "caveats": "Registry data; part of the increase likely reflects more detection and changing classification.",
+  "curated_by": "[Editor name]",
+  "published_at": "2026-10-01",
+  "version": 1
+}

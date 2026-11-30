@@ -1,6 +1,6 @@
 # Milestone 7 · Pages, home-screen install, analytics, sharing
 
-Status: built, awaiting Julie's review · 30 November 2026.
+Status: **signed off by Julie, 30 November 2026** (PRs #13 and #14).
 
 ## Built
 

@@ -38,3 +38,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Editorial intake: one Apps Script file bound to the queue Sheet creates the form, tabs and triggers; master copy in `editorial/apps-script/Code.gs` | Claude | Milestone 5 |
 | 2026-11-30 | Form collects verified email; submissions from accounts not on the Editors tab are recorded and rejected (consumer Google accounts cannot restrict a form to named people) | Claude | Milestone 5 |
 | 2026-11-30 | Provisional study ID format `nw-0001` (lowercase; final URL format is Q7) | Claude (default) | Milestone 5 |
+| 2026-11-30 | Every editor submits with a Google account; editors without one create a free one (Q16) | Julie | Milestone 5 |

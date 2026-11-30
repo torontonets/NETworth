@@ -52,7 +52,7 @@ Status: built, awaiting Julie's setup and test in the TEST Sheet · 30 November 
 |---|---|
 | Study IDs | `nw-0001`, `nw-0002` … assigned at submission and never reused. Final public URL format is still open question Q7 |
 | Restricting the form | Consumer Google accounts cannot limit a form to named people. Verified sign-in plus the Editors allow-list gives the same result: anyone else's submission is recorded and `rejected` |
-| Q16 Editor Google accounts | Every editor needs a Google account to submit (a free one is fine). **Open: to confirm with Julie** |
+| Q16 Editor Google accounts | **Decided (Julie, 30 Nov 2026):** every editor submits with a Google account; editors without one will create a free one |
 | Q19 Editor-to-domain responsibility | Optional `domains` column in the Editors tab; informal, not used by the script |
 | Taxonomy in the Sheet | Stored as the website's IDs (e.g., `pancreas, small-bowel`) so publication in Milestone 6 can validate them |
 

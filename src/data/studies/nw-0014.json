@@ -1,0 +1,49 @@
+{
+  "study_id": "nw-0014",
+  "sample": false,
+  "title": "The North American Neuroendocrine Tumor Society Consensus Paper on the Surgical Management of Pancreatic Neuroendocrine Tumors",
+  "authors": [
+    "Howe JR",
+    "Merchant NB",
+    "Conrad C",
+    "Keutgen XM",
+    "Hallet J",
+    "Drebin JA",
+    "Minter RM",
+    "Lairmore TC",
+    "Tseng JF",
+    "Zeh HJ",
+    "Libutti SK",
+    "Singh G",
+    "Lee JE",
+    "Hope TA",
+    "Kim MK",
+    "Menda Y",
+    "Halfdanarson TR",
+    "Chan JA",
+    "Pommier RF"
+  ],
+  "journal": "Pancreas",
+  "year": 2020,
+  "volume_pages": "49(1):1–33",
+  "doi": "10.1097/MPA.0000000000001454",
+  "pmid": "31856076",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "pancreas"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 1,
+  "question": "NANETS expert consensus conference (2018), with literature review and panel recommendations for each question - surgical management of pancreatic NETs, from imaging and small tumors to hereditary syndromes, operative approach, lymphadenectomy and metastatic disease.",
+  "findings": "Expert consensus statements on the management of PanNETs.",
+  "so_what": "A practical, question-by-question reference for surgical decisions in PanNETs, emphasizing pancreas-sparing approaches and active surveillance for small tumors. Most recommendations rest on retrospective series and expert opinion, and several, including cytoreduction targets and primary resection with unresectable metastases, remained unresolved, which defines priorities for prospective trials.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

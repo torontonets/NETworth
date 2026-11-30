@@ -83,8 +83,8 @@ test('duplicates: same DOI or PMID is exact, similar title is possible, rejected
 
 test('word limits match the website rules', () => {
   const w = (n: number) => Array(n).fill('word').join(' ');
-  assert.deepEqual(plain(ctx.checkNarrative({ question: w(30), findings: w(30), so_what: w(50), caveats: w(30) })), []);
-  assert.deepEqual(plain(ctx.checkNarrative({ question: w(31), findings: w(30), so_what: w(50), caveats: '' })), ['Question has 31 words (limit 30).']);
+  assert.deepEqual(plain(ctx.checkNarrative({ question: w(50), findings: w(50), so_what: w(50), caveats: w(30) })), []);
+  assert.deepEqual(plain(ctx.checkNarrative({ question: w(51), findings: w(50), so_what: w(50), caveats: '' })), ['Question has 51 words (limit 50).']);
   assert.deepEqual(plain(ctx.checkNarrative({ question: '', findings: w(1), so_what: w(1), caveats: '' })), ['Question is empty.']);
 });
 

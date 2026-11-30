@@ -191,7 +191,7 @@ var NW = {
     { level: 5, name: 'Deep dive', definition: 'Highly specific or rare clinical questions.' },
   ],
 
-  WORD_LIMITS: { question: 30, findings: 30, so_what: 50, caveats: 30, total: 140 },
+  WORD_LIMITS: { question: 50, findings: 50, so_what: 50, caveats: 30, total: 180 },
   MAX_ATTEMPTS: 3,
   TITLE_SIMILARITY: 0.85,
 
@@ -1025,11 +1025,8 @@ function buildForm_(form) {
 
   if (form.getItems().length) { syncChoices_(form); return false; }
 
-  var words = function (n) { return '^\\s*\\S+(\\s+\\S+){0,' + (n - 1) + '}\\s*$'; };
   var para = function (title, help, n, required) {
-    var v = FormApp.createParagraphTextValidation().requireTextMatchesPattern(words(n))
-      .setHelpText('Please keep this to ' + n + ' words or fewer.').build();
-    form.addParagraphTextItem().setTitle(title).setHelpText(help).setRequired(required).setValidation(v);
+    form.addParagraphTextItem().setTitle(title).setHelpText(help).setRequired(required).setValidation(wordValidation_(n));
   };
   var boxes = function (title, help, list) {
     var it = form.addCheckboxItem().setTitle(title).setHelpText(help).setRequired(true);
@@ -1044,13 +1041,27 @@ function buildForm_(form) {
   var s = form.addMultipleChoiceItem().setTitle(Q.stripe).setRequired(true)
     .setHelpText('How specific is this evidence? Specificity, not quality.');
   s.setChoices(stripeChoices().map(function (c) { return s.createChoice(c); }));
-  para(Q.question, 'Up to 30 words. The clinical question and the study in brief.', NW.WORD_LIMITS.question, true);
-  para(Q.findings, 'Up to 30 words. The main results, with numbers.', NW.WORD_LIMITS.findings, true);
-  para(Q.so_what, 'Up to 50 words. Why it matters for practice.', NW.WORD_LIMITS.so_what, true);
-  para(Q.caveats, 'Up to 30 words. Leave blank if none.', NW.WORD_LIMITS.caveats, false);
+  narrativeSpecs_().forEach(function (p) { para(p.title, p.help, p.limit, p.required); });
   form.addParagraphTextItem().setTitle(Q.notes).setRequired(false)
     .setHelpText('Anything Julie or Thor should know. Not published.');
   return true;
+}
+
+/** The four narrative questions: title, help text, word limit. */
+function narrativeSpecs_() {
+  var Q = NW.Q, L = NW.WORD_LIMITS;
+  return [
+    { title: Q.question, help: 'Up to ' + L.question + ' words. The clinical question and the study in brief.', limit: L.question, required: true },
+    { title: Q.findings, help: 'Up to ' + L.findings + ' words. The main results, with numbers.', limit: L.findings, required: true },
+    { title: Q.so_what, help: 'Up to ' + L.so_what + ' words. Why it matters for practice.', limit: L.so_what, required: true },
+    { title: Q.caveats, help: 'Up to ' + L.caveats + ' words. Leave blank if none.', limit: L.caveats, required: false },
+  ];
+}
+
+function wordValidation_(n) {
+  var re = '^\\s*\\S+(\\s+\\S+){0,' + (n - 1) + '}\\s*$';
+  return FormApp.createParagraphTextValidation().requireTextMatchesPattern(re)
+    .setHelpText('Please keep this to ' + n + ' words or fewer.').build();
 }
 
 /** Existing form: bring the tick-box options up to date with NW.SITES, NW.DOMAINS and NW.TYPES.
@@ -1063,6 +1074,14 @@ function syncChoices_(form) {
     if (!list) return;
     var it = item.asCheckboxItem();
     it.setChoices(list.map(function (x) { return it.createChoice(x.label); }));
+  });
+  // Word limits and their help text.
+  var specs = {};
+  narrativeSpecs_().forEach(function (p) { specs[p.title] = p; });
+  form.getItems(FormApp.ItemType.PARAGRAPH_TEXT).forEach(function (item) {
+    var p = specs[item.getTitle()];
+    if (!p) return;
+    item.asParagraphTextItem().setHelpText(p.help).setValidation(wordValidation_(p.limit));
   });
 }
 

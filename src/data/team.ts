@@ -8,6 +8,8 @@ export interface Person {
   specialty: string;
   centres: string[];
   photo: string | null;
+  /** Conflicts of interest, as stated by the person. null = not yet received (never shown as "None"). */
+  coi: string | null;
 }
 
 export const LEADS: Person[] = [
@@ -21,6 +23,7 @@ export const LEADS: Person[] = [
       'Susan Leslie Clinic for Neuroendocrine Tumors - Sunnybrook Health Sciences Centre, Toronto, Ontario, Canada',
     ],
     photo: 'julie-hallet',
+    coi: 'Speaking honoraria from Ipsen Biopharmaceuticals and Novartis Oncology, and advisory board fee from Curium. Holds the Canada Research Chair in Patient-centred and Quality Cancer Surgery.',
   },
   {
     name: 'Thorvadur Halfdanarson',
@@ -29,6 +32,7 @@ export const LEADS: Person[] = [
     specialty: 'Medical Oncology',
     centres: ['Mayo Clinic Comprehensive Cancer Centre, Rochester, MN, USA'],
     photo: 'thorvardur-halfdanarson',
+    coi: null,
   },
 ];
 
@@ -39,6 +43,7 @@ const placeholder = (specialty: string): Person => ({
   specialty,
   centres: ['[Centre, city, country]'],
   photo: null,
+  coi: null,
 });
 
 export const EDITOR_SECTIONS: { section: string; people: Person[] }[] = [

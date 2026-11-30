@@ -1,0 +1,33 @@
+{
+  "study_id": "nw-0010",
+  "sample": false,
+  "title": "Parenchymal sparing liver resection for cytoreduction of neuroendocrine tumors metastases",
+  "authors": [
+    "Hallet J",
+    "Bennett S",
+    "Law C"
+  ],
+  "journal": "Surgical Oncology Insight",
+  "year": 2024,
+  "volume_pages": "1(1):100003",
+  "doi": "10.1016/j.soi.2023.100003",
+  "pmid": null,
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "other"
+  ],
+  "stripe_index": 4,
+  "question": "How should liver metastases from well-differentiated, low-grade intestinal NETs be cytoreduced to control tumor and hormonal burden while preserving liver parenchyma? Technical video describing parenchyma-sparing resection by enucleation.",
+  "findings": "The video demonstrates the steps of enucleating NET liver metastases without aiming for wide margins, avoiding anatomical resection. Parenchyma-sparing is recommended over anatomical resection.",
+  "so_what": "Because NET liver metastases are rarely cured by resection and patients live for years, preserving liver parenchyma matters more than margins. This video demonstrates the technique employed.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

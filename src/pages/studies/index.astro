@@ -107,9 +107,9 @@ const allowed = {
                 <p class="cite">{shortAuthors(s.authors)} <em>{s.journal}</em>. {s.year}{s.volume_pages ? `;${s.volume_pages}` : ''}</p>
                 <p class="tagline">
                   {[
+                    ...s.study_types.map((id) => labelOf(STUDY_TYPES, id)),
                     ...s.primary_tumour_sites.map((id) => labelOf(PRIMARY_SITES, id)),
                     ...s.clinical_domains.map((id) => labelOf(CLINICAL_DOMAINS, id)),
-                    ...s.study_types.map((id) => labelOf(STUDY_TYPES, id)),
                   ].join(' · ')}
                 </p>
               </div>

@@ -228,3 +228,14 @@ test('corrections keep the same study and raise the version; withdrawal keeps th
   assert.equal(ctx.prNumberFromUrl('https://github.com/torontonets/NETworth/pull/42'), 42);
   assert.equal(ctx.prNumberFromUrl(''), null);
 });
+
+test('notifications: addresses come from the setting, the email names the study and curator', () => {
+  assert.deepEqual(plain(ctx.parseEmails('a@x.org, b@y.ca;bad, ')), ['a@x.org', 'b@y.ca']);
+  assert.deepEqual(plain(ctx.parseEmails('')), []);
+  const m = plain(ctx.notificationFor({ ...queueRow, status: 'ready_for_review', notes: '', submitter_notes: 'Landmark trial' }, 'Jane Editor', 'https://sheet'));
+  assert.match(m.subject, /^NET Worth: nw-0007 ready for review – Lanreotide/);
+  assert.match(m.body, /Submitted by: Jane Editor \(editor@example\.org\)/);
+  assert.match(m.body, /Message from the curator: Landmark trial/);
+  assert.match(m.body, /https:\/\/sheet/);
+  assert.deepEqual(plain(ctx.NOTIFY_STATUSES), ['ready_for_review', 'revision_required', 'duplicate']);
+});

@@ -217,6 +217,9 @@ var NW = {
 //                  Pull requests read/write. Without it nothing can be published.
 //                  Put it ONLY in the Sheet that is meant to publish.
 //   GITHUB_REPO    Default torontonets/NETworth.
+//   NOTIFY_EMAILS  Who gets an email when a new study is waiting for review,
+//                  comma-separated (e.g. one address now, a second later).
+//                  Kept here, not in the code, because the repository is public.
 // Set by setup, do not edit: FORM_ID.
 
 // ============================================================ 2. Pure logic (tested)
@@ -623,6 +626,36 @@ function prNumberFromUrl(url) {
   return m ? Number(m[1]) : null;
 }
 
+// ---- Email notification of new submissions
+
+/** Valid email addresses from a comma- or semicolon-separated setting. */
+function parseEmails(s) {
+  return String(s || '').split(/[,;\s]+/).map(function (x) { return x.trim(); })
+    .filter(function (x) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x); });
+}
+
+/** Statuses after automatic processing that need an approver's attention. */
+var NOTIFY_STATUSES = ['ready_for_review', 'revision_required', 'duplicate'];
+
+/** Subject and plain-text body of the notification for one queue row. */
+function notificationFor(row, curatorName, sheetUrl) {
+  var what = { ready_for_review: 'ready for review', revision_required: 'needs revision', duplicate: 'possible duplicate' }[row.status] || row.status;
+  var title = String(row.title || '').trim() || String(row.raw_identifier || '').trim() || '(no title found)';
+  var lines = [
+    'A new study was submitted to NET Worth and is ' + what + '.',
+    '',
+    'Study: ' + row.study_id,
+    'Title: ' + title,
+  ];
+  var src = [String(row.journal || '').trim(), String(row.year || '').trim()].filter(Boolean).join(', ');
+  if (src) lines.push('Journal: ' + src);
+  lines.push('Submitted by: ' + (curatorName ? curatorName + ' (' + row.submitted_by + ')' : row.submitted_by));
+  if (String(row.notes || '').trim()) lines.push('Notes: ' + String(row.notes).trim());
+  if (String(row.submitter_notes || '').trim()) lines.push('Message from the curator: ' + String(row.submitter_notes).trim());
+  lines.push('', 'Review and approve it in the queue:', sheetUrl);
+  return { subject: 'NET Worth: ' + row.study_id + ' ' + what + ' – ' + title.slice(0, 80), body: lines.join('\n') };
+}
+
 // ============================================================ 3. PubMed and Crossref
 
 /** Temporary failure (network, rate limit, server error): worth retrying later. */
@@ -876,6 +909,32 @@ function processStudy_(studyId, by) {
 function finish_(row, decision, by) {
   writeFields_(row._row, { notes: decision.notes.join(' ') });
   setStatus_(row, decision.status, by, decision.notes.join(' '));
+  // New submissions only (not a re-check someone ran by hand).
+  if (String(by).indexOf('script') === 0 && NOTIFY_STATUSES.indexOf(decision.status) >= 0) notify_(row.study_id);
+}
+
+/** Email the addresses in NOTIFY_EMAILS about a study. Never stops processing if mail fails. */
+function notify_(studyId) {
+  var to = parseEmails(PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAILS'));
+  if (!to.length) return;
+  try {
+    var row = findRow_(studyId);
+    var msg = notificationFor(row, editorName(editorRows_(), row.submitted_by), ss_().getUrl());
+    MailApp.sendEmail({ to: to.join(','), subject: msg.subject, body: msg.body, name: 'NET Worth' });
+    audit_(studyId, 'notified', 'script', '', '', 'Email sent to ' + to.length + ' address(es).');
+  } catch (e) {
+    audit_(studyId, 'notify_failed', 'script', '', '', String(e && e.message || e));
+  }
+}
+
+/** Menu: send a test email to NOTIFY_EMAILS, so the setting can be checked. */
+function sendTestNotification() {
+  var ui = SpreadsheetApp.getUi();
+  var to = parseEmails(PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAILS'));
+  if (!to.length) return ui.alert('No addresses set. Add NOTIFY_EMAILS in Extensions → Apps Script → Project Settings → Script properties.');
+  MailApp.sendEmail({ to: to.join(','), subject: 'NET Worth: test notification', name: 'NET Worth',
+    body: 'This is a test. New studies waiting for review will be announced to: ' + to.join(', ') + '.\n\nQueue: ' + ss_().getUrl() });
+  ui.alert('Test email sent to ' + to.join(', ') + '.');
 }
 
 /** Hourly trigger: retry metadata lookups that failed for temporary reasons. */
@@ -909,6 +968,7 @@ function onOpen() {
     .addItem('Withdraw selected study', 'withdrawSelected')
     .addItem('Check publication status', 'checkPublicationsNow')
     .addSeparator()
+    .addItem('Send a test notification email', 'sendTestNotification')
     .addItem('Show form links', 'showFormLinks')
     .addSeparator()
     .addItem('Set up (first time, safe to repeat)', 'setUpNetWorth')

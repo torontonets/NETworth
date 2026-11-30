@@ -55,3 +55,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | About page text: Julie's wording, verbatim, with line icons per section; home-screen steps and privacy kept below | Julie | Milestone 7 |
 | 2026-11-30 | Editorial team page ends with a Conflicts of interest section; disclosures shown as given, placeholders until received (never "None" by default) | Julie | Milestone 7 |
 | 2026-11-30 | Team page renamed "Team" (/team/); Disclaimer folded into About (/about/#disclaimer), standalone page removed | Julie | Milestone 7 |
+| 2026-11-30 | Email notification to approvers when a processed submission is waiting (ready_for_review, revision_required, duplicate); addresses in Script property NOTIFY_EMAILS, never in the repository | Julie | Milestone 7 |

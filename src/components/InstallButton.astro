@@ -1,0 +1,81 @@
+---
+// Round "Add to home screen" button, bottom-right on every page (Julie, 30 Nov 2026).
+// Opens a dialog with iPhone and Android steps; the visitor's own phone type is shown first.
+// Hidden when NET Worth is already opened from the home screen.
+---
+<button type="button" class="a2hs" data-a2hs-open aria-haspopup="dialog" aria-label="Add NET Worth to your home screen">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="6.5" y="2.5" width="11" height="19" rx="2" /><path d="M10.5 18.5h3M12 7.5v6M9 10.5h6" />
+  </svg>
+</button>
+<dialog class="a2hs-dialog" aria-labelledby="a2hs-title">
+  <div class="inner">
+    <div class="head">
+      <h2 id="a2hs-title">Add NET Worth to your home screen</h2>
+      <button type="button" class="close" data-a2hs-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </div>
+    <p class="lede">A one-tap icon on your phone, like an app.</p>
+    <div class="steps">
+      <section data-os="ios">
+        <h3>iPhone or iPad (Safari)</h3>
+        <ol>
+          <li>Open NET Worth in Safari.</li>
+          <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+        </ol>
+      </section>
+      <section data-os="android">
+        <h3>Android (Chrome)</h3>
+        <ol>
+          <li>Open NET Worth in Chrome.</li>
+          <li>Tap the <strong>menu</strong> (three dots, top right).</li>
+          <li>Tap <strong>Add to home screen</strong> or <strong>Install app</strong>, then confirm.</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</dialog>
+<style>
+  .a2hs {
+    position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center; padding: 0; cursor: pointer;
+    background: var(--nw-white); color: var(--nw-cerulean-ink); border: 1px solid var(--nw-carbon);
+  }
+  .a2hs:hover { background: var(--nw-menu-hover); }
+  .a2hs[hidden] { display: none; }
+  .a2hs-dialog {
+    width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--nw-carbon);
+    border-radius: var(--nw-radius-tooltip); background: var(--nw-white); color: var(--nw-carbon);
+  }
+  .a2hs-dialog::backdrop { background: rgba(28, 29, 33, 0.4); }
+  .inner { padding: 20px 22px 24px; }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  h2 { margin: 0; font-family: var(--nw-font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
+  .close { flex: none; width: 44px; height: 44px; margin: -10px -10px 0 0; display: grid; place-items: center; border: 0; background: transparent; color: var(--nw-carbon); cursor: pointer; }
+  .lede { margin: 6px 0 0; color: var(--nw-ink-2); font-size: 15px; }
+  .steps { display: flex; flex-direction: column; }
+  h3 { margin: 20px 0 0; font-size: 15px; font-weight: 600; }
+  ol { margin: 8px 0 0; padding-left: 22px; font-size: 15px; line-height: 1.5; }
+  li + li { margin-top: 4px; }
+  @media print { .a2hs { display: none; } }
+</style>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-a2hs-open]');
+  const dlg = document.querySelector<HTMLDialogElement>('.a2hs-dialog');
+  if (btn && dlg) {
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone;
+    if (standalone) btn.hidden = true;
+    // Show the visitor's own phone first.
+    if (/android/i.test(navigator.userAgent)) {
+      const steps = dlg.querySelector('.steps')!;
+      steps.prepend(steps.querySelector('[data-os="android"]')!);
+    }
+    btn.addEventListener('click', () => dlg.showModal());
+    dlg.querySelector('[data-a2hs-close]')!.addEventListener('click', () => dlg.close());
+    // Click outside the panel closes it.
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => btn.focus());
+  }
+</script>

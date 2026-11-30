@@ -30,12 +30,13 @@
   "study_types": [
     "observational"
   ],
-  "stripe_index": 2,
+  "stripe_index": 1,
   "question": "How have incidence, overall survival and cancer-specific survival of gastro-entero-pancreatic NENs changed over two decades? Population-based cohort of 12,877 adults in Ontario, Canada, 2000–2023.",
   "findings": "Incidence rose from 1.83 to 7.46 per 100,000 per year, almost entirely nonmetastatic disease. Ten-year overall survival 63.3%; cancer-specific survival 76.4% (93.6% without, 51.3% with synchronous metastases).",
   "so_what": "The rising burden of GEP-NENs appears driven by detection of nonmetastatic disease, not more advanced presentations. With long survival, prevalence and demand for surveillance and survivorship care will keep growing. Site- and metastasis-stratified estimates offer contemporary benchmarks for counseling and trial design.",
   "caveats": null,
   "curated_by": "Julie Hallet",
   "published_at": "2026-11-30",
-  "version": 1
+  "version": 2,
+  "updated_on": "2026-11-30"
 }

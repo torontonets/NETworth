@@ -1,0 +1,32 @@
+{
+  "study_id": "nw-0021",
+  "sample": false,
+  "title": "The diagnostic and prognostic utility of incorporating DAXX, ATRX, and alternative lengthening of telomeres to the evaluation of pancreatic neuroendocrine tumors",
+  "authors": [
+    "Heaphy CM",
+    "Singhi AD"
+  ],
+  "journal": "Hum Pathol",
+  "year": 2022,
+  "volume_pages": "129:11–20",
+  "doi": "10.1016/j.humpath.2022.07.015",
+  "pmid": "35872157",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "pancreas"
+  ],
+  "clinical_domains": [
+    "biology-pathology"
+  ],
+  "study_types": [
+    "review"
+  ],
+  "stripe_index": 3,
+  "question": "What is the diagnostic and prognostic value of DAXX/ATRX loss and alternative lengthening of telomeres (ALT) in pancreatic NETs, and what limits their use in practice? Narrative review by two investigators who helped establish these biomarkers.",
+  "findings": "In resected cohorts, DAXX/ATRX loss and ALT predict metastasis and shorter disease-free survival, including in tumors ≤2 cm. Status on EUS-FNA closely matches resection specimens. They are largely specific to pancreatic NETs, identifying pancreatic origin of metastases and distinguishing G3 NET from carcinoma.",
+  "so_what": "These are among the few biomarkers ready for clinical use in pancreatic NETs. Testing on preoperative biopsy could add biology to size and grade when choosing between surveillance and resection,.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

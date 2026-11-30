@@ -1,0 +1,42 @@
+{
+  "study_id": "nw-0002",
+  "sample": false,
+  "title": "Epidemiology of Neuroendocrine Neoplasms in the US",
+  "authors": [
+    "Dasari A",
+    "Wallace K",
+    "Halperin DM",
+    "Maxwell J",
+    "Kunz P",
+    "Singh S",
+    "Chasen B",
+    "Yao JC"
+  ],
+  "journal": "JAMA Netw Open",
+  "year": 2025,
+  "volume_pages": "8(6):e2515798",
+  "doi": "10.1001/jamanetworkopen.2025.15798",
+  "pmid": "40553474",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi",
+    "lung"
+  ],
+  "clinical_domains": [
+    "epidemiology",
+    "survivorship"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "How have incidence, prevalence and survival of neuroendocrine neoplasms in the US changed since 1975? Cross-sectional analysis of 145,447 cases in SEER registries, 1975–2021.",
+  "findings": "Age-adjusted incidence rose 5.2-fold, from 1.64 to 8.52 per 100,000, most for localized (13-fold) tumors. Estimated 20-year limited-duration prevalence was 248,546 people on January 1, 2021.",
+  "so_what": "Incidence growth concentrated in localized tumors points to increased detection rather than changing biology. With prevalence near 250,000, many physicians, not only NET specialists, will encounter these patients. Education beyond specialist centers, and clear referral pathways for patients needing expert multidisciplinary care, should follow.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

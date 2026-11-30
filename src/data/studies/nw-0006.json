@@ -1,0 +1,44 @@
+{
+  "study_id": "nw-0006",
+  "sample": false,
+  "title": "One hundred years after \"carcinoid\": epidemiology of and prognostic factors for neuroendocrine tumors in 35,825 cases in the United States",
+  "authors": [
+    "Yao JC",
+    "Hassan M",
+    "Phan A",
+    "Dagohoy C",
+    "Leary C",
+    "Mares JE",
+    "Abdalla EK",
+    "Fleming JB",
+    "Vauthey JN",
+    "Rashid A",
+    "Evans DB"
+  ],
+  "journal": "J Clin Oncol",
+  "year": 2008,
+  "volume_pages": "26(18):3063–3072",
+  "doi": "10.1200/JCO.2007.15.4377",
+  "pmid": "18565894",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi",
+    "lung"
+  ],
+  "clinical_domains": [
+    "epidemiology"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 1,
+  "question": "What are the incidence, prevalence and prognostic factors of neuroendocrine tumors in the US? SEER registry analysis of 35,618 patients diagnosed 1973–2004.",
+  "findings": "Age-adjusted incidence rose from 1.09 to 5.25 per 100,000. Estimated US 29-year limited-duration prevalence was 103,312 (35 per 100,000). Stage, site, grade, sex, race, age and diagnosis year predicted survival.",
+  "so_what": "This study recast NETs from rare tumors to a growing, prevalent disease. Prolonged survival creates a large population living with NETs. It set the reference for later epidemiology and for prognosis by site, stage and grade. Updated estimates now supersede its figures.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1
+}

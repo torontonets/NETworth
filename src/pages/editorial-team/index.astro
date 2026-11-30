@@ -1,18 +1,29 @@
 ---
 import Page from '../../layouts/Page.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { LEADS, EDITOR_SECTIONS } from '../../data/team';
 ---
-<Page title="Editorial team" lede="NET Worth is curated by an independent editorial team of clinicians who care for patients with neuroendocrine neoplasms.">
+<Page title="Editorial team" lede="NET Worth is curated by an independent editorial team of clinicians and scientists who care for, and study, people with neuroendocrine neoplasms.">
   <h2>Editors-in-chief</h2>
   <p>The editors-in-chief review every card and approve it before publication. Either may approve independently.</p>
-  <h3>Julie Hallet</h3>
-  <p class="todo">[Short bio and affiliation, 2–3 lines]</p>
-  <h3>Thor [surname]</h3>
-  <p class="todo">[Short bio and affiliation, 2–3 lines]</p>
+  <div class="people leads">
+    {LEADS.map((p) => <PersonCard person={p} size="lg" />)}
+  </div>
 
   <h2>Editors</h2>
-  <p>Editors select studies within their areas of expertise and draft the cards.</p>
-  <p class="todo">[Editor names and affiliations]</p>
-
-  <h2>Editorial independence</h2>
-  <p>Editors select and summarize studies on their merits. <span class="todo">[Funding statement, if any]</span></p>
+  <p>Editors select studies in their areas of expertise and draft the cards.</p>
+  {EDITOR_SECTIONS.map((s) => (
+    <section class="group">
+      <h3>{s.section}</h3>
+      <div class="people">
+        {s.people.map((p) => <PersonCard person={p} />)}
+      </div>
+    </section>
+  ))}
 </Page>
+<style>
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 36px 24px; margin-top: 28px; }
+  .leads { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .group { margin-top: 8px; }
+  .group h3 { margin-top: 36px; }
+</style>

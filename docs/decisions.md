@@ -50,3 +50,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Share menu: Copy link, Email, WhatsApp, LinkedIn, X, Bluesky, Message; Facebook removed (Q22 default) | Claude (default) | Milestone 7 |
 | 2026-11-30 | Proposed home-screen icon: zebra head cropped unchanged from the master logo, on white (Q25, awaiting approval) | Claude (proposal) | Milestone 7 |
 | 2026-11-30 | Homepage has no top bar (big logo only); other pages keep the top bar. Homepage reaches other pages through search, Browse, the Stripe Index section and the footer links | Julie | Milestone 7 |
+| 2026-11-30 | Editorial team page: Julie and Thor as editors-in-chief with photos; placeholder editors (3 each) for Surgery, Medical Oncology, Pathology, Nuclear Medicine, Endocrinology, Translational Sciences; details on hover, focus or tap | Julie | Milestone 7 |

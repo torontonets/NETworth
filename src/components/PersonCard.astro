@@ -1,0 +1,60 @@
+---
+// Round headshot with name and credentials below. Title, specialty and centre
+// appear over the photo on hover, keyboard focus or tap.
+import type { Person } from '../data/team';
+interface Props { person: Person; size?: 'lg' | 'md'; }
+const { person: p, size = 'md' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const id = `p-${Math.random().toString(36).slice(2, 9)}`;
+---
+<div class={`person ${size}`} data-person>
+  <div class="disc">
+    {p.photo ? (
+      <picture>
+        <source type="image/webp" srcset={`${base}/team/${p.photo}.webp`} />
+        <img src={`${base}/team/${p.photo}.jpg`} width="480" height="480" alt="" loading="lazy" decoding="async" />
+      </picture>
+    ) : <span class="blank" aria-hidden="true"></span>}
+    <div class="overlay" id={id}>
+      <p class="title">{p.title}</p>
+      <p>{p.specialty}</p>
+      {p.centres.map((c) => <p class="centre">{c}</p>)}
+    </div>
+    <button type="button" class="toggle" aria-expanded="false" aria-controls={id}>
+      <span class="visually-hidden">Show details for {p.name}</span>
+    </button>
+  </div>
+  <p class="name">{p.name}</p>
+  <p class="creds">{p.credentials}</p>
+</div>
+<style>
+  .person { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .disc { position: relative; width: var(--d); height: var(--d); border-radius: 50%; overflow: hidden; background: #EEEDE9; }
+  .lg { --d: 240px; }
+  .md { --d: 176px; }
+  .disc img, .blank { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    padding: 0 16%; background: rgba(28, 29, 33, 0.88); color: #FFFFFF; opacity: 0; transition: opacity 150ms ease;
+    font-size: 12px; line-height: 1.35; pointer-events: none;
+  }
+  .md .overlay { font-size: 11px; padding: 0 14%; }
+  .overlay p { margin: 0; }
+  .overlay .title { font-weight: 600; }
+  .overlay .centre { color: rgba(255, 255, 255, 0.85); }
+  .toggle { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; border-radius: 50%; cursor: pointer; }
+  .person:hover .overlay, .person:focus-within .overlay, .person.open .overlay { opacity: 1; }
+  .name { margin: 14px 0 0; font-family: var(--nw-font-serif); font-size: 19px; line-height: 1.25; }
+  .creds { margin: 2px 0 0; font-size: 13px; letter-spacing: 0.02em; color: var(--nw-ink-2); }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-person]').forEach((el) => {
+    const btn = el.querySelector('button')!;
+    btn.addEventListener('click', () => {
+      const open = !el.classList.contains('open');
+      document.querySelectorAll('[data-person].open').forEach((o) => { o.classList.remove('open'); o.querySelector('button')!.setAttribute('aria-expanded', 'false'); });
+      el.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+</script>

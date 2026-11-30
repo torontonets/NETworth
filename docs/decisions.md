@@ -67,3 +67,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Word limits raised: Question 50, Findings 50 (So what? 50, Caveats 30 unchanged), total 180. Existing form updates its limits and help text at the next setup run | Julie | Project thread |
 | 2026-11-30 | Team: "Either may approve independently." removed; Thor's headshot cropped tighter to match Julie's | Julie | Project thread |
 | 2026-12-01 | Study cards lead with a short "Topic" headline (≤12 words, new required form question, optional in records); paper title shown beneath it. Tags smaller. Team intro text replaced | Julie | Project thread |
+| 2026-12-01 | Bulk approval: NET Worth → Approve and publish all selected studies (one confirmation, same checks per study, up to 20 per run) | Julie | Project chat |

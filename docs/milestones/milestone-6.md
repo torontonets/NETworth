@@ -1,6 +1,6 @@
 # Milestone 6 · Review, approval and publication
 
-Status: built, awaiting Julie's setup and test in the TEST Sheet (guide 08) · 30 November 2026.
+Status: **signed off by Julie, 30 November 2026** (PR #12 merged).
 
 ## Built
 
@@ -45,3 +45,7 @@ Status: built, awaiting Julie's setup and test in the TEST Sheet (guide 08) · 3
 ## How it was tested
 
 `npm test`: 25 tests pass, including approver rules, record building, the website's data contract applied to records made by the script, the fingerprint (content changes count; version and dates do not), versioning, withdrawal and branch naming. A withdrawn and a corrected record were rendered in a local build and checked visually, then removed.
+
+## Sign-off (30 Nov 2026)
+
+Julie created the publishing token, enabled auto-merge, squash merging and branch deletion on the repository, and ran setup with the new script. She ran it in the **LIVE** Sheet rather than TEST and chose to keep the token there for now. With `ENV` unset, LIVE publishes as `test-<id>` with the Illustrative label until Milestone 8. The Part D test run was skipped, so **the first real approval is the first end-to-end run of the GitHub publishing path**. Milestone 6 signed off; Milestone 7 started.

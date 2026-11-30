@@ -3,12 +3,15 @@ interface Props { title: string; url: string; }
 const { title, url } = Astro.props;
 const text = `${title} — NET Worth`;
 const e = encodeURIComponent;
+// Channels: the brief's (WhatsApp, X, LinkedIn, Bluesky) plus Email and Message
+// from design v1. Facebook dropped (not in the brief). Open question Q22 / I-2.
 const links = [
   { label: 'Email', href: `mailto:?subject=${e(text)}&body=${e(url)}` },
-  { label: 'X', href: `https://x.com/intent/post?text=${e(text)}&url=${e(url)}`, ext: true },
+  { label: 'WhatsApp', href: `https://wa.me/?text=${e(`${text} ${url}`)}`, ext: true },
   { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`, ext: true },
+  { label: 'X', href: `https://x.com/intent/post?text=${e(text)}&url=${e(url)}`, ext: true },
+  { label: 'Bluesky', href: `https://bsky.app/intent/compose?text=${e(`${text} ${url}`)}`, ext: true },
   { label: 'Message', href: `sms:?&body=${e(`${text} ${url}`)}` },
-  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`, ext: true },
 ];
 const id = `share-${Math.random().toString(36).slice(2, 9)}`;
 ---
@@ -18,12 +21,14 @@ const id = `share-${Math.random().toString(36).slice(2, 9)}`;
     Share
   </button>
   <ul id={id} hidden>
-    {links.map((l) => <li><a href={l.href} target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>{l.label}</a></li>)}
+    <li><button type="button" class="item" data-copy={url}>Copy link</button></li>
+    {links.map((l) => <li><a class="item" href={l.href} target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined} data-goatcounter-click={`share/${l.label.toLowerCase()}`} data-goatcounter-title={title}>{l.label}</a></li>)}
   </ul>
+  <p class="copied" role="status" aria-live="polite"></p>
 </div>
 <style>
   .share { position: relative; }
-  button {
+  button:not(.item) {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0;
     background: transparent; font: 600 14px var(--nw-font-sans); color: var(--nw-cerulean-ink); cursor: pointer;
   }
@@ -32,12 +37,26 @@ const id = `share-${Math.random().toString(36).slice(2, 9)}`;
     list-style: none; background: var(--nw-white); border: 1px solid var(--nw-carbon); border-radius: var(--nw-radius-tooltip);
   }
   ul[hidden] { display: none; }
-  a { display: flex; align-items: center; min-height: 40px; padding: 0 14px; color: var(--nw-carbon); text-decoration: none; font-size: 14px; }
-  a:hover, a:focus-visible { background: var(--nw-menu-hover); }
+  .item {
+    display: flex; align-items: center; width: 100%; min-height: 40px; padding: 0 14px; border: 0; background: transparent;
+    color: var(--nw-carbon); text-decoration: none; font: 400 14px var(--nw-font-sans); text-align: left; cursor: pointer;
+  }
+  .item:hover, .item:focus-visible { background: var(--nw-menu-hover); }
+  .copied { position: absolute; right: 0; top: 100%; margin: 4px 0 0; font-size: 13px; color: var(--nw-ink-2); white-space: nowrap; }
 </style>
 <script>
+  import { track } from '../lib/analytics';
   document.querySelectorAll<HTMLElement>('[data-share]').forEach((root) => {
     const btn = root.querySelector('button')!;
+    const status = root.querySelector<HTMLElement>('.copied')!;
+    root.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (ev) => {
+      const link = (ev.currentTarget as HTMLElement).dataset.copy!;
+      try { await navigator.clipboard.writeText(link); status.textContent = 'Link copied'; }
+      catch { status.textContent = link; }
+      set(false); btn.focus();
+      track('share/copy-link');
+      setTimeout(() => { status.textContent = ''; }, 4000);
+    });
     const menu = root.querySelector('ul')!;
     const set = (open: boolean) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
     btn.addEventListener('click', () => set(menu.hidden));

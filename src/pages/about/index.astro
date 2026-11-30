@@ -1,0 +1,56 @@
+---
+import Page from '../../layouts/Page.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Page title="About NET Worth" lede="A repository of the key studies to know in neuroendocrine oncology, selected and summarized by NET clinicians for the people who care for patients with neuroendocrine neoplasms.">
+  <h2>What it is, and what it is not</h2>
+  <p>NET Worth is an expert-curated evidence repository for healthcare professionals and researchers. It is not a comprehensive literature database. Each entry is a study that our editors judged worth knowing, with a short card that says what was asked, what was found and why it matters.</p>
+
+  <h2>How studies are chosen</h2>
+  <p>Editors select studies for their enduring clinical or scientific contribution, not for recency, journal prestige or citation count. We prioritize:</p>
+  <ul>
+    <li>landmark or seminal studies;</li>
+    <li>informative reviews;</li>
+    <li>practice-relevant guidance, aiming for one authoritative guideline per topic unless alternatives recommend materially different things;</li>
+    <li>evidence likely to stand the test of time.</li>
+  </ul>
+  <p>We generally leave out redundant or marginally incremental publications, and single-center studies unless they are seminal or uniquely informative.</p>
+
+  <h2>Reading a study card</h2>
+  <p>Every card has the same four parts, each with a word limit so it can be read in a minute:</p>
+  <ul>
+    <li><strong>Question</strong> (up to 30 words): the research question, with the essential population and design.</li>
+    <li><strong>Findings</strong> (up to 30 words): the principal results, with numbers where they matter.</li>
+    <li><strong>So what?</strong> (up to 50 words): the editors' own interpretation of why the evidence matters for care, decisions or research. It is not a restatement of the authors' conclusions.</li>
+    <li><strong>Caveats</strong> (up to 30 words, optional): limitations that change how the results should be read.</li>
+  </ul>
+  <p>Title, authors, journal, year, citation, DOI and PubMed ID are retrieved automatically from PubMed and Crossref. Every card links to the original publication, which remains the reference.</p>
+
+  <h2>Classification</h2>
+  <p>Each study is tagged by primary tumor site, clinical domain and study type, with as many tags in each as apply. A study is stored once and appears under every tag it carries. Sites refer to the primary tumor, not the site of metastasis. For classification only, non-randomized interventional studies are grouped with observational studies; the card describes the actual design.</p>
+
+  <h2>The Zebra Stripe Index</h2>
+  <p>Each study carries one to five stripes. More stripes mean more specific knowledge, from evidence most NET clinicians need to know (one stripe) to highly specific or rare questions (five stripes). Stripes do not rate quality, certainty or importance: a rigorous trial in a rare subgroup may carry five stripes, foundational guidance one. <a href={`${base}/#stripe-index`}>See the five levels</a>.</p>
+
+  <h2>Review, corrections and withdrawals</h2>
+  <p>Editors draft each card. They may use AI tools to help with drafting, but they are responsible for checking every statement against the source. The editors-in-chief review each card, may revise it, and approve it before it is published; nothing appears on the site without that approval.</p>
+  <p>When a card is corrected, it keeps the same web address and shows its version number and the date of the update. If a card is withdrawn, its page stays online with the date and reason, so existing links still lead somewhere.</p>
+
+  <h2 id="install">Add NET Worth to your home screen</h2>
+  <p>NET Worth works in any browser. Adding it to your phone's home screen gives you a one-tap icon, like an app.</p>
+  <h3>iPhone or iPad (Safari)</h3>
+  <ol>
+    <li>Open NET Worth in Safari.</li>
+    <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up).</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+  </ol>
+  <h3>Android (Chrome)</h3>
+  <ol>
+    <li>Open NET Worth in Chrome.</li>
+    <li>Tap the <strong>menu</strong> (three dots, top right).</li>
+    <li>Tap <strong>Add to home screen</strong> or <strong>Install app</strong>, then confirm.</li>
+  </ol>
+
+  <h2>Privacy</h2>
+  <p>We count visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, which uses no cookies and does not track individuals. We count how often pages and studies are viewed, which categories are browsed, how often the search is used and which source links are followed. We do not record the words you search for.</p>
+</Page>

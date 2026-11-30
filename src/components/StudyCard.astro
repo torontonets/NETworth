@@ -25,12 +25,12 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
   <p class="meta">{shortAuthors(s.authors)} · <em>{s.journal}</em> · {s.year}</p>
   <div class="tags"><Tags study={s} /></div>
   <p class="source">
-    {src && <a href={src} target="_blank" rel="noopener" class="orig">Original publication <span aria-hidden="true">↗</span></a>}
+    {src && <a href={src} target="_blank" rel="noopener" class="orig" data-goatcounter-click="source" data-goatcounter-title={s.study_id}>Original publication <span aria-hidden="true">↗</span></a>}
     <span class="ids">
       {s.volume_pages && <span>{s.volume_pages}</span>}
       {s.doi && <span>DOI {s.doi}</span>}
     </span>
-    {s.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noopener">PMID {s.pmid}</a>}
+    {s.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noopener" data-goatcounter-click="source-pubmed" data-goatcounter-title={s.study_id}>PMID {s.pmid}</a>}
   </p>
   {!s.withdrawn && (<>
   <hr />

@@ -1,0 +1,32 @@
+---
+// Text page (About, Editorial team, Disclaimer): title, short lede, then prose.
+import Base from './Base.astro';
+interface Props { title: string; lede?: string; description?: string; }
+const { title, lede, description } = Astro.props;
+---
+<Base title={title} description={description ?? lede}>
+  <article class="wrap page">
+    <header>
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+    </header>
+    <div class="prose"><slot /></div>
+  </article>
+</Base>
+<style>
+  .page { padding-top: 56px; padding-bottom: 96px; }
+  header { max-width: 760px; }
+  h1 { margin: 0; font-family: var(--nw-font-serif); font-weight: 400; font-size: clamp(34px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.01em; }
+  .lede { margin: 16px 0 0; font-size: 19px; line-height: 1.55; color: var(--nw-ink-2); }
+  .prose { max-width: 680px; margin-top: 40px; }
+  .prose :global(h2) {
+    margin: 48px 0 0; padding-top: 14px; border-top: var(--nw-rule-section);
+    font-family: var(--nw-font-serif); font-weight: 400; font-size: 26px; line-height: 1.2; scroll-margin-top: 16px;
+  }
+  .prose :global(h3) { margin: 28px 0 0; font-size: 16px; font-weight: 600; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 12px 0 0; }
+  .prose :global(li + li) { margin-top: 6px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; }
+  .prose :global(.todo) { color: var(--nw-ink-3); font-style: italic; }
+  @media (max-width: 760px) { .page { padding-top: 32px; padding-bottom: 64px; } }
+</style>

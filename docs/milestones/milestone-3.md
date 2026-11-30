@@ -15,6 +15,7 @@ Status: design preview awaiting Julie's review · 29 November 2026. Not to be me
 ## Changes after review (29 Nov 2026)
 
 - Q6 decided: card titles stay in Newsreader
+- Stripe Index explanation: the line "More stripes mean greater specificity, not higher quality" is removed everywhere (Julie, 30 Nov 2026)
 - Homepage: the line doodle beside the hero is replaced by Julie's illustration of clinicians around a laptop (`public/images/homepage-illustration-*`, WebP at 640 and 1100 px with a PNG fallback, descriptive alt text). The illustration contains a hand-drawn rendering of the logo; it is used as supplied, as an illustration, and is not a logo derivative
 
 ## Open for Julie's decision

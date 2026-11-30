@@ -17,7 +17,8 @@ export const allStudies: Study[] = Object.entries(modules)
     if (file !== s.study_id) throw new Error(`Invalid study record ${path}: file name must match study_id "${s.study_id}"`);
     return s;
   })
-  .sort((a, b) => b.published_at.localeCompare(a.published_at));
+  // Newest first. Same day: the higher study number was approved later.
+  .sort((a, b) => b.published_at.localeCompare(a.published_at) || b.study_id.localeCompare(a.study_id, 'en', { numeric: true }));
 
 /** Records shown in lists, search and counts: withdrawn ones are left out. */
 export const studies: Study[] = allStudies.filter((s) => !s.withdrawn);

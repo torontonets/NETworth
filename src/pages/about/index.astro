@@ -1,0 +1,89 @@
+---
+// About text: Julie's wording (30 Nov 2026), verbatim. Line icons in Cerulean ink.
+import Page from '../../layouts/Page.astro';
+import { STRIPE_PATHS } from '../../data/stripe';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const s = { width: 28, height: 28, viewBox: '0 0 28 28', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' } as const;
+---
+<Page title="About NET Worth">
+  <h2 class="ih">
+    <svg {...s}><circle cx="14" cy="14" r="10.5" /><path d="M17.8 10.2l-2.3 5.3-5.3 2.3 2.3-5.3z" /></svg>
+    Why NET Worth
+  </h2>
+  <p>Neuroendocrine neoplasms are uncommon and heterogeneous, and their care is intrinsically interdisciplinary. Knowing which studies matter, and why, often takes years of practice in a dedicated NET program. NET Worth is our attempt to make that knowledge easier to reach. It is a curated collection of the studies we think are worth knowing in neuroendocrine oncology, from the evidence every NET clinician should know to the work that answers some more specific questions.</p>
+
+  <h2 class="ih">
+    <svg {...s}><circle cx="10" cy="9.5" r="3.5" /><path d="M3.5 22.5c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6" /><circle cx="19.5" cy="10.5" r="3" /><path d="M18 16.6c3.4-.4 5.9 1.6 6.5 5.4" /></svg>
+    Who it is for
+  </h2>
+  <p>Clinicians and trainees who care for people with neuroendocrine neoplasms, in any specialty, and researchers in the field. It is written for a professional audience.</p>
+
+  <h2 class="ih">
+    <svg {...s}><path d="M7 3.5h10l4.5 4.5v16.5H7z" /><path d="M17 3.5V8h4.5M10.5 13h7.5M10.5 17h7.5M10.5 21h4.5" /></svg>
+    What you will find
+  </h2>
+  <p>Each study has a short card that sets out the question, the main findings, why it matters ("So what?") and its caveats. The "So what?" is our own reading of the evidence. Every card links to the original publication, which remains the reference. NET Worth is selective by design. It is not a literature database, and leaving a study out is not a judgment on its quality.</p>
+
+  <h2 class="ih">
+    <svg width="28" height="28" viewBox="-6 0 40 30" aria-hidden="true" class="stripes">
+      {STRIPE_PATHS.slice(0, 3).map((d, i) => <path d={d} transform={`translate(${i * 8} 0)`} />)}
+    </svg>
+    The Zebra Stripe Index
+  </h2>
+  <p>Each study carries one to five stripes. One stripe marks evidence most NET clinicians need; five marks highly specific or rare questions. Stripes describe how specific the knowledge is, not how good or important the study is. <a href={`${base}/#stripe-index`}>See the five levels</a>.</p>
+
+  <h2 class="ih">
+    <svg {...s}><circle cx="14" cy="8" r="3.5" /><path d="M7.5 21c.6-4 3.2-6.3 6.5-6.3s5.9 2.3 6.5 6.3" /><circle cx="5.5" cy="12" r="2.5" /><circle cx="22.5" cy="12" r="2.5" /><path d="M1.8 21c.3-2.4 1.6-3.9 3.7-4.1M26.2 21c-.3-2.4-1.6-3.9-3.7-4.1" /></svg>
+    Who we are
+  </h2>
+  <p>NET Worth is co-led by Julie Hallet and Thor R. Halfdanarson, with a team of curators who select studies in their areas of expertise and draft the cards. <a href={`${base}/team/`}>Learn more about our team</a>.</p>
+
+  <h2 class="ih">
+    <svg {...s}><circle cx="14" cy="14" r="10.5" /><path d="M14 12.5v7" /><circle cx="14" cy="8.8" r=".6" fill="currentColor" /></svg>
+    Keep in mind
+  </h2>
+  <p>NET Worth is for education. It does not replace clinical judgment, the full evidence base or the original papers, and evidence changes.</p>
+
+  <h2 id="disclaimer" class="ih">
+    <svg {...s}><path d="M14 3.5l8.5 3.2v6.5c0 5.4-3.6 9.6-8.5 11.3-4.9-1.7-8.5-5.9-8.5-11.3V6.7z" /><path d="M14 9.5v6M14 18.8v.2" /></svg>
+    Disclaimer
+  </h2>
+  <p>The content of NET Worth is for education. It is not medical advice and does not replace clinical judgment, which must take into account each patient's circumstances, preferences and the full body of evidence. Patients and families should discuss questions about their care with their own care team.</p>
+  <p>Study cards are short summaries and interpretations written by our curators. They are selective by design, and evidence may have changed since a card was written. Always read the original publication before acting on a study; every card links to it. Inclusion of a study is not an endorsement of any product, drug, device or institution.</p>
+  <p>We check every card against its source before publication, but errors are possible. Corrected cards show their version number and the date of the update. Links to journals, PubMed and other websites are provided for convenience; we are not responsible for their content or availability.</p>
+
+  <h2 class="ih">
+    <svg {...s}><path d="M14 23s-9-5.3-9-11.4A4.9 4.9 0 0114 9a4.9 4.9 0 019 2.6C23 17.7 14 23 14 23z" /></svg>
+    Acknowledgments
+  </h2>
+  <p>For years, we have shared key publications on neuroendocrine neoplasms through our social media accounts, and we had long wondered how to bring them together in one place. Dr. Bas Groot Koerkamp's <a href="https://basgkk.github.io/hpb-trials/" rel="noopener">HPB Trials</a>, a curated guide to the key trials in hepato-pancreato-biliary surgical oncology, showed us how. If you work in HPB oncology, go have a look!</p>
+
+  <h2 id="install" class="ih">
+    <svg {...s}><rect x="8" y="2.5" width="12" height="23" rx="2" /><path d="M12.5 21.5h3M14 8v7M10.8 12l3.2 3.2 3.2-3.2" /></svg>
+    Add NET Worth to your home screen
+  </h2>
+  <p>NET Worth works in any browser. Adding it to your phone's home screen gives you a one-tap icon, like an app.</p>
+  <h3>iPhone or iPad (Safari)</h3>
+  <ol>
+    <li>Open NET Worth in Safari.</li>
+    <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up).</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+  </ol>
+  <h3>Android (Chrome)</h3>
+  <ol>
+    <li>Open NET Worth in Chrome.</li>
+    <li>Tap the <strong>menu</strong> (three dots, top right).</li>
+    <li>Tap <strong>Add to home screen</strong> or <strong>Install app</strong>, then confirm.</li>
+  </ol>
+
+  <h2 class="ih">
+    <svg {...s}><rect x="6" y="12.5" width="16" height="11" rx="1.5" /><path d="M9.5 12.5V9a4.5 4.5 0 019 0v3.5" /></svg>
+    Privacy
+  </h2>
+  <p>We count visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, which uses no cookies and does not track individuals. We count how often pages and studies are viewed, which categories are browsed, how often the search is used and which source links are followed. We do not record the words you search for.</p>
+</Page>
+<style>
+  .ih { display: flex; align-items: center; gap: 12px; }
+  .ih svg { flex: none; color: var(--nw-cerulean-ink); }
+  .ih .stripes path { fill: var(--nw-carbon); }
+</style>

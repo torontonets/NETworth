@@ -101,3 +101,14 @@ Later, when Thor has a Google account on file (Q20): share the TEST Sheet with h
 ## Privacy
 
 Published records and pull requests never contain email addresses. The pull request names the approver by the name in the Editors tab, and the change on GitHub is made under your GitHub account, because the token is yours.
+
+## Email when a new study arrives
+
+The script can email you when a curator's submission has been processed and is waiting for review. That covers studies `ready_for_review`, those needing revision, and possible duplicates. Re-checks you run yourself do not send email.
+
+1. In the Sheet that receives real submissions: **Extensions → Apps Script** → paste the latest `Code.gs` (https://raw.githubusercontent.com/torontonets/NETworth/main/editorial/apps-script/Code.gs) and save.
+2. **Project Settings** (gear icon) → **Script properties** → **Add script property**. Property `NOTIFY_EMAILS`. Value: the address(es), separated by commas. Click **Save script properties**.
+3. Back in the editor, run **setUpNetWorth**. Google asks for permission again, because the script now sends email ("Send email as you"). Choose your account → **Advanced** → **Go to … (unsafe)** → **Allow**.
+4. Reload the Sheet → **NET Worth → Send a test notification email**. Check that it arrives (and look in junk mail the first time).
+
+The email comes from your Google account, named "NET Worth". To add Thor later, add his address after a comma. The addresses stay in Script properties and never go into the public repository.

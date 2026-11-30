@@ -3,8 +3,11 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; }
-const { title, description = 'Evidence worth knowing in neuroendocrine oncology.' } = Astro.props;
+import { GOATCOUNTER_CODE } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// header: false on the homepage, which shows the big logo instead (Julie, 30 Nov 2026).
+interface Props { title?: string; description?: string; header?: boolean; }
+const { title, description = 'Evidence worth knowing in neuroendocrine oncology.', header = true } = Astro.props;
 const fullTitle = title ? `${title} · NET Worth` : 'NET Worth · Evidence worth knowing in neuroendocrine oncology';
 ---
 <!doctype html>
@@ -15,6 +18,18 @@ const fullTitle = title ? `${title} · NET Worth` : 'NET Worth · Evidence worth
     <meta name="robots" content="noindex" />
     <meta name="description" content={description} />
     <title>{fullTitle}</title>
+    <link rel="icon" href={`${base}/icons/favicon-32.png`} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="apple-mobile-web-app-title" content="NET Worth" />
+    {GOATCOUNTER_CODE && (
+      <>
+        {/* Count the page without its ?query part, so search words are never sent (Q21). */}
+        <script is:inline>window.goatcounter = { path: function () { return location.pathname; } };</script>
+        <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+      </>
+    )}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,7 +44,7 @@ const fullTitle = title ? `${title} · NET Worth` : 'NET Worth · Evidence worth
         Design preview. Studies shown are illustrative samples for review, not editorially approved NET Worth content.
       </p>
     </div>
-    <Header />
+    {header && <Header />}
     <main id="main"><slot /></main>
     <Footer />
   </body>

@@ -44,3 +44,15 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Provisional: any content change after approval needs a new approval (Q17) | Claude (default) | Milestone 6 |
 | 2026-11-30 | Provisional: a withdrawn study keeps its web address with a dated notice and reason; the summary is hidden and it leaves lists and search (Q18) | Claude (default) | Milestone 6 |
 | 2026-11-30 | TEST publications use `test-<id>` and the Illustrative label; the GitHub token goes only in the TEST Sheet until Milestone 8 | Claude | Milestone 6 |
+| 2026-11-30 | Milestone 6 signed off without the guide 08 test run; GitHub token kept in the LIVE Sheet for now (publishes as `test-<id>` until Milestone 8). Milestone 7 started | Julie | Project thread |
+| 2026-11-30 | Pages limited to About (with home-screen steps), Editorial team and Disclaimer; Methodology, Disclosures and Contact dropped | Julie | Milestone 7 |
+| 2026-11-30 | GoatCounter site code `torontonets`; page addresses counted without their query part, searches counted without words (Q21 default) | Julie (code), Claude (default) | Milestone 7 |
+| 2026-11-30 | Share menu: Copy link, Email, WhatsApp, LinkedIn, X, Bluesky, Message; Facebook removed (Q22 default) | Claude (default) | Milestone 7 |
+| 2026-11-30 | Proposed home-screen icon: zebra head cropped unchanged from the master logo, on white (Q25, awaiting approval) | Claude (proposal) | Milestone 7 |
+| 2026-11-30 | Homepage has no top bar (big logo only); other pages keep the top bar. Homepage reaches other pages through search, Browse, the Stripe Index section and the footer links | Julie | Milestone 7 |
+| 2026-11-30 | Editorial team page: Julie and Thor as editors-in-chief with photos; placeholder editors (3 each) for Surgery, Medical Oncology, Pathology, Nuclear Medicine, Endocrinology, Translational Sciences; details on hover, focus or tap | Julie | Milestone 7 |
+| 2026-11-30 | Public wording: Julie and Thor are "Co-leads"; everyone else is a "Curator" | Julie | Milestone 7 |
+| 2026-11-30 | About page text: Julie's wording, verbatim, with line icons per section; home-screen steps and privacy kept below | Julie | Milestone 7 |
+| 2026-11-30 | Editorial team page ends with a Conflicts of interest section; disclosures shown as given, placeholders until received (never "None" by default) | Julie | Milestone 7 |
+| 2026-11-30 | Team page renamed "Team" (/team/); Disclaimer folded into About (/about/#disclaimer), standalone page removed | Julie | Milestone 7 |
+| 2026-11-30 | Email notification to approvers when a processed submission is waiting (ready_for_review, revision_required, duplicate); addresses in Script property NOTIFY_EMAILS, never in the repository | Julie | Milestone 7 |

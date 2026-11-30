@@ -207,6 +207,7 @@ const allowed = {
 
 <script>
   import { run, fromParams, toParams, effectiveSort, DIMS, type Rec, type State, type Dim } from '../../lib/search';
+  import { track } from '../../lib/analytics';
 
   const { recs, allowed } = JSON.parse(document.getElementById('search-data')!.textContent!) as { recs: Rec[]; allowed: Record<Dim, string[]> };
   const form = document.getElementById('search-form') as HTMLFormElement;
@@ -284,10 +285,25 @@ const allowed = {
     render(push);
   }
 
+  // Analytics (Q21): count that a search happened, never the words; count filter choices by their fixed ID.
+  let lastCounted = '';
+  let searchTimer: number | undefined;
+  const countSearch = () => {
+    const words = state.q.trim().toLowerCase();
+    if (words && words !== lastCounted) { lastCounted = words; track('search'); }
+  };
+
   let timer: number | undefined;
-  q.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => update(), 250); });
-  form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); update(true); });
-  filters.addEventListener('change', () => update(true));
+  q.addEventListener('input', () => {
+    clearTimeout(timer); timer = window.setTimeout(() => update(), 250);
+    clearTimeout(searchTimer); searchTimer = window.setTimeout(countSearch, 1500);
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); clearTimeout(searchTimer); update(true); countSearch(); });
+  filters.addEventListener('change', (e) => {
+    const box = e.target as HTMLInputElement;
+    if (box.type === 'checkbox' && box.checked) track(`filter/${box.name}/${box.value}`);
+    update(true);
+  });
   sortSel.addEventListener('change', () => update(true));
   const clearAll = (keepQuery: boolean) => {
     state = { ...state, q: keepQuery ? state.q : '', site: [], domain: [], type: [], stripe: [], from: null, to: null };
@@ -316,4 +332,7 @@ const allowed = {
 
   writeControls(state);
   render();
+  // Arrivals from the homepage (search box or browse links) count too.
+  countSearch();
+  for (const d of DIMS) for (const v of state[d]) track(`browse/${d}/${v}`);
 </script>

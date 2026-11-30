@@ -1,7 +1,7 @@
 ---
 // Stripe Index glyph: 1–5 hand-drawn Carbon strokes, never coloured by level,
 // never with empty slots. A button that explains itself on hover, focus or tap.
-import { STRIPE_LEVELS, STRIPE_NOTE, STRIPE_PATHS } from '../data/stripe';
+import { STRIPE_LEVELS, STRIPE_PATHS } from '../data/stripe';
 interface Props { level: number; size?: 'sm' | 'md' | 'lg'; showLabel?: boolean; align?: 'left' | 'right'; interactive?: boolean; }
 const { level, size = 'md', showLabel = true, align = 'left', interactive = true } = Astro.props;
 const n = Math.min(5, Math.max(1, Math.round(level)));
@@ -24,7 +24,6 @@ const tipId = `stripe-tip-${Math.random().toString(36).slice(2, 9)}`;
       <span class="tip-eyebrow">Stripe Index · {n} of 5</span>
       <span class="tip-name">{name}</span>
       <span class="tip-def">{definition}</span>
-      <span class="tip-note">{STRIPE_NOTE}</span>
     </span>
   </span>
 ) : (
@@ -60,8 +59,7 @@ const tipId = `stripe-tip-${Math.random().toString(36).slice(2, 9)}`;
   .tip > span { display: block; }
   .tip-eyebrow { margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9C7C0; }
   .tip-name { margin-bottom: 4px; font-family: var(--nw-font-serif); font-size: 20px; line-height: 1.25; }
-  .tip-def { margin-bottom: 10px; font-size: 14px; line-height: 1.5; }
-  .tip-note { font-family: var(--nw-font-serif); font-style: italic; font-size: 14px; line-height: 1.45; color: var(--nw-rule); }
+  .tip-def { font-size: 14px; line-height: 1.5; }
 </style>
 
 <script>

@@ -8,7 +8,6 @@ export const STRIPE_LEVELS = [
   { level: 5, name: 'Deep dive', definition: 'Highly specific or rare clinical questions.' },
 ] as const;
 
-export const STRIPE_NOTE = 'More stripes mean greater specificity, not higher quality.';
 
 // Hand-drawn stroke shapes, copied unchanged from design/handoff-v1/assets/stripe-index.
 export const STRIPE_PATHS = [

@@ -26,3 +26,8 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-29 | Julie's personal Google account owns the editorial Form, Sheets and scripts (Q2); transfer at handover | Julie | Project thread |
 | 2026-11-29 | No second owner (Thor) on GitHub or Google for now (Q4) | Julie | Project thread |
 | 2026-11-29 | `main` protected by ruleset: pull request + passing `build` check, 0 approvals | Julie | Milestone 2 |
+| 2026-11-29 | Card titles stay in Newsreader (Q6) | Julie | Milestone 3 |
+| 2026-11-29 | Homepage hero uses Julie's clinicians illustration in place of the line doodle | Julie | Milestone 3 |
+| 2026-11-30 | Remove "More stripes mean greater specificity, not higher quality" from the Stripe Index explanation | Julie | Milestone 3 |
+| 2026-11-30 | Batch small changes: one open pull request per round of feedback, merged once | Julie | Project thread |
+| 2026-11-30 | Milestone 3 signed off (see `milestones/milestone-3.md`). Milestone 4 starts only on Julie's go-ahead | Julie | Project thread |

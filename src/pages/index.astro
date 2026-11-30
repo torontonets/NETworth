@@ -1,4 +1,5 @@
 ---
+import Tags from '../components/Tags.astro';
 import Base from '../layouts/Base.astro';
 import StripeIndex from '../components/StripeIndex.astro';
 import { studies, shortAuthors } from '../lib/studies';
@@ -81,13 +82,8 @@ const recent = studies.slice(0, 6);
             <a href={`${base}/studies/${s.study_id}/`} class="rtitle">{s.title}</a>
             <p class="cite">
               {shortAuthors(s.authors)} <em>{s.journal}</em>. {s.year}{s.volume_pages ? `;${s.volume_pages}` : ''}
-              <span aria-hidden="true"> · </span>
-              {[
-                ...s.primary_tumour_sites.map((id) => labelOf(PRIMARY_SITES, id)),
-                ...s.clinical_domains.map((id) => labelOf(CLINICAL_DOMAINS, id)),
-                ...s.study_types.map((id) => labelOf(STUDY_TYPES, id)),
-              ].join(' · ')}
             </p>
+            <div class="rtags"><Tags study={s} /></div>
           </div>
         </li>
       ))}
@@ -166,6 +162,7 @@ const recent = studies.slice(0, 6);
   .rtitle { font-family: var(--nw-font-serif); font-size: 23px; line-height: 1.3; color: var(--nw-carbon); text-decoration: none; }
   .rtitle:hover { color: var(--nw-cerulean-ink); text-decoration: underline; }
   .cite { margin: 6px 0 0; font-size: 14px; color: var(--nw-ink-3); }
+  .rtags { margin-top: 10px; }
 
   .stripe-sec { border-top: var(--nw-rule-section); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-start; }
   .stripe-intro { flex: 1 1 340px; min-width: 0; max-width: 440px; }

@@ -60,3 +60,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Round "Add to home screen" button fixed bottom right on every page; opens a dialog with iPhone and Android steps; hidden once installed | Julie | Milestone 7 |
 | 2026-11-30 | Milestone 7 signed off ("it all seems to work well and looks really good") | Julie | Milestone 7 |
 | 2026-11-30 | Custom domain networthoncology.net (plus .org, .com) bought at Cloudflare; switch parked after the first setup attempt did not complete; site stays on torontonets.github.io/NETworth | Julie | Project thread |
+| 2026-11-30 | Homepage "Recently added": coloured tags (same as study cards) on their own line under the citation | Julie | Project thread |

@@ -75,6 +75,9 @@ Use the TEST row **nw-0001** (CLARINET).
 1. **Get it ready.** It is still `rejected` from the earlier Editors bug. Click the row → **NET Worth → Re-check selected study**. It becomes `ready_for_review`.
    - Its text says "testing this". To see a realistic page, type a short real Question, Findings and So what? into those cells first (it will be shown publicly on the preview site, labelled "Illustrative").
 2. **Approve and publish.** Click the row → **NET Worth → Approve and publish selected study** → **Yes**.
+
+   **Several at once:** select several rows (drag down the row numbers, or hold ⌘/Ctrl and click) → **NET Worth → Approve and publish all selected studies**. One confirmation lists the studies to publish and any skipped, with the reason (not ready_for_review, already on GitHub, or a missing field). Up to 20 per run.
+
    - Expected: status `approved`, `github_pr` holds a link. Open it: a pull request on GitHub with one file, `src/data/studies/test-nw-0001.json`, and "Auto-merge enabled".
    - After 2–3 minutes the pull request merges itself. Within 10 minutes the status becomes `published` (or click **Check publication status**).
    - Open `https://torontonets.github.io/NETworth/studies/test-nw-0001/`: the study is there.

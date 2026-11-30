@@ -977,6 +977,7 @@ function onOpen() {
     .addItem('Re-check selected study', 'recheckSelected')
     .addSeparator()
     .addItem('Approve and publish selected study', 'approveSelected')
+    .addItem('Approve and publish all selected studies', 'approveSelectedBulk')
     .addItem('Withdraw selected study', 'withdrawSelected')
     .addItem('Check publication status', 'checkPublicationsNow')
     .addSeparator()
@@ -1269,6 +1270,74 @@ function approveSelected() {
     audit_(row.study_id, 'publish_failed', me, 'approved', 'approved', e.message);
     ui.alert('Approved, but publication failed:\n\n' + e.message);
   }
+}
+
+/** All Queue rows the user has selected (several rows, or several separate selections), or null. */
+function selectedRows_() {
+  var ui = SpreadsheetApp.getUi();
+  var sh = ss_().getActiveSheet();
+  if (sh.getName() !== NW.TABS.queue) { ui.alert('Select study rows in the Queue tab first.'); return null; }
+  var nums = {};
+  sh.getActiveRangeList().getRanges().forEach(function (r) {
+    for (var i = r.getRow(); i <= r.getLastRow(); i++) nums[i] = true;
+  });
+  var rows = readQueue_().filter(function (r) { return nums[r._row] && r.study_id; });
+  if (!rows.length) { ui.alert('Select study rows in the Queue tab first.'); return null; }
+  return rows;
+}
+
+var BULK_MAX = 20; // keeps one run well inside Apps Script's 6-minute limit
+
+/**
+ * Menu: approve and publish every selected study that is ready_for_review, after one confirmation.
+ * Each study gets the same checks as a single approval; any that fail are skipped and listed.
+ */
+function approveSelectedBulk() {
+  var ui = SpreadsheetApp.getUi();
+  var rows = selectedRows_();
+  if (!rows) return;
+  var me = requireApprover_();
+  if (!me) return;
+  var ready = [], skipped = [];
+  rows.forEach(function (row) {
+    if (String(row.github_pr || '').trim()) return skipped.push(row.study_id + ': already waiting on GitHub');
+    if (row.status !== 'ready_for_review') return skipped.push(row.study_id + ': ' + row.status);
+    var b = buildRecord_(row);
+    var problems = checkRecord(b.rec);
+    if (problems.length) return skipped.push(row.study_id + ': ' + problems.join('; '));
+    ready.push({ row: row, b: b });
+  });
+  if (ready.length > BULK_MAX) {
+    skipped = skipped.concat(ready.slice(BULK_MAX).map(function (x) { return x.row.study_id + ': more than ' + BULK_MAX + ' at once, run again'; }));
+    ready = ready.slice(0, BULK_MAX);
+  }
+  var skippedText = skipped.length ? '\n\nSkipped:\n• ' + skipped.join('\n• ') : '';
+  if (!ready.length) return ui.alert('Nothing to approve.' + skippedText);
+  var answer = ui.alert('Approve and publish ' + ready.length + ' ' + (ready.length === 1 ? 'study' : 'studies') + '?',
+    ready.map(function (x) { return '• ' + x.b.rec.study_id + ' · ' + (x.b.rec.topic || x.b.rec.title); }).join('\n') + skippedText,
+    ui.ButtonSet.YES_NO);
+  if (answer !== ui.Button.YES) return;
+
+  var name = editorName(editorRows_(), me) || 'an editor-in-chief';
+  var sent = [], failed = [];
+  ready.forEach(function (x) {
+    var row = x.row, b = x.b;
+    writeFields_(row._row, { approved_by: me, approved_at: now_(), approved_version_hash: b.hash, curated_by: b.rec.curated_by });
+    setStatus_(row, 'approved', me, 'Approved version ' + b.rec.version + ' (bulk).');
+    try {
+      var out = publishRecord_(b.rec, name);
+      writeFields_(row._row, { github_pr: out.pr.html_url, notes: 'Sent to GitHub (pull request #' + out.pr.number + ').' + out.note });
+      audit_(row.study_id, 'publish_requested', me, 'approved', 'approved', out.pr.html_url + out.note);
+      sent.push(b.rec.study_id);
+    } catch (e) {
+      writeFields_(row._row, { notes: 'Approved, but publication failed: ' + e.message + ' Choose Approve and publish again once fixed.' });
+      audit_(row.study_id, 'publish_failed', me, 'approved', 'approved', e.message);
+      failed.push(b.rec.study_id + ': ' + e.message);
+    }
+  });
+  ui.alert('Sent to GitHub: ' + (sent.length ? sent.join(', ') : 'none') + '.' +
+    (failed.length ? '\n\nFailed (approved; choose Approve and publish again once fixed):\n• ' + failed.join('\n• ') : '') +
+    '\n\nStatuses change to published within about 10 minutes.');
 }
 
 /** Menu: withdraw a published study. Its page stays, with a withdrawal notice (Q18). */

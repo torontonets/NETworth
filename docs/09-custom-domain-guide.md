@@ -1,10 +1,12 @@
 # 09 · Custom domain: networthoncology.net
 
+**Status: parked (Julie, 30 Nov 2026).** The first attempt did not complete; the site stays on `torontonets.github.io/NETworth`. When resuming, the website change is: in `astro.config.mjs` set `site` to `https://networthoncology.net` and remove `base`; add a canonical link in `src/layouts/Base.astro`; update README, guide 08 test URL and the GoatCounter path note. Make that change in a fresh pull request and merge it straight after step 4.
+
 Julie bought `networthoncology.net` (the address), from Cloudflare, plus `networthoncology.org` and `networthoncology.com` (both forward to `.net`), on 30 November 2026. The site stays on GitHub Pages; the domain only changes the address. Nothing here costs money beyond the yearly domain renewal paid to the registrar.
 
 The site stays hidden from search engines (`noindex`) until launch in Milestone 8.
 
-## What the website code already does
+## What the website change does (when resumed)
 
 - `astro.config.mjs` sets the site to `https://networthoncology.net` (no `/NETworth` prefix).
 - `public/CNAME` names the domain (kept for reference; with the GitHub Actions deploy, the setting that counts is the one in Settings → Pages).

@@ -19,7 +19,7 @@ Status: **signed off by Julie, 30 November 2026** (PRs #13 and #14).
 - Page views, with the address's `?…` part removed so search words never leave the browser (Q21 default: count searches, not their words).
 - Events: `search` (once per distinct search, no words), `filter/<dimension>/<id>` and `browse/<dimension>/<id>` (homepage browse links), `source` and `source-pubmed` clicks (labelled with the study ID), `share/<channel>`.
 - Referrers, device type and country are GoatCounter's own, without cookies.
-- The same GoatCounter site may also count other torontonets sites; until the custom domain (30 Nov 2026) NET Worth pages started with `/NETworth/`; from then on they are counted without that prefix (e.g. `/about/`).
+- The same GoatCounter site may also count other torontonets sites; NET Worth pages all start with `/NETworth/`.
 
 ## Open
 

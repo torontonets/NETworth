@@ -114,7 +114,7 @@ Without one, the address is `torontonets.github.io/NETworth`. A domain such as `
 
 **Decision (Julie, 29 Nov 2026): build on the free `torontonets.github.io/NETworth` address for now; add a domain later.**
 
-**Update (Julie, 30 Nov 2026): domain bought.** `networthoncology.net` is the address; `networthoncology.org` and `networthoncology.com` forward to it. Setup steps: [09-custom-domain-guide.md](09-custom-domain-guide.md).
+**Update (Julie, 30 Nov 2026): domains bought, switch parked.** `networthoncology.net` (with `.org` and `.com` to forward to it) was bought at Cloudflare. The first setup attempt did not complete, so the site stays on `torontonets.github.io/NETworth` for now. Steps for when it resumes: [09-custom-domain-guide.md](09-custom-domain-guide.md).
 
 How we keep that switch easy:
 

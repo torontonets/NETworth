@@ -18,13 +18,15 @@ export const PRIMARY_SITES = [
   { id: 'pancreas', label: 'Pancreas' },
   { id: 'other-gi', label: 'Other gastrointestinal' },
   { id: 'lung', label: 'Lung' },
+  { id: 'metastases', label: 'Metastases' },
   { id: 'other', label: 'Other' },
 ] as const;
 
 export const STUDY_TYPES = [
   { id: 'rct', label: 'Randomized controlled trial' },
   { id: 'observational', label: 'Observational study' },
-  { id: 'meta-review', label: 'Meta-analysis / review' },
+  { id: 'meta-review', label: 'Meta-analysis / systematic review' },
+  { id: 'review', label: 'Review' },
   { id: 'guidelines', label: 'Guidelines / guidance' },
   { id: 'translational', label: 'Translational research' },
   { id: 'other', label: 'Other' },

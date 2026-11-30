@@ -49,3 +49,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | GoatCounter site code `torontonets`; page addresses counted without their query part, searches counted without words (Q21 default) | Julie (code), Claude (default) | Milestone 7 |
 | 2026-11-30 | Share menu: Copy link, Email, WhatsApp, LinkedIn, X, Bluesky, Message; Facebook removed (Q22 default) | Claude (default) | Milestone 7 |
 | 2026-11-30 | Proposed home-screen icon: zebra head cropped unchanged from the master logo, on white (Q25, awaiting approval) | Claude (proposal) | Milestone 7 |
+| 2026-11-30 | Homepage has no top bar (big logo only); other pages keep the top bar. Homepage reaches other pages through search, Browse, the Stripe Index section and the footer links | Julie | Milestone 7 |

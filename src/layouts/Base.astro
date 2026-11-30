@@ -5,8 +5,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { GOATCOUNTER_CODE } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-interface Props { title?: string; description?: string; }
-const { title, description = 'Evidence worth knowing in neuroendocrine oncology.' } = Astro.props;
+// header: false on the homepage, which shows the big logo instead (Julie, 30 Nov 2026).
+interface Props { title?: string; description?: string; header?: boolean; }
+const { title, description = 'Evidence worth knowing in neuroendocrine oncology.', header = true } = Astro.props;
 const fullTitle = title ? `${title} · NET Worth` : 'NET Worth · Evidence worth knowing in neuroendocrine oncology';
 ---
 <!doctype html>
@@ -43,7 +44,7 @@ const fullTitle = title ? `${title} · NET Worth` : 'NET Worth · Evidence worth
         Design preview. Studies shown are illustrative samples for review, not editorially approved NET Worth content.
       </p>
     </div>
-    <Header />
+    {header && <Header />}
     <main id="main"><slot /></main>
     <Footer />
   </body>

@@ -15,7 +15,7 @@ const groups = [
 const fmt = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const recent = studies.slice(0, 6);
 ---
-<Base>
+<Base header={false}>
   <section class="wrap hero">
     <div class="hero-text">
       <h1>

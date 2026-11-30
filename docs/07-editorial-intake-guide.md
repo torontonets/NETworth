@@ -43,7 +43,7 @@ Optional, any time later: `NCBI_EMAIL` and `CROSSREF_MAILTO`, set to a contact a
 6. Go back to the Sheet tab and **reload the page**. You should now see:
    - A **NET Worth** menu at the top.
    - Tabs: **Queue** (your header row, now with two extra columns at the end), **Editors**, **Audit log**, **Form responses (raw)**.
-   - A pop-up with the **link for editors** and the **edit link**. You can get them again any time from **NET Worth → Show form links**.
+   - The form addresses: click **NET Worth → Show form links** (the Execution log in Apps Script also lists them).
 
 ## Part D · Two checks on the form (3 min)
 

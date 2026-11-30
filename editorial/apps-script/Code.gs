@@ -35,7 +35,6 @@
 /** One-time setup. Safe to run again: it repairs and updates, never deletes rows. */
 function setUpNetWorth() {
   var ss = ss_();
-  var ui = SpreadsheetApp.getUi();
   var props = PropertiesService.getScriptProperties();
 
   // Queue: the existing first tab with the header row, renamed.
@@ -83,10 +82,12 @@ function setUpNetWorth() {
   ScriptApp.newTrigger('retryProcessingErrors').timeBased().everyHours(1).create();
 
   audit_('', 'setup', me, '', '', 'Setup run (' + env_() + ').');
-  ui.alert('NET Worth setup complete (' + env_() + ').\n\n' +
-    'Link for editors:\n' + form.getPublishedUrl() + '\n\n' +
-    'Edit the form (owner only):\n' + form.getEditUrl() + '\n\n' +
-    'Next: add editors in the Editors tab (email, name, active = yes).');
+  // No pop-up here: when run from the script editor, a pop-up waits in the Sheet
+  // tab and the run times out if nobody clicks OK. Results go to the log and a toast.
+  console.log('NET Worth setup complete (' + env_() + ').');
+  console.log('Link for editors: ' + form.getPublishedUrl());
+  console.log('Edit the form (owner only): ' + form.getEditUrl());
+  ss.toast('Setup complete. Use NET Worth → Show form links for the form addresses.', 'NET Worth', 10);
 }
 
 // ============================================================ 1. Settings

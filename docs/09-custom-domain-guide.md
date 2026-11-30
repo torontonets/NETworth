@@ -1,6 +1,6 @@
 # 09 · Custom domain: networthoncology.net
 
-Julie bought `networthoncology.net` (the address), plus `networthoncology.org` and `networthoncology.com` (both forward to `.net`), on 30 November 2026. The site stays on GitHub Pages; the domain only changes the address. Nothing here costs money beyond the yearly domain renewal paid to the registrar.
+Julie bought `networthoncology.net` (the address), from Cloudflare, plus `networthoncology.org` and `networthoncology.com` (both forward to `.net`), on 30 November 2026. The site stays on GitHub Pages; the domain only changes the address. Nothing here costs money beyond the yearly domain renewal paid to the registrar.
 
 The site stays hidden from search engines (`noindex`) until launch in Milestone 8.
 
@@ -13,37 +13,53 @@ The site stays hidden from search engines (`noindex`) until launch in Milestone 
 
 ## Steps (about 30 minutes of clicks, then up to a few hours of waiting for DNS)
 
-Do them in this order. Steps 1–3 are at the registrar, steps 4–7 on github.com.
+Do them in this order. Step 1 is on github.com, with one record added at Cloudflare; steps 2–3 at Cloudflare; steps 4–7 on github.com.
 
 ### 1. Verify the domain for the torontonets organization (stops anyone else claiming it)
 
 1. On github.com, click your profile photo → **Your organizations** → **torontonets** → **Settings**.
 2. Left menu: **Pages** (under "Code, planning, and automation") → **Add a domain** → type `networthoncology.net` → **Add domain**.
 3. GitHub shows a TXT record: a **name** starting `_github-pages-challenge-torontonets` and a **value** (a string of letters and numbers). Keep this page open.
-4. At the registrar, add that TXT record (step 2 below shows where). Come back and click **Verify**. If it fails, wait 15 minutes and try again.
+4. At Cloudflare, add that TXT record (step 2 below, last row of the table). Come back and click **Verify**. If it fails, wait 15 minutes and try again.
 
-### 2. Point networthoncology.net at GitHub Pages (registrar DNS)
+### 2. Point networthoncology.net at GitHub Pages (Cloudflare DNS)
 
-At the registrar, open the DNS records for `networthoncology.net`. Delete any existing `A`, `AAAA` or `CNAME` records for the bare domain (`@`) and `www` (often a "parked" page). Then add:
+The domains were bought from Cloudflare (Cloudflare Registrar). Cloudflare only holds the DNS records here; GitHub Pages still serves the site. Every record for `.net` is **DNS only** (grey cloud), never Proxied.
 
-| Type | Name / Host | Value / Points to |
-|---|---|---|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| AAAA | `@` | `2606:50c0:8000::153` |
-| AAAA | `@` | `2606:50c0:8001::153` |
-| AAAA | `@` | `2606:50c0:8002::153` |
-| AAAA | `@` | `2606:50c0:8003::153` |
-| CNAME | `www` | `torontonets.github.io` |
-| TXT | the `_github-pages-challenge-torontonets` name from step 1 | the value from step 1 |
+1. Sign in at <https://dash.cloudflare.com> → click **networthoncology.net** → left menu **DNS → Records**.
+2. If any `A`, `AAAA` or `CNAME` records already exist with Name `networthoncology.net` (`@`) or `www`, delete them (**Edit → Delete**). Leave `MX` and other `TXT` records alone.
+3. For each row below: **Add record** → choose **Type** → type **Name** and **IPv4 / IPv6 address / Target / Content** → click the orange cloud so it turns **grey (DNS only)** → TTL **Auto** → **Save**.
 
-On Cloudflare, set every one of these records to **DNS only** (grey cloud), not Proxied.
+| Type | Name | IPv4 / IPv6 / Target / Content | Proxy status |
+|---|---|---|---|
+| A | `@` | `185.199.108.153` | DNS only |
+| A | `@` | `185.199.109.153` | DNS only |
+| A | `@` | `185.199.110.153` | DNS only |
+| A | `@` | `185.199.111.153` | DNS only |
+| AAAA | `@` | `2606:50c0:8000::153` | DNS only |
+| AAAA | `@` | `2606:50c0:8001::153` | DNS only |
+| AAAA | `@` | `2606:50c0:8002::153` | DNS only |
+| AAAA | `@` | `2606:50c0:8003::153` | DNS only |
+| CNAME | `www` | `torontonets.github.io` | DNS only |
+| TXT | `_github-pages-challenge-torontonets` (Cloudflare adds the domain itself) | the value GitHub showed in step 1 | (no cloud) |
 
-### 3. Forward networthoncology.org and .com to .net
+### 3. Forward networthoncology.org and .com to .net (Cloudflare Redirect Rules)
 
-Use the registrar's **URL forwarding / redirect** for each domain: forward `networthoncology.org` and `networthoncology.com` (and their `www`) to `https://networthoncology.net`, as a **permanent (301)** redirect, keeping the path if offered. Registrar-specific clicks are in the thread where this guide was handed over.
+Do this once for `networthoncology.org`, then again for `networthoncology.com`. These two domains do need the orange cloud (Proxied): that is how Cloudflare catches the visit and sends it on. They host nothing.
+
+1. Dashboard → click **networthoncology.org** → **DNS → Records**. Delete any existing `A`, `AAAA` or `CNAME` records for `@` and `www`. Then add:
+   - **Type** A, **Name** `@`, **IPv4** `192.0.2.1`, **Proxied** (orange cloud), **Save**.
+   - **Type** A, **Name** `www`, **IPv4** `192.0.2.1`, **Proxied** (orange cloud), **Save**.
+
+   (`192.0.2.1` is a standard placeholder address; no visitor ever reaches it, because the rule below redirects first.)
+2. Left menu **Rules → Overview** → **Create rule** → **Redirect Rule**.
+   - **Rule name**: `Forward to networthoncology.net`
+   - **If incoming requests match…**: **All incoming requests**
+   - **Then… URL redirect**: **Type** `Dynamic`; **Expression** `concat("https://networthoncology.net", http.request.uri.path)`; **Status code** `301`; tick **Preserve query string**.
+   - **Deploy**.
+3. Repeat 1–2 for **networthoncology.com**.
+
+Check: opening `networthoncology.org/about/` lands on `networthoncology.net/about/` (once the main domain is live).
 
 ### 4. Set the custom domain on the repository
 
@@ -69,5 +85,6 @@ Back in Settings → Pages, tick **Enforce HTTPS** once GitHub allows it (the ce
 ## If something goes wrong
 
 - **"DNS check unsuccessful"**: usually just waiting. Check the records match the table exactly, with no extra `A` records left over.
-- **"Domain does not resolve to the GitHub Pages server"** on Cloudflare: a record is still Proxied (orange cloud). Switch it to DNS only.
+- **"Domain does not resolve to the GitHub Pages server"**: a `.net` record is still Proxied (orange cloud). Switch it to DNS only.
+- **.org or .com shows a Cloudflare error page**: the `@` or `www` record is grey; switch it to Proxied (orange).
 - **Undo**: in Settings → Pages, remove the custom domain, and revert the domain pull request. The site returns to `torontonets.github.io/NETworth`.

@@ -54,3 +54,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Public wording: Julie and Thor are "Co-leads"; everyone else is a "Curator" | Julie | Milestone 7 |
 | 2026-11-30 | About page text: Julie's wording, verbatim, with line icons per section; home-screen steps and privacy kept below | Julie | Milestone 7 |
 | 2026-11-30 | Editorial team page ends with a Conflicts of interest section; disclosures shown as given, placeholders until received (never "None" by default) | Julie | Milestone 7 |
+| 2026-11-30 | Team page renamed "Team" (/team/); Disclaimer folded into About (/about/#disclaimer), standalone page removed | Julie | Milestone 7 |

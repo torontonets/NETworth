@@ -4,12 +4,11 @@ Status: built, awaiting Julie's review · 30 November 2026.
 
 ## Built
 
-**Pages** (scope set by Julie, 30 Nov 2026: About, Editorial team and Disclaimer only; Methodology, Disclosures and Contact dropped):
+**Pages** (scope set by Julie, 30 Nov 2026; Methodology, Disclosures, Contact and a separate Disclaimer page dropped):
 
-- `/about/`: what NET Worth is and is not, how studies are chosen, reading a card, classification, the Stripe Index, review/corrections/withdrawals, **Add to home screen** steps for iPhone and Android (`/about/#install`), and privacy (analytics).
-- `/editorial-team/`: editors-in-chief and editors, with bracketed placeholders for names, bios and a funding statement.
-- `/disclaimer/`: not medical advice, editorial summaries, accuracy and corrections, external links.
-- Text drafted from the project brief and the Editors' Guide (Q24: Claude drafts, Julie signs off). Header "About" and the footer now link to these pages; the old placeholder links are gone.
+- `/about/`: Julie's text verbatim (Why NET Worth, Who it is for, What you will find, the Zebra Stripe Index, Who we are, Keep in mind), then Disclaimer (`#disclaimer`), Acknowledgments (Dr. Bas Groot Koerkamp's HPB Trials), Add to home screen (`#install`) and Privacy. A line icon per section.
+- `/team/`: co-leads Julie Hallet and Thor R. Halfdanarson with round headshots; curator placeholders (3 each) for Surgery, Medical Oncology, Pathology, Nuclear Medicine, Endocrinology and Translational Sciences. Title, specialty and centre show over the photo on hover, focus or tap. Ends with Conflicts of interest for everyone listed (placeholders until received). People and disclosures live in `src/data/team.ts`; photos in `public/team/`.
+- Public wording: "Co-leads" and "Curators". The homepage has no top bar (big logo only); other pages keep it.
 
 **Share menu:** Copy link, Email, WhatsApp, LinkedIn, X, Bluesky, Message. Facebook removed (not in the brief); WhatsApp and Bluesky added (I-2, Q22 default).
 
@@ -26,7 +25,7 @@ Status: built, awaiting Julie's review · 30 November 2026.
 
 | Item | Default | Needs |
 |---|---|---|
-| Q24 Page text | Drafted from the brief and Editors' Guide | Julie's edits; names, bios, funding statement on Editorial team |
+| Q24 Page text | Drafted from the brief and Editors' Guide | Curator names, photos and disclosures; Thor's disclosures |
 | Q25 Home-screen icon | Zebra head cropped from the master | Julie's approval |
 | Q22 Share channels | As above | Julie to confirm |
 | Q21 Search analytics | Count only | Julie to confirm |

@@ -28,6 +28,67 @@
  * tests/editorial.test.ts. Sections 3–6 use Google services.
  */
 
+// ============================================================ 0. Start here
+// setUpNetWorth is first in the file so it is the function selected by
+// default in the Apps Script toolbar. Run it once (see the guide).
+
+/** One-time setup. Safe to run again: it repairs and updates, never deletes rows. */
+function setUpNetWorth() {
+  var ss = ss_();
+  var ui = SpreadsheetApp.getUi();
+  var props = PropertiesService.getScriptProperties();
+
+  // Queue: the existing first tab with the header row, renamed.
+  var queue = ss.getSheetByName(NW.TABS.queue);
+  if (!queue) {
+    queue = ss.getSheets().filter(function (sh) { return sh.getRange(1, 1).getValue() === 'study_id'; })[0] || ss.getSheets()[0];
+    queue.setName(NW.TABS.queue);
+  }
+  ensureTab_(NW.TABS.queue, NW.HEADERS, 0);
+  var statusCol = headerMap_(queue).status;
+  queue.getRange(2, statusCol, Math.max(queue.getMaxRows() - 1, 1), 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(NW.STATUSES, true).setAllowInvalid(false).build());
+
+  var editors = ensureTab_(NW.TABS.editors, NW.EDITOR_HEADERS, 1);
+  var me = Session.getEffectiveUser().getEmail().toLowerCase();
+  if (editors.getLastRow() < 2) editors.appendRow([me, '', 'yes', '']);
+  protectForOwner_(editors, 'Only the owner can change who may submit.');
+
+  var audit = ensureTab_(NW.TABS.audit, NW.AUDIT_HEADERS, 2);
+  protectForOwner_(audit, 'Audit log: written by the script only.');
+
+  // Form: created once; settings refreshed on every run.
+  var form = null;
+  if (props.getProperty('FORM_ID')) {
+    try { form = FormApp.openById(props.getProperty('FORM_ID')); } catch (e) { form = null; }
+  }
+  if (!form) {
+    form = FormApp.create('NET Worth study submission – ' + env_());
+    props.setProperty('FORM_ID', form.getId());
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+    SpreadsheetApp.flush();
+    var raw = ss.getSheets().filter(function (sh) {
+      var url = sh.getFormUrl && sh.getFormUrl();
+      return url && url.indexOf(form.getId()) >= 0;
+    })[0];
+    if (raw) { raw.setName(NW.TABS.raw); protectForOwner_(raw, 'Raw form answers: kept unchanged as a record.'); }
+  }
+  buildForm_(form);
+
+  // Triggers: replace ours, leave any others alone.
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (['handleFormSubmit', 'retryProcessingErrors'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('handleFormSubmit').forForm(form).onFormSubmit().create();
+  ScriptApp.newTrigger('retryProcessingErrors').timeBased().everyHours(1).create();
+
+  audit_('', 'setup', me, '', '', 'Setup run (' + env_() + ').');
+  ui.alert('NET Worth setup complete (' + env_() + ').\n\n' +
+    'Link for editors:\n' + form.getPublishedUrl() + '\n\n' +
+    'Edit the form (owner only):\n' + form.getEditUrl() + '\n\n' +
+    'Next: add editors in the Editors tab (email, name, active = yes).');
+}
+
 // ============================================================ 1. Settings
 
 var NW = {
@@ -699,63 +760,6 @@ function buildForm_(form) {
   form.addParagraphTextItem().setTitle(Q.notes).setRequired(false)
     .setHelpText('Anything Julie or Thor should know. Not published.');
   return true;
-}
-
-/** One-time setup. Safe to run again: it repairs and updates, never deletes rows. */
-function setUpNetWorth() {
-  var ss = ss_();
-  var ui = SpreadsheetApp.getUi();
-  var props = PropertiesService.getScriptProperties();
-
-  // Queue: the existing first tab with the header row, renamed.
-  var queue = ss.getSheetByName(NW.TABS.queue);
-  if (!queue) {
-    queue = ss.getSheets().filter(function (sh) { return sh.getRange(1, 1).getValue() === 'study_id'; })[0] || ss.getSheets()[0];
-    queue.setName(NW.TABS.queue);
-  }
-  ensureTab_(NW.TABS.queue, NW.HEADERS, 0);
-  var statusCol = headerMap_(queue).status;
-  queue.getRange(2, statusCol, Math.max(queue.getMaxRows() - 1, 1), 1).setDataValidation(
-    SpreadsheetApp.newDataValidation().requireValueInList(NW.STATUSES, true).setAllowInvalid(false).build());
-
-  var editors = ensureTab_(NW.TABS.editors, NW.EDITOR_HEADERS, 1);
-  var me = Session.getEffectiveUser().getEmail().toLowerCase();
-  if (editors.getLastRow() < 2) editors.appendRow([me, '', 'yes', '']);
-  protectForOwner_(editors, 'Only the owner can change who may submit.');
-
-  var audit = ensureTab_(NW.TABS.audit, NW.AUDIT_HEADERS, 2);
-  protectForOwner_(audit, 'Audit log: written by the script only.');
-
-  // Form: created once; settings refreshed on every run.
-  var form = null;
-  if (props.getProperty('FORM_ID')) {
-    try { form = FormApp.openById(props.getProperty('FORM_ID')); } catch (e) { form = null; }
-  }
-  if (!form) {
-    form = FormApp.create('NET Worth study submission – ' + env_());
-    props.setProperty('FORM_ID', form.getId());
-    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
-    SpreadsheetApp.flush();
-    var raw = ss.getSheets().filter(function (sh) {
-      var url = sh.getFormUrl && sh.getFormUrl();
-      return url && url.indexOf(form.getId()) >= 0;
-    })[0];
-    if (raw) { raw.setName(NW.TABS.raw); protectForOwner_(raw, 'Raw form answers: kept unchanged as a record.'); }
-  }
-  buildForm_(form);
-
-  // Triggers: replace ours, leave any others alone.
-  ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (['handleFormSubmit', 'retryProcessingErrors'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
-  });
-  ScriptApp.newTrigger('handleFormSubmit').forForm(form).onFormSubmit().create();
-  ScriptApp.newTrigger('retryProcessingErrors').timeBased().everyHours(1).create();
-
-  audit_('', 'setup', me, '', '', 'Setup run (' + env_() + ').');
-  ui.alert('NET Worth setup complete (' + env_() + ').\n\n' +
-    'Link for editors:\n' + form.getPublishedUrl() + '\n\n' +
-    'Edit the form (owner only):\n' + form.getEditUrl() + '\n\n' +
-    'Next: add editors in the Editors tab (email, name, active = yes).');
 }
 
 function showFormLinks() {

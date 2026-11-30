@@ -28,7 +28,7 @@ Optional, any time later: `NCBI_EMAIL` and `CROSSREF_MAILTO`, set to a contact a
 ## Part C · Run the setup (5 min, once)
 
 1. Click the **< >** icon (Editor) on the left.
-2. In the toolbar, open the function dropdown (it may say `onOpen`) and choose **setUpNetWorth**.
+2. In the toolbar, the function dropdown (just right of **Debug**) must say **setUpNetWorth**. If it shows any other name, click it and choose **setUpNetWorth**. Running a different function does nothing visible.
 3. Click **Run**.
 4. Google asks for permission:
    - Click **Review permissions** and choose your account.
@@ -39,7 +39,7 @@ Optional, any time later: `NCBI_EMAIL` and `CROSSREF_MAILTO`, set to a contact a
      - external requests, to reach PubMed and Crossref;
      - triggers, to react to new submissions;
      - your email address, to record who did what.
-5. Wait for "Execution completed" at the bottom.
+5. Wait for "Execution completed" in the **Execution log** at the bottom. If a line in red appears instead, copy it and send it to Claude.
 6. Go back to the Sheet tab and **reload the page**. You should now see:
    - A **NET Worth** menu at the top.
    - Tabs: **Queue** (your header row, now with two extra columns at the end), **Editors**, **Audit log**, **Form responses (raw)**.

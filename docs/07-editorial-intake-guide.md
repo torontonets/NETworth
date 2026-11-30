@@ -76,7 +76,7 @@ For each row, also check:
 - **metadata_flags**: anything PubMed or Crossref could not supply is listed here, never guessed.
 - **Audit log**: every status change, with time and who.
 
-To fix a row and run it again (for example after correcting `raw_identifier`), click the row, then **NET Worth → Re-check selected study**. Cells you have edited are never overwritten.
+To fix a row and run it again, click the row, then **NET Worth → Re-check selected study**. If a link gave no DOI (some journal pages block automated reading), type the DOI or PMID into the `doi` or `pmid` column first; the re-check then fills in the rest. Cells you have edited are never overwritten.
 
 ## What the statuses mean
 

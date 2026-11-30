@@ -647,7 +647,9 @@ function processStudy_(studyId, by) {
   var authorized = isActiveEditor(activeEditors_(), row.submitted_by);
   if (!authorized) return finish_(row, decideStatus({ authorized: false }), by);
 
-  var ident = normalizeIdentifier(row.raw_identifier);
+  // A DOI or PMID typed into its own column (e.g., after a link gave none) wins.
+  var ident = normalizeIdentifier(row.doi || row.pmid || row.raw_identifier);
+  if (!ident.url && /^https?:\/\//i.test(String(row.raw_identifier))) ident.url = String(row.raw_identifier).trim();
   if (ident.error) return finish_(row, decideStatus({ authorized: true, identifierError: ident.error }), by);
 
   var meta;

@@ -64,3 +64,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Browse: note "A study appears under every site…" removed; browse cards made shorter (about 170px to 120px) | Julie | Project thread |
 | 2026-11-30 | Illustrative samples removed from the site (kept as test fixtures in tests/fixtures/studies/); first real study test-nw-0001 renamed nw-0001; preview banner shows only while sample/TEST studies exist; LIVE Sheet to set ENV=LIVE | Julie | Project thread |
 | 2026-11-30 | Taxonomy: tumour site "Metastases" added; study design "Review" added and "Meta-analysis / review" relabelled "Meta-analysis / systematic review" (ID unchanged). Existing form options now sync at every setup run | Julie | Project thread |
+| 2026-11-30 | Word limits raised: Question 50, Findings 50 (So what? 50, Caveats 30 unchanged), total 180. Existing form updates its limits and help text at the next setup run | Julie | Project thread |

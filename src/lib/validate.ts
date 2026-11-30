@@ -29,7 +29,7 @@ export interface Study {
   withdrawn?: { date: string; reason: string } | null; // page stays live with a notice (Q18)
 }
 
-export const WORD_LIMITS = { question: 30, findings: 30, so_what: 50, caveats: 30, total: 140 } as const;
+export const WORD_LIMITS = { question: 50, findings: 50, so_what: 50, caveats: 30, total: 180 } as const;
 
 export const wordCount = (s: string | null | undefined) => (s ? s.trim().split(/\s+/).filter(Boolean).length : 0);
 

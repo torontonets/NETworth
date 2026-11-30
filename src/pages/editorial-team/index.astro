@@ -4,14 +4,14 @@ import PersonCard from '../../components/PersonCard.astro';
 import { LEADS, EDITOR_SECTIONS } from '../../data/team';
 ---
 <Page title="Editorial team" lede="NET Worth is curated by an independent editorial team of clinicians and scientists who care for, and study, people with neuroendocrine neoplasms.">
-  <h2>Editors-in-chief</h2>
-  <p>The editors-in-chief review every card and approve it before publication. Either may approve independently.</p>
+  <h2>Co-leads</h2>
+  <p>The co-leads review every card and approve it before publication. Either may approve independently.</p>
   <div class="people leads">
     {LEADS.map((p) => <PersonCard person={p} size="lg" />)}
   </div>
 
-  <h2>Editors</h2>
-  <p>Editors select studies in their areas of expertise and draft the cards.</p>
+  <h2>Curators</h2>
+  <p>Curators select studies in their areas of expertise and draft the cards.</p>
   {EDITOR_SECTIONS.map((s) => (
     <section class="group">
       <h3>{s.section}</h3>

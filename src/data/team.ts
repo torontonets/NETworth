@@ -33,7 +33,7 @@ export const LEADS: Person[] = [
 ];
 
 const placeholder = (specialty: string): Person => ({
-  name: '[Editor name]',
+  name: '[Curator name]',
   credentials: '[Credentials]',
   title: '[Title]',
   specialty,

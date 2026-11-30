@@ -83,8 +83,8 @@ Grouped by the milestone that needs the answer. I will ask these one at a time a
 ### Needed before Milestones 5–6 (editorial workflow)
 
 - **Q16.** *Decided (30 Nov 2026): editors submit with a Google account; those without one will create a free one.*
-- **Q17.** What counts as a change that needs renewed approval? My suggestion: any change after approval, however small, goes back to Julie or Thor. Simple and safe.
-- **Q18.** When a study is withdrawn, should its permanent URL stay live with a "withdrawn" notice (common in journals), or disappear?
+- **Q17.** What counts as a change that needs renewed approval? My suggestion: any change after approval, however small, goes back to Julie or Thor. Simple and safe. *Built as the default in Milestone 6; Julie to confirm.*
+- **Q18.** When a study is withdrawn, should its permanent URL stay live with a "withdrawn" notice (common in journals), or disappear? *Built as "stays live with a notice" in Milestone 6; Julie to confirm.*
 - **Q19.** Should the editor-to-domain responsibility be stored in the system (e.g., shown on the Editorial team page), or is it informal?
 - **Q20.** Thor's Google account email (for approval rights), when ready.
 

@@ -39,3 +39,8 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Form collects verified email; submissions from accounts not on the Editors tab are recorded and rejected (consumer Google accounts cannot restrict a form to named people) | Claude | Milestone 5 |
 | 2026-11-30 | Provisional study ID format `nw-0001` (lowercase; final URL format is Q7) | Claude (default) | Milestone 5 |
 | 2026-11-30 | Every editor submits with a Google account; editors without one create a free one (Q16) | Julie | Milestone 5 |
+| 2026-11-30 | Milestone 5 signed off on Julie's working LIVE submissions (full Part F table not run; its cases are covered by automated tests); Milestone 6 (review, approval and publication) started | Julie | Project thread |
+| 2026-11-30 | Approved studies reach GitHub as a pull request with auto-merge, so every publication passes the same build check as any other change | Claude | Milestone 6 |
+| 2026-11-30 | Provisional: any content change after approval needs a new approval (Q17) | Claude (default) | Milestone 6 |
+| 2026-11-30 | Provisional: a withdrawn study keeps its web address with a dated notice and reason; the summary is hidden and it leaves lists and search (Q18) | Claude (default) | Milestone 6 |
+| 2026-11-30 | TEST publications use `test-<id>` and the Illustrative label; the GitHub token goes only in the TEST Sheet until Milestone 8 | Claude | Milestone 6 |

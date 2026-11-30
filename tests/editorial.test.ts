@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { CLINICAL_DOMAINS, PRIMARY_SITES, STUDY_TYPES } from '../src/data/taxonomy.ts';
 import { STRIPE_LEVELS } from '../src/data/stripe.ts';
+import { validateStudy } from '../src/lib/validate.ts';
 
 const ctx: any = {};
 vm.createContext(ctx);
@@ -144,4 +145,86 @@ test('a DOI is read from a journal article page', () => {
   assert.equal(ctx.extractDoiFromHtml("<meta content='doi:10.1056/NEJMoa1316158' name='dc.identifier'>"), '10.1056/NEJMoa1316158');
   assert.equal(ctx.extractDoiFromHtml('<meta name="dc.Identifier" content="https://doi.org/10.1200/JCO.22.01013">'), '10.1200/JCO.22.01013');
   assert.equal(ctx.extractDoiFromHtml('<meta name="description" content="no doi here">'), '');
+});
+
+// ---- Milestone 6: approval and publication
+
+const queueRow = {
+  study_id: 'nw-0007', status: 'ready_for_review', submitted_by: 'editor@example.org',
+  doi: '10.1056/NEJMoa1316158', pmid: 25014687, publication_url: '',
+  title: 'Lanreotide in metastatic enteropancreatic neuroendocrine tumors',
+  authors: 'Caplin ME; Pavel M; Ćwikła JB', journal: 'N Engl J Med', year: 2014, citation: '371(3):224–233',
+  primary_tumour_sites: 'pancreas, small-bowel', clinical_domains: 'systemic-therapy', study_types: 'rct', stripe_index: 1,
+  question: 'Does lanreotide prolong progression-free survival in nonfunctioning GEP-NETs?',
+  findings: 'PFS not reached vs 18.0 months (HR 0.47).', so_what: 'Supports somatostatin analogs as antiproliferative first-line therapy.',
+  caveats: '', curated_by: 'Jane Editor', published_at: '', version: 1,
+};
+
+test('approval: only active approvers can approve', () => {
+  const rows = [
+    ['julie@example.org', 'Julie', 'yes', '', 'yes'],
+    ['thor@example.org', 'Thor', 'yes', '', 'Yes'],
+    ['editor@example.org', 'Jane Editor', 'yes', '', ''],
+    ['former@example.org', 'Former', 'no', '', 'yes'],
+  ];
+  assert.equal(ctx.isApprover(rows, 'JULIE@example.org'), true);
+  assert.equal(ctx.isApprover(rows, 'thor@example.org'), true);
+  assert.equal(ctx.isApprover(rows, 'editor@example.org'), false);
+  assert.equal(ctx.isApprover(rows, 'former@example.org'), false);
+  assert.equal(ctx.isApprover(rows, ''), false);
+  assert.equal(ctx.editorName(rows, 'editor@example.org'), 'Jane Editor');
+});
+
+test('publication: the record from a queue row passes the website data contract', () => {
+  const rec = plain(ctx.recordFromRow(queueRow, { env: 'TEST', version: 1, publishedAt: '', today: '2026-12-01' }));
+  assert.equal(rec.study_id, 'test-nw-0007');
+  assert.equal(rec.sample, true);
+  assert.deepEqual(rec.authors, ['Caplin ME', 'Pavel M', 'Ćwikła JB']);
+  assert.equal(rec.pmid, '25014687');
+  assert.equal(rec.caveats, null);
+  assert.equal(rec.published_at, '2026-12-01');
+  assert.deepEqual(plain(ctx.checkRecord(rec)), []);
+  assert.deepEqual(validateStudy(rec), []);
+  const live = plain(ctx.recordFromRow(queueRow, { env: 'LIVE', version: 1, publishedAt: '', today: '2026-12-01' }));
+  assert.equal(live.study_id, 'nw-0007');
+  assert.equal(live.sample, false);
+  assert.equal(JSON.stringify(live).includes('@'), false, 'no email addresses in public records');
+});
+
+test('publication: incomplete records are stopped with plain reasons', () => {
+  const rec = plain(ctx.recordFromRow({ ...queueRow, journal: '', stripe_index: '', clinical_domains: 'astrology', curated_by: 'x@y.org' },
+    { env: 'TEST', version: 1, publishedAt: '', today: '2026-12-01' }));
+  const p = plain(ctx.checkRecord(rec)).join(' ');
+  assert.match(p, /Journal is missing/);
+  assert.match(p, /Stripe Index/);
+  assert.match(p, /"astrology" is not a known choice/);
+  assert.match(p, /not an email address/);
+});
+
+test('approval fingerprint: any content change counts, version and dates do not (Q17)', () => {
+  const o = { env: 'TEST', version: 1, publishedAt: '', today: '2026-12-01' };
+  const base = ctx.contentText(ctx.recordFromRow(queueRow, o));
+  assert.equal(ctx.contentText(ctx.recordFromRow(queueRow, { ...o, version: 2, publishedAt: '2026-12-01', today: '2027-01-05' })), base);
+  assert.equal(ctx.contentText(ctx.recordFromRow({ ...queueRow, findings: queueRow.findings + ' ' }, o)), base, 'stray spaces are trimmed');
+  assert.notEqual(ctx.contentText(ctx.recordFromRow({ ...queueRow, findings: 'PFS not reached vs 18.0 months (HR 0.48).' }, o)), base);
+  assert.notEqual(ctx.contentText(ctx.recordFromRow({ ...queueRow, stripe_index: 2 }, o)), base);
+});
+
+test('corrections keep the same study and raise the version; withdrawal keeps the page', () => {
+  assert.equal(ctx.nextVersion({ published_at: '', version: 1 }), 1);
+  assert.equal(ctx.nextVersion({ published_at: '2026-12-01', version: 1 }), 2);
+  assert.equal(ctx.nextVersion({ published_at: '2026-12-01', version: 3 }), 4);
+  const v2 = plain(ctx.recordFromRow({ ...queueRow, published_at: '2026-12-01', version: 1 },
+    { env: 'TEST', version: 2, publishedAt: '2026-12-01', today: '2027-01-05' }));
+  assert.equal(v2.study_id, 'test-nw-0007');
+  assert.equal(v2.published_at, '2026-12-01');
+  assert.equal(v2.updated_on, '2027-01-05');
+  assert.deepEqual(validateStudy(v2), []);
+  const w = plain(ctx.recordFromRow(queueRow, { env: 'TEST', version: 3, publishedAt: '2026-12-01', today: '2027-02-01', withdrawn: 'Retracted by the journal.' }));
+  assert.deepEqual(w.withdrawn, { date: '2027-02-01', reason: 'Retracted by the journal.' });
+  assert.deepEqual(validateStudy(w), []);
+  assert.equal(ctx.branchName('test-nw-0007', 2), 'publish/test-nw-0007-v2');
+  assert.equal(ctx.versionFromBranch('publish/test-nw-0007-v2'), 2);
+  assert.equal(ctx.prNumberFromUrl('https://github.com/torontonets/NETworth/pull/42'), 42);
+  assert.equal(ctx.prNumberFromUrl(''), null);
 });

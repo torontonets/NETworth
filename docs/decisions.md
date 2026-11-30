@@ -61,3 +61,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Milestone 7 signed off ("it all seems to work well and looks really good") | Julie | Milestone 7 |
 | 2026-11-30 | Custom domain networthoncology.net (plus .org, .com) bought at Cloudflare; switch parked after the first setup attempt did not complete; site stays on torontonets.github.io/NETworth | Julie | Project thread |
 | 2026-11-30 | Homepage "Recently added": coloured tags (same as study cards) on their own line under the citation | Julie | Project thread |
+| 2026-11-30 | Browse: note "A study appears under every site…" removed; browse cards made shorter (about 170px to 120px) | Julie | Project thread |

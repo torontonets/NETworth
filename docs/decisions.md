@@ -34,3 +34,7 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Milestone 4 started. Provisional defaults pending Julie's review: OR within / AND across filter categories (Q11); unknown primary under Other (Q12); sorts newest added, year, Stripe Index, best match (Q13); "date added" = date published on NET Worth (Q15) | Claude (defaults) | `milestones/milestone-4.md` |
 | 2026-11-30 | Search runs in the visitor's browser with no extra library; synonym list kept as an editable file (`src/data/synonyms.ts`) for editors to review (Q14) | Claude | `milestones/milestone-4.md` |
 | 2026-11-30 | Filters combine OR within a category, AND across categories (Q11) | Julie | Milestone 4 |
+| 2026-11-30 | Milestone 4 signed off; Milestone 5 (editorial intake, TEST copy) started | Julie | Project thread |
+| 2026-11-30 | Editorial intake: one Apps Script file bound to the queue Sheet creates the form, tabs and triggers; master copy in `editorial/apps-script/Code.gs` | Claude | Milestone 5 |
+| 2026-11-30 | Form collects verified email; submissions from accounts not on the Editors tab are recorded and rejected (consumer Google accounts cannot restrict a form to named people) | Claude | Milestone 5 |
+| 2026-11-30 | Provisional study ID format `nw-0001` (lowercase; final URL format is Q7) | Claude (default) | Milestone 5 |

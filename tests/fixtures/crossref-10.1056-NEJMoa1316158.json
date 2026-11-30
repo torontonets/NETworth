@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message": {
+    "DOI": "10.1056/NEJMoa1316158",
+    "title": ["Lanreotide in Metastatic Enteropancreatic Neuroendocrine Tumors"],
+    "author": [
+      { "given": "Martyn E.", "family": "Caplin", "sequence": "first" },
+      { "given": "Marianne", "family": "Pavel", "sequence": "additional" },
+      { "name": "CLARINET Investigators", "sequence": "additional" }
+    ],
+    "container-title": ["New England Journal of Medicine"],
+    "short-container-title": ["N Engl J Med"],
+    "volume": "371",
+    "issue": "3",
+    "page": "224-233",
+    "issued": { "date-parts": [[2014, 7, 17]] }
+  }
+}

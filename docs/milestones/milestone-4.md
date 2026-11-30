@@ -1,6 +1,6 @@
 # Milestone 4 · Browse, search and filters
 
-Status: built on sample data, awaiting Julie's review · 30 November 2026.
+Status: **signed off by Julie, 30 November 2026** ("Search works well").
 
 ## Built
 

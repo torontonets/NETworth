@@ -41,7 +41,7 @@ const STOPWORDS = new Set(['a', 'an', 'and', 'the', 'of', 'in', 'on', 'for', 'wi
 const LETTERS: Record<string, string> = { ł: 'l', Ł: 'l', ø: 'o', Ø: 'o', æ: 'ae', Æ: 'ae', œ: 'oe', Œ: 'oe', ß: 'ss', đ: 'd', Đ: 'd', ı: 'i' };
 
 export function normalize(s: string): string {
-  let t = ' ' + s.replace(/[łŁøØæÆœŒßđĐı]/g, (c) => LETTERS[c]).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+  let t = ' ' + s.replace(/[łŁøØæÆœŒßđĐı]/g, (c) => LETTERS[c]).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
   for (const [from, to] of SPELLING) t = t.split(' ' + from).join(' ' + to);
   return t.replace(/\s+/g, ' ').trim();
 }

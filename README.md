@@ -4,7 +4,7 @@
 
 NET Worth is an independent, international, expert-curated evidence repository for healthcare professionals in neuroendocrine oncology. Each study card gives a short question, findings and a "So what?" interpretation written by an invited editor and approved by a project lead (Julie Hallet or Thor).
 
-Project status: **Milestone 3 (homepage, study card, Stripe Index) signed off 30 Nov 2026.** The live site is a design preview with clearly labelled sample studies and is hidden from search engines. Milestone 4 (browse, search, filters) built on sample data and awaiting review.
+Project status: **Milestones 1–4 signed off (30 Nov 2026); Milestone 5 (editorial intake, TEST copy) in progress.** The live site is a design preview with clearly labelled sample studies and is hidden from search engines.
 
 Live site: https://torontonets.github.io/NETworth/ (published automatically from `main` by `.github/workflows/deploy.yml`).
 
@@ -29,6 +29,8 @@ Then open http://localhost:4321/NETworth/ . Run the automated tests with `npm te
 | [docs/04-milestone-1-guide.md](docs/04-milestone-1-guide.md) | Step-by-step setup of the repository and local environment |
 | [docs/05-architecture-review.md](docs/05-architecture-review.md) | Why the lean stack, not Next.js + Vercel + Supabase |
 | [docs/06-accounts-and-services.md](docs/06-accounts-and-services.md) | The only accounts needed, and where secrets live |
+| [docs/07-editorial-intake-guide.md](docs/07-editorial-intake-guide.md) | Setting up and testing the editor submission form and queue |
+| [editorial/apps-script/](editorial/apps-script/) | The Google Apps Script behind the editorial queue |
 | [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/decisions.md](docs/decisions.md) | Log of decisions made and by whom |
 | [design/handoff-v1/](design/handoff-v1/) | Approved design v1: tokens, logo, Stripe Index glyphs, prototypes |

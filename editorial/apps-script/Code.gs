@@ -160,6 +160,7 @@ var NW = {
     { id: 'pancreas', label: 'Pancreas' },
     { id: 'other-gi', label: 'Other gastrointestinal' },
     { id: 'lung', label: 'Lung' },
+    { id: 'metastases', label: 'Metastases' },
     { id: 'other', label: 'Other' },
   ],
   DOMAINS: [
@@ -176,7 +177,8 @@ var NW = {
   TYPES: [
     { id: 'rct', label: 'Randomized controlled trial' },
     { id: 'observational', label: 'Observational study' },
-    { id: 'meta-review', label: 'Meta-analysis / review' },
+    { id: 'meta-review', label: 'Meta-analysis / systematic review' },
+    { id: 'review', label: 'Review' },
     { id: 'guidelines', label: 'Guidelines / guidance' },
     { id: 'translational', label: 'Translational research' },
     { id: 'other', label: 'Other' },
@@ -1021,7 +1023,7 @@ function buildForm_(form) {
     .setCollectEmail(true);
   try { form.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED); } catch (e) { /* older API: setCollectEmail is enough */ }
 
-  if (form.getItems().length) return false;
+  if (form.getItems().length) { syncChoices_(form); return false; }
 
   var words = function (n) { return '^\\s*\\S+(\\s+\\S+){0,' + (n - 1) + '}\\s*$'; };
   var para = function (title, help, n, required) {
@@ -1049,6 +1051,19 @@ function buildForm_(form) {
   form.addParagraphTextItem().setTitle(Q.notes).setRequired(false)
     .setHelpText('Anything Julie or Thor should know. Not published.');
   return true;
+}
+
+/** Existing form: bring the tick-box options up to date with NW.SITES, NW.DOMAINS and NW.TYPES.
+ * Changing the options of an existing question does not add response columns. */
+function syncChoices_(form) {
+  var lists = {};
+  lists[NW.Q.sites] = NW.SITES; lists[NW.Q.domains] = NW.DOMAINS; lists[NW.Q.types] = NW.TYPES;
+  form.getItems(FormApp.ItemType.CHECKBOX).forEach(function (item) {
+    var list = lists[item.getTitle()];
+    if (!list) return;
+    var it = item.asCheckboxItem();
+    it.setChoices(list.map(function (x) { return it.createChoice(x.label); }));
+  });
 }
 
 function showFormLinks() {

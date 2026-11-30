@@ -63,3 +63,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-11-30 | Homepage "Recently added": coloured tags (same as study cards) on their own line under the citation | Julie | Project thread |
 | 2026-11-30 | Browse: note "A study appears under every site…" removed; browse cards made shorter (about 170px to 120px) | Julie | Project thread |
 | 2026-11-30 | Illustrative samples removed from the site (kept as test fixtures in tests/fixtures/studies/); first real study test-nw-0001 renamed nw-0001; preview banner shows only while sample/TEST studies exist; LIVE Sheet to set ENV=LIVE | Julie | Project thread |
+| 2026-11-30 | Taxonomy: tumour site "Metastases" added; study design "Review" added and "Meta-analysis / review" relabelled "Meta-analysis / systematic review" (ID unchanged). Existing form options now sync at every setup run | Julie | Project thread |

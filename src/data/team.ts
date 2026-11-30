@@ -12,6 +12,9 @@ export interface Person {
   photo: string | null;
   /** Conflicts of interest, as stated by the person. null = not yet received (never shown as "None"). */
   coi: string | null;
+  /** Public profile links (optional). */
+  x?: string;
+  linkedin?: string;
 }
 
 export const LEADS: Person[] = [
@@ -26,6 +29,8 @@ export const LEADS: Person[] = [
     ],
     location: 'Toronto, Ontario, Canada',
     photo: 'julie-hallet',
+    x: 'https://x.com/HalletJulie',
+    linkedin: 'https://www.linkedin.com/in/juliehallet/',
     coi: 'Speaking honoraria from Ipsen Biopharmaceuticals and Novartis Oncology, and advisory board fee from Curium. Holds the Canada Research Chair in Patient-centred and Quality Cancer Surgery.',
   },
   {
@@ -36,6 +41,8 @@ export const LEADS: Person[] = [
     institutions: ['Mayo Clinic Comprehensive Cancer Centre'],
     location: 'Rochester, MN, USA',
     photo: 'thorvardur-halfdanarson',
+    x: 'https://x.com/OncoThor',
+    linkedin: 'https://www.linkedin.com/in/thorvardur-halfdanarson-3a5aa96a/',
     coi: null,
   },
 ];

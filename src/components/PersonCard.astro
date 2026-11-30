@@ -27,6 +27,20 @@ const id = `p-${Math.random().toString(36).slice(2, 9)}`;
   </div>
   <p class="name">{p.name}</p>
   <p class="creds">{p.credentials}</p>
+  {(p.x || p.linkedin) && (
+    <p class="social">
+      {p.x && (
+        <a href={p.x} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on X (opens in a new tab)`}>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+        </a>
+      )}
+      {p.linkedin && (
+        <a href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn (opens in a new tab)`}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" /><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5c0-1.8 1.2-3 2.6-3S17 11.5 17 13.2V17" /></svg>
+        </a>
+      )}
+    </p>
+  )}
 </div>
 <style>
   .person { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -44,9 +58,12 @@ const id = `p-${Math.random().toString(36).slice(2, 9)}`;
   .overlay .title { font-weight: 600; }
   .overlay .centre { color: rgba(255, 255, 255, 0.85); }
   .toggle { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; border-radius: 50%; cursor: pointer; }
-  .person:hover .overlay, .person:focus-within .overlay, .person.open .overlay { opacity: 1; }
+  .disc:hover .overlay, .disc:focus-within .overlay, .person.open .overlay { opacity: 1; }
   .name { margin: 14px 0 0; font-family: var(--nw-font-serif); font-size: 19px; line-height: 1.25; }
   .creds { margin: 2px 0 0; font-size: 13px; letter-spacing: 0.02em; color: var(--nw-ink-2); }
+  .social { display: flex; gap: 6px; margin: 8px 0 0; }
+  .social a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: var(--nw-ink-2); }
+  .social a:hover, .social a:focus-visible { color: var(--nw-cerulean-ink); }
 </style>
 <script>
   document.querySelectorAll<HTMLElement>('[data-person]').forEach((el) => {

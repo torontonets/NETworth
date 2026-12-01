@@ -61,7 +61,7 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
   )}
   </>)}
   <footer>
-    <p class="curator">Curated by <span>{s.curated_by}</span>{s.version > 1 && s.updated_on && <> · Version {s.version}, updated {fmt(s.updated_on)}</>}</p>
+    {s.version > 1 && s.updated_on ? <p class="version">Version {s.version}, updated {fmt(s.updated_on)}</p> : <span />}
     {!s.withdrawn && <ShareMenu title={s.topic ?? s.title} url={permalink} />}
   </footer>
 </article>
@@ -102,6 +102,5 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
     margin-top: 40px; padding-top: 12px; border-top: var(--nw-rule-item);
     display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
   }
-  .curator { margin: 0; font-size: 13px; color: var(--nw-ink-3); }
-  .curator span { color: var(--nw-carbon); }
+  .version { margin: 0; font-size: 13px; color: var(--nw-ink-3); }
 </style>

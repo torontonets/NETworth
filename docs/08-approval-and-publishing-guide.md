@@ -82,7 +82,7 @@ Use the TEST row **nw-0001** (CLARINET).
    - After 2–3 minutes the pull request merges itself. Within 10 minutes the status becomes `published` (or click **Check publication status**).
    - Open `https://torontonets.github.io/NETworth/studies/test-nw-0001/`: the study is there.
 3. **Edit after approval.** Change one word in **so_what**. Expected: status goes back to `ready_for_review` at once; the website still shows the old text.
-4. **Correction.** Approve and publish again. Expected: same web address, now showing "Version 2, updated …" next to Curated by.
+4. **Correction.** Approve and publish again. Expected: same web address, now showing "Version 2, updated …" at the bottom of the card.
 5. **No shortcuts.** Type `approved` into the status cell of any row. Expected: it changes back, with a message.
 6. **Withdraw.** Click the row → **NET Worth → Withdraw selected study**, reason "Test withdrawal". Expected: status `archived` within 10 minutes; the page shows "Withdrawn …" with the reason and no summary; the study is gone from the Studies list.
 7. **Audit log:** every step above has a line with time and account.

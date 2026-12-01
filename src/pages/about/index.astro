@@ -1,7 +1,6 @@
 ---
 // About text: Julie's wording (30 Nov 2026), verbatim. Line icons in Cerulean ink.
 import Page from '../../layouts/Page.astro';
-import { STRIPE_PATHS } from '../../data/stripe';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const s = { width: 28, height: 28, viewBox: '0 0 28 28', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' } as const;
 ---
@@ -25,9 +24,7 @@ const s = { width: 28, height: 28, viewBox: '0 0 28 28', fill: 'none', stroke: '
   <p>Each study has a short card that sets out the question, the main findings, why it matters ("So what?") and its caveats. The "So what?" is our own reading of the evidence. Every card links to the original publication, which remains the reference. NET Worth is selective by design. It is not a literature database, and leaving a study out is not a judgment on its quality.</p>
 
   <h2 class="ih">
-    <svg width="28" height="28" viewBox="-6 0 40 30" aria-hidden="true" class="stripes">
-      {STRIPE_PATHS.slice(0, 3).map((d, i) => <path d={d} transform={`translate(${i * 8} 0)`} />)}
-    </svg>
+    <img src={`${base}/stripe/stripe-3.svg`} width="28" height="28" alt="" class="stripes" />
     The Zebra Stripe Index
   </h2>
   <p>Each study carries one to five stripes. One stripe marks evidence most NET clinicians need; five marks highly specific or rare questions. Stripes describe how specific the knowledge is, not how good or important the study is. <a href={`${base}/#stripe-index`}>See the five levels</a>.</p>
@@ -85,5 +82,4 @@ const s = { width: 28, height: 28, viewBox: '0 0 28 28', fill: 'none', stroke: '
 <style>
   .ih { display: flex; align-items: center; gap: 12px; }
   .ih svg { flex: none; color: var(--nw-cerulean-ink); }
-  .ih .stripes path { fill: var(--nw-carbon); }
 </style>

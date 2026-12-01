@@ -20,21 +20,23 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
       <p class="withdrawn-more">NET Worth no longer recommends this summary. The publication details are kept so that existing links still work.</p>
     </div>
   )}
-  <StripeIndex level={s.stripe_index} size="md" />
   {s.topic ? (<>
     <H id={tid} class="title">{s.topic}</H>
     <p class="paper">{s.title}</p>
   </>) : <H id={tid} class="title">{s.title}</H>}
   <p class="meta">{shortAuthors(s.authors)} · <em>{s.journal}</em> · {s.year}</p>
   <div class="tags"><Tags study={s} /></div>
-  <p class="source">
-    {src && <a href={src} target="_blank" rel="noopener" class="orig" data-goatcounter-click="source" data-goatcounter-title={s.study_id}>Original publication <span aria-hidden="true">↗</span></a>}
-    <span class="ids">
-      {s.volume_pages && <span>{s.volume_pages}</span>}
-      {s.doi && <span>DOI {s.doi}</span>}
-    </span>
-    {s.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noopener" data-goatcounter-click="source-pubmed" data-goatcounter-title={s.study_id}>PMID {s.pmid}</a>}
-  </p>
+  <div class="pubrow">
+    <p class="source">
+      {src && <a href={src} target="_blank" rel="noopener" class="orig" data-goatcounter-click="source" data-goatcounter-title={s.study_id}>Original publication <span aria-hidden="true">↗</span></a>}
+      <span class="ids">
+        {s.volume_pages && <span>{s.volume_pages}</span>}
+        {s.doi && <span>DOI {s.doi}</span>}
+      </span>
+      {s.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noopener" data-goatcounter-click="source-pubmed" data-goatcounter-title={s.study_id}>PMID {s.pmid}</a>}
+    </p>
+    <div class="stripe-cell"><StripeIndex level={s.stripe_index} size="md" align="right" /></div>
+  </div>
   {!s.withdrawn && (<>
   <hr />
   <div class="qf">
@@ -71,13 +73,19 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
   .withdrawn .eyebrow { margin-bottom: 6px; letter-spacing: 0.1em; }
   .withdrawn-more { margin-top: 6px !important; font-size: 14px; color: var(--nw-ink-2); }
   .title {
-    margin: 14px 0 10px; font-family: var(--nw-font-serif); font-weight: 500;
+    margin: 0 0 10px; font-family: var(--nw-font-serif); font-weight: 500;
     font-size: clamp(26px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.01em;
   }
   .paper { margin: 0 0 4px; font-family: var(--nw-font-serif); font-size: 18px; line-height: 1.35; color: var(--nw-carbon); }
   .meta { margin: 0; font-size: 15px; line-height: 1.55; color: var(--nw-ink-2); }
   .tags { margin-top: 16px; }
-  .source { margin: 16px 0 0; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+  .pubrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 16px; }
+  .stripe-cell { margin-left: auto; }
+  @media (max-width: 760px) {
+    .stripe-cell { margin-left: 0; }
+    .stripe-cell :global(.tip) { left: 0; right: auto; }
+  }
+  .source { margin: 0; flex: 1 1 320px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
   .orig { font-weight: 600; }
   .ids { display: inline-flex; flex-wrap: wrap; gap: 4px 18px; color: var(--nw-ink-3); }
   hr { border: 0; border-top: var(--nw-rule-section); margin: 28px 0; }

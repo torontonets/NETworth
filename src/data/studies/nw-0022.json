@@ -1,0 +1,58 @@
+{
+  "study_id": "nw-0022",
+  "sample": false,
+  "title": "Follow-up Recommendations for Completely Resected Gastroenteropancreatic Neuroendocrine Tumors",
+  "authors": [
+    "Singh S",
+    "Moody L",
+    "Chan DL",
+    "Metz DC",
+    "Strosberg J",
+    "Asmis T",
+    "Bailey DL",
+    "Bergsland E",
+    "Brendtro K",
+    "Carroll R",
+    "Cleary S",
+    "Kim M",
+    "Kong G",
+    "Law C",
+    "Lawrence B",
+    "McEwan A",
+    "McGregor C",
+    "Michael M",
+    "Pasieka J",
+    "Pavlakis N",
+    "Pommier R",
+    "Soulen M",
+    "Wyld D",
+    "Segelov E"
+  ],
+  "journal": "JAMA Oncol",
+  "year": 2018,
+  "volume_pages": "4(11):1597–1604",
+  "doi": "10.1001/jamaoncol.2018.2428",
+  "pmid": "30054622",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi"
+  ],
+  "clinical_domains": [
+    "surgery",
+    "survivorship"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 1,
+  "question": "How should patients be followed after complete resection of gastroenteropancreatic NETs? CommNETS and NANETS expert panel (22 members, four countries) using the RAND/UCLA Appropriateness Method, informed by a systematic review, a practitioner survey and population-level recurrence data from 936 Ontario patients.",
+  "findings": "In Ontario, median time to recurrence was 9.5 years; 48.5% recurred by 10 years. Panel recommends yearly CT or MRI for 3 years, then every 1–2 years to at least 10 years. No routine biomarkers or chest imaging. No follow-up for selected low-risk tumors, including pancreatic G1, node-negative, <2 cm.",
+  "so_what": "Recurrence after resection is late, so front-loaded intensive imaging misses the period of highest need. Follow-up should be less frequent early, last at least 10 years, and be tailored to risk, with closer imaging for Ki-67 >5% or node-positive pancreatic tumors. Stopping chromogranin A testing is recommended.",
+  "caveats": "Expert consensus; literature was sparse. Recommendations not tested for effect on outcomes.",
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1,
+  "topic": "Surveillance after resection of GEP-NETs"
+}

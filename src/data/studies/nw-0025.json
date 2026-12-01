@@ -1,0 +1,52 @@
+{
+  "study_id": "nw-0025",
+  "sample": false,
+  "title": "The North American Neuroendocrine Tumor Society Consensus Guidelines for Surveillance and Medical Management of Pancreatic Neuroendocrine Tumors",
+  "authors": [
+    "Halfdanarson TR",
+    "Strosberg JR",
+    "Tang L",
+    "Bellizzi AM",
+    "Bergsland EK",
+    "O'Dorisio TM",
+    "Halperin DM",
+    "Fishbein L",
+    "Eads J",
+    "Hope TA",
+    "Singh S",
+    "Salem R",
+    "Metz DC",
+    "Naraev BG",
+    "Reidy-Lagunes DL",
+    "Howe JR",
+    "Pommier RF",
+    "Menda Y",
+    "Chan JA"
+  ],
+  "journal": "Pancreas",
+  "year": 2020,
+  "volume_pages": "49(7):863–881",
+  "doi": "10.1097/MPA.0000000000001597",
+  "pmid": "32675783",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "pancreas",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "systemic-therapy",
+    "radionuclide"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 1,
+  "question": "North American Neuroendocrine Tumor Society consensus on diagnosis and medical management of PanNETs, from a 17-member multidisciplinary panel, with voting on controversial questions; companion to the separate surgical guideline.",
+  "findings": "SSAs are first line for most SSTR-positive, low-volume disease; asymptomatic low-volume metastases can be observed. CAPTEM is reasonable first line for bulky or symptomatic tumors. No consensus on sequencing or early PRRT. After resection: CT preferred, no chest imaging, SSTR PET or routine biomarkers; surveillance duration lacked consensus.",
+  "so_what": "A practical North American reference for medical oncology decisions in pancreatic NETs, including when to observe, when to prioritize tumor shrinkage, and how to follow resected patients. It is also explicit about where the panel could not agree, which marks the questions trials still need to answer.",
+  "caveats": "Predates NETTER-2 and other recent trials, so sequencing and PRRT recommendations may be outdated.",
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1,
+  "topic": "NANETS guidance on medical therapy and surveillance for pancreatic NETs"
+}

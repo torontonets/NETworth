@@ -100,7 +100,7 @@ const recent = studies.slice(0, 6);
       <ol class="levels">
         {STRIPE_LEVELS.map((l) => (
           <li>
-            <span class="glyph-cell"><StripeIndex level={l.level} size="md" interactive={false} /></span>
+            <span class="glyph-cell"><StripeIndex level={l.level} size="lg" interactive={false} decorative /></span>
             <div><p class="lname">{l.name}</p><p class="ldef">{l.definition}</p></div>
           </li>
         ))}

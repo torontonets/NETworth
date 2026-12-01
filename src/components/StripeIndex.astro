@@ -1,47 +1,49 @@
 ---
-// Stripe Index glyph: 1–5 hand-drawn Carbon strokes, never coloured by level,
-// never with empty slots. A button that explains itself on hover, focus or tap.
-import { STRIPE_LEVELS, STRIPE_PATHS } from '../data/stripe';
-interface Props { level: number; size?: 'sm' | 'md' | 'lg'; showLabel?: boolean; align?: 'left' | 'right'; interactive?: boolean; }
-const { level, size = 'md', showLabel = true, align = 'left', interactive = true } = Astro.props;
-const n = Math.min(5, Math.max(1, Math.round(level)));
-const { name, definition } = STRIPE_LEVELS[n - 1];
-const h = { sm: 20, md: 30, lg: 60 }[size];
-const vbW = n * 8 + 4;
-const w = ((vbW * h) / 30).toFixed(1);
-const label = `Stripe Index ${n} of 5: ${name}. ${definition}`;
+// Stripe Index medallion: Julie's approved black-and-white zebra artwork, one
+// SVG per level (public/stripe/stripe-1.svg … stripe-5.svg, 1 Dec 2026).
+// Shows specificity, never quality. Never recoloured by level or domain.
+// External <img> files, so the SVGs' clip-path IDs never collide on a page.
+// A button that explains itself on hover, focus or tap (interactive), or a
+// plain image (decorative when adjacent text already names the level).
+import { STRIPE_LEVELS } from '../data/stripe';
+interface Props { level: number; size?: 'sm' | 'list' | 'md' | 'lg'; showLabel?: boolean; align?: 'left' | 'right'; interactive?: boolean; decorative?: boolean; }
+const { level, size = 'md', showLabel = true, align = 'left', interactive = true, decorative = false } = Astro.props;
+// Missing or invalid values never default to level 1: nothing is shown.
+const n = Number.isInteger(level) && level >= 1 && level <= 5 ? level : null;
+const info = n ? STRIPE_LEVELS[n - 1] : null;
+const px = { sm: 28, list: 35, md: 32, lg: 52 }[size];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const src = n ? `${base}/stripe/stripe-${n}.svg` : '';
+const label = info ? `Stripe Index ${n} of 5: ${info.name}. ${info.definition}` : '';
 const tipId = `stripe-tip-${Math.random().toString(36).slice(2, 9)}`;
 ---
-{interactive ? (
+{n && info && (interactive ? (
   <span class={`stripe stripe-${size}`} data-stripe>
     <button type="button" class="glyph" aria-label={label} aria-expanded="false" aria-describedby={tipId}>
-      <svg viewBox={`0 0 ${vbW} 30`} width={w} height={h} aria-hidden="true">
-        {STRIPE_PATHS.slice(0, n).map((d, i) => <path d={d} transform={`translate(${i * 8} 0)`} />)}
-      </svg>
-      {showLabel && <span class="name" aria-hidden="true">{name}</span>}
+      <img src={src} width={px} height={px} alt="" decoding="async" />
+      {showLabel && <span class="name" aria-hidden="true">{info.name}</span>}
     </button>
     <span role="tooltip" id={tipId} class={`tip tip-${align}`} hidden>
       <span class="tip-eyebrow">Stripe Index · {n} of 5</span>
-      <span class="tip-name">{name}</span>
-      <span class="tip-def">{definition}</span>
+      <span class="tip-name">{info.name}</span>
+      <span class="tip-def">{info.definition}</span>
     </span>
   </span>
 ) : (
   <span class={`stripe stripe-${size}`}>
-    <svg viewBox={`0 0 ${vbW} 30`} width={w} height={h} role="img" aria-label={`Stripe Index ${n} of 5: ${name}`}>
-      {STRIPE_PATHS.slice(0, n).map((d, i) => <path d={d} transform={`translate(${i * 8} 0)`} />)}
-    </svg>
+    <img src={src} width={px} height={px} alt={decorative ? '' : `Stripe Index ${n} of 5: ${info.name}`} decoding="async" />
   </span>
-)}
+))}
 
 <style>
   .stripe { position: relative; display: inline-block; color: var(--nw-carbon); }
-  svg { display: block; fill: var(--nw-carbon); }
+  img { display: block; flex: none; }
   .glyph {
     display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent;
     color: var(--nw-carbon); cursor: help; font: inherit;
   }
   .stripe-sm .glyph { min-height: 28px; }
+  .stripe-list .glyph { min-height: 35px; }
   .stripe-md .glyph { min-height: 44px; }
   .stripe-lg .glyph { min-height: 64px; }
   .name { font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }

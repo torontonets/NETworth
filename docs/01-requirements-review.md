@@ -48,7 +48,7 @@ These are places where two sources say different things. I have not picked a win
 Notes that are not conflicts but worth knowing:
 
 - The 140-word total can never be exceeded if each section respects its own limit (30 + 30 + 50 + 30 = 140). The total check is therefore automatic.
-- The approving editor is captured in the record but, per the design, not shown on the public card ("Curated by [Editor]" only).
+- The approving editor is captured in the record but, per the design, not shown on the public card. Since 1 Dec 2026 the curator's name is not shown either (Julie), though it is still recorded.
 - The transparent logo PNG (1431 × 534) is a cropped derivative of the master (1536 × 576). The design handoff lists it as approved; worth one visual check side by side.
 
 ## Open questions

@@ -54,7 +54,7 @@ Optional, any time later: `NCBI_EMAIL` and `CROSSREF_MAILTO`, set to a contact a
 ## Part E · Editors list (2 min)
 
 1. Open the **Editors** tab. Your email is already there with `active` = `yes`.
-2. Add your name in the `name` column. This is what will appear as "Curated by" later.
+2. Add your name in the `name` column. This is recorded as the curator of each study you submit (it is not shown on the public site).
 3. To let someone submit, add a row: their Google account email, name, `yes`. To stop them, change `yes` to `no` (keep the row, for the record).
 4. Only you can edit this tab and the Audit log; they are protected.
 

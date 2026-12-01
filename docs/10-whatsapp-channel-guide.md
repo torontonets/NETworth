@@ -4,6 +4,8 @@ Each time a **new** study goes live on NET Worth, the editorial script emails yo
 
 Updates and withdrawals of a study are not announced.
 
+**Channel:** https://whatsapp.com/channel/0029VbDzOboGE56eP95nLH2e (created by Julie, 1 Dec 2026). The website links to it from the footer ("Follow on WhatsApp") and the About page ("Follow new studies"). The address is set in `src/data/site.ts` (`WHATSAPP_CHANNEL_URL`).
+
 ## Why it is not fully automatic
 
 WhatsApp has no official way for software to post to a Channel. Meta's WhatsApp Business Platform covers business messaging, not Channels. Services that do post to Channels automatically work by impersonating a logged-in phone. That is against WhatsApp's terms, can get the number banned, and costs a monthly fee, so NET Worth does not use them (decision, 1 Dec 2026). If Meta adds official Channel posting later, the script can send the same post directly.

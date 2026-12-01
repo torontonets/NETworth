@@ -1,6 +1,7 @@
 ---
 // About text: Julie's wording (30 Nov 2026), verbatim. Line icons in Cerulean ink.
 import Page from '../../layouts/Page.astro';
+import { WHATSAPP_CHANNEL_URL } from '../../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const s = { width: 28, height: 28, viewBox: '0 0 28 28', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' } as const;
 ---
@@ -72,6 +73,12 @@ const s = { width: 28, height: 28, viewBox: '0 0 28 28', fill: 'none', stroke: '
     <li>Tap the <strong>menu</strong> (three dots, top right).</li>
     <li>Tap <strong>Add to home screen</strong> or <strong>Install app</strong>, then confirm.</li>
   </ol>
+
+  <h2 id="follow" class="ih">
+    <svg {...s}><path d="M6 8.5h16M6 14h16M6 19.5h10" /></svg>
+    Follow new studies
+  </h2>
+  <p>New studies are announced on the <a href={WHATSAPP_CHANNEL_URL} rel="noopener">NET Worth WhatsApp Channel</a>. Feed readers can follow the <a href={`${base}/rss.xml`}>RSS feed</a>.</p>
 
   <h2 class="ih">
     <svg {...s}><rect x="6" y="12.5" width="16" height="11" rx="1.5" /><path d="M9.5 12.5V9a4.5 4.5 0 019 0v3.5" /></svg>

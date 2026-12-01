@@ -31,6 +31,7 @@ Then open http://localhost:4321/NETworth/ . Run the automated tests with `npm te
 | [docs/06-accounts-and-services.md](docs/06-accounts-and-services.md) | The only accounts needed, and where secrets live |
 | [docs/07-editorial-intake-guide.md](docs/07-editorial-intake-guide.md) | Setting up and testing the editor submission form and queue |
 | [docs/08-approval-and-publishing-guide.md](docs/08-approval-and-publishing-guide.md) | Approving, publishing, correcting and withdrawing studies; the GitHub token |
+| [docs/10-whatsapp-channel-guide.md](docs/10-whatsapp-channel-guide.md) | Announcing new studies on the WhatsApp Channel; RSS feed; reader notification roadmap |
 | [editorial/apps-script/](editorial/apps-script/) | The Google Apps Script behind the editorial queue |
 | [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/decisions.md](docs/decisions.md) | Log of decisions made and by whom |

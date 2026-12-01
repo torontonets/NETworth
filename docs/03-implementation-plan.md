@@ -70,4 +70,4 @@ Julie and Thor test: full end-to-end run with a real study; restore from backup 
 
 ## Phase 2 (not scheduled)
 
-Patient-facing lay summaries (human-validated), editorial dashboard, automated or semi-automated social posting, branded share graphics, voice search, advanced analytics, dark mode if not done earlier.
+Patient-facing lay summaries (human-validated), editorial dashboard, automated social posting (semi-automated WhatsApp Channel posting and an RSS feed added 1 Dec 2026, see docs/10; email digest planned around Milestone 8), branded share graphics, voice search, advanced analytics, dark mode if not done earlier.

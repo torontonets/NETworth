@@ -252,3 +252,35 @@ test('topic: optional headline; records without one keep their approval fingerpr
   const long = plain(ctx.recordFromRow({ ...queueRow, topic: Array(13).fill('w').join(' ') }, o));
   assert.deepEqual(validateStudy(long), ['topic: 13 words (limit 12)']);
 });
+
+test('WhatsApp: post format, poll parsing and the ready-to-post email', () => {
+  const rec = plain(ctx.recordFromRow({ ...queueRow, topic: 'Lanreotide delays progression in GEP-NETs' }, { env: 'LIVE', version: 1, publishedAt: '', today: '2026-12-01' }));
+  const post = ctx.whatsappPost(rec, 'https://torontonets.github.io/NETworth/');
+  assert.equal(post, [
+    '*New on NET Worth*', '',
+    '*Lanreotide delays progression in GEP-NETs*',
+    '_N Engl J Med_, 2014', '',
+    'To know more, check out the summary on NET Worth:',
+    'https://torontonets.github.io/NETworth/studies/nw-0007/?ref=whatsapp',
+  ].join('\n'));
+  assert.match(ctx.whatsappPost({ ...rec, topic: undefined }, ''), /\*Lanreotide in metastatic enteropancreatic neuroendocrine tumors\*/);
+  assert.match(ctx.whatsappShareLink('a b*'), /^https:\/\/wa\.me\/\?text=a%20b\*$/);
+
+  assert.equal(ctx.parsePoll('  '), null);
+  assert.deepEqual(plain(ctx.parsePoll('How much higher? | Same | 2x | 4x ')), { question: 'How much higher?', options: ['Same', '2x', '4x'] });
+  assert.equal(ctx.checkPoll(ctx.parsePoll('Only a question?')).length, 1);
+  assert.deepEqual(plain(ctx.checkPoll(ctx.parsePoll('Q? | a | b'))), []);
+
+  const m = plain(ctx.announcementFor([{ rec, poll: 'Fistula risk vs adenocarcinoma? | Same | 4x higher' }, { rec: { ...rec, study_id: 'nw-0008' }, poll: '' }], '', 'LIVE'));
+  assert.equal(m.subject, 'NET Worth: ready to post on WhatsApp – 2 new studies');
+  assert.match(m.body, /Question: Fistula risk vs adenocarcinoma\?\n  - Same\n  - 4x higher/);
+  assert.match(m.body, /==== nw-0008 ====[\s\S]*No poll/);
+  assert.match(m.htmlBody, /href="https:\/\/wa\.me\/\?text=/);
+  assert.equal(m.htmlBody.includes('<script'), false);
+  assert.match(plain(ctx.announcementFor([{ rec, poll: '' }], '', 'TEST')).subject, /^\[TEST\] .*Lanreotide delays/);
+
+  // The poll is private: never published, and editing it never needs a new approval.
+  assert.ok(ctx.NW.HEADERS.includes('whatsapp_poll'));
+  assert.equal(ctx.NW.CONTENT_COLUMNS.includes('whatsapp_poll'), false);
+  assert.equal('whatsapp_poll' in plain(ctx.recordFromRow({ ...queueRow, whatsapp_poll: 'Q? | a | b' }, { env: 'LIVE', version: 1, publishedAt: '', today: '2026-12-01' })), false);
+});

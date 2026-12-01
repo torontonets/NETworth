@@ -22,6 +22,10 @@
  *    withdrawal notice; its web address stays live (open question Q18).
  *  - syncPublications(): every 5 minutes; marks studies published (or
  *    archived) once GitHub has merged them.
+ *  - announce_(): when a NEW study goes live, emails a ready-to-post WhatsApp
+ *    Channel message (and the poll from the whatsapp_poll column) to
+ *    ANNOUNCE_EMAILS. WhatsApp has no official way to post to a Channel
+ *    automatically, so a person pastes it (docs/10-whatsapp-channel-guide.md).
  *  - handleEdit(): any edit to a study's content after approval sends it back to
  *    ready_for_review (open question Q17); the website keeps the approved version.
  *
@@ -141,6 +145,9 @@ var NW = {
     'curated_by', 'withdrawn_reason', 'github_pr',
     // Added 1 Dec 2026: short headline shown above the paper title.
     'topic',
+    // Added 1 Dec 2026: private poll for the WhatsApp Channel, never published.
+    // Format: Question? | option | option | option
+    'whatsapp_poll',
   ],
 
   // Columns whose change after approval needs a new approval (Q17: any change).
@@ -226,6 +233,11 @@ var NW = {
 //   NOTIFY_EMAILS  Who gets an email when a new study is waiting for review,
 //                  comma-separated (e.g. one address now, a second later).
 //                  Kept here, not in the code, because the repository is public.
+//   ANNOUNCE_EMAILS Who gets the "ready to post on WhatsApp" email when a new
+//                  study goes live. Default: the NOTIFY_EMAILS addresses.
+//   SITE_URL       Website address used in WhatsApp posts.
+//                  Default https://torontonets.github.io/NETworth (change it
+//                  when the custom domain goes live).
 // Set by setup, do not edit: FORM_ID.
 
 // ============================================================ 2. Pure logic (tested)
@@ -668,6 +680,99 @@ function notificationFor(row, curatorName, sheetUrl) {
   return { subject: 'NET Worth: ' + row.study_id + ' ' + what + ' – ' + title.slice(0, 80), body: lines.join('\n') };
 }
 
+// ---- WhatsApp Channel announcement (new studies only)
+
+var DEFAULT_SITE_URL = 'https://torontonets.github.io/NETworth';
+
+/** Public address of a study page. ref=whatsapp lets GoatCounter count visits from WhatsApp. */
+function studyUrl(siteUrl, studyId, ref) {
+  var base = String(siteUrl || DEFAULT_SITE_URL).trim().replace(/\/+$/, '');
+  return base + '/studies/' + studyId + '/' + (ref ? '?ref=' + ref : '');
+}
+
+/** The whatsapp_poll cell ("Question? | option | option") as { question, options }, or null. */
+function parsePoll(s) {
+  var parts = splitList_(s, '|');
+  if (!parts.length) return null;
+  return { question: parts[0], options: parts.slice(1) };
+}
+
+/** Problems with a poll, as plain sentences (WhatsApp: 2 to 12 options). */
+function checkPoll(p) {
+  if (!p) return [];
+  var out = [];
+  if (p.options.length < 2) out.push('A poll needs a question and at least 2 options, separated by |.');
+  if (p.options.length > 12) out.push('WhatsApp polls allow at most 12 options.');
+  return out;
+}
+
+/** The Channel post for one published record (WhatsApp formatting: *bold*, _italic_). Format agreed with Julie, 1 Dec 2026. */
+function whatsappPost(rec, siteUrl) {
+  return [
+    '*New on NET Worth*',
+    '',
+    '*' + (rec.topic || rec.title) + '*',
+    '_' + rec.journal + '_, ' + rec.year,
+    '',
+    'To know more, check out the summary on NET Worth:',
+    studyUrl(siteUrl, rec.study_id, 'whatsapp'),
+  ].join('\n');
+}
+
+/** Link that opens WhatsApp with the post filled in, ready to choose where to send it. */
+function whatsappShareLink(text) {
+  return 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+
+function escapeHtml_(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/**
+ * The "ready to post" email for one or more newly published studies.
+ * items: [{ rec, poll }] where poll is the raw whatsapp_poll cell. Returns { subject, body, htmlBody }.
+ */
+function announcementFor(items, siteUrl, env) {
+  var test = env && env !== 'LIVE' ? '[TEST] ' : '';
+  var n = items.length;
+  var subject = test + 'NET Worth: ready to post on WhatsApp – ' +
+    (n === 1 ? (items[0].rec.topic || items[0].rec.title).slice(0, 80) : n + ' new studies');
+  var intro = (n === 1 ? 'A new study is' : n + ' new studies are') + ' live on NET Worth' +
+    ' (the page can take up to 5 minutes to appear). For each one: post the poll first, then the post.';
+  var text = [intro], html = ['<p>' + escapeHtml_(intro) + '</p>'];
+  items.forEach(function (it) {
+    var post = whatsappPost(it.rec, siteUrl);
+    var poll = parsePoll(it.poll);
+    var problems = checkPoll(poll);
+    text.push('', '==== ' + it.rec.study_id + ' ====', '', '1. POLL (WhatsApp: tap + or the paperclip, then Poll)');
+    html.push('<hr><h3 style="font-family:Arial,sans-serif">' + escapeHtml_(it.rec.study_id) + '</h3>',
+      '<p><b>1. Poll</b> (in the Channel: tap + or the paperclip, then Poll)</p>');
+    if (!poll) {
+      text.push('No poll: the whatsapp_poll column was empty. Write one in WhatsApp, or skip it.');
+      html.push('<p><i>No poll: the whatsapp_poll column was empty. Write one in WhatsApp, or skip it.</i></p>');
+    } else {
+      text.push('Question: ' + poll.question);
+      poll.options.forEach(function (o) { text.push('  - ' + o); });
+      html.push('<p>Question: <b>' + escapeHtml_(poll.question) + '</b></p><ul>' +
+        poll.options.map(function (o) { return '<li>' + escapeHtml_(o) + '</li>'; }).join('') + '</ul>');
+      if (problems.length) {
+        text.push('Check: ' + problems.join(' '));
+        html.push('<p><i>Check: ' + escapeHtml_(problems.join(' ')) + '</i></p>');
+      }
+    }
+    var share = whatsappShareLink(post);
+    text.push('', '2. POST (copy everything between the lines)', '----------', post, '----------',
+      'Or open it in WhatsApp: ' + share);
+    html.push('<p><b>2. Post</b>: <a href="' + escapeHtml_(share) + '">Open in WhatsApp</a>, or copy the text below.</p>',
+      '<pre style="font-family:Arial,sans-serif;font-size:15px;white-space:pre-wrap;border:1px solid #ccc;padding:12px">' +
+      escapeHtml_(post) + '</pre>');
+  });
+  var tail = 'If your Channel is not offered when you open the post in WhatsApp, open the Channel and paste the copied text instead.';
+  text.push('', tail);
+  html.push('<p style="color:#555">' + escapeHtml_(tail) + '</p>');
+  return { subject: subject, body: text.join('\n'), htmlBody: html.join('\n') };
+}
+
 // ============================================================ 3. PubMed and Crossref
 
 /** Temporary failure (network, rate limit, server error): worth retrying later. */
@@ -982,6 +1087,7 @@ function onOpen() {
     .addItem('Check publication status', 'checkPublicationsNow')
     .addSeparator()
     .addItem('Send a test notification email', 'sendTestNotification')
+    .addItem('Email WhatsApp post for selected studies', 'announceSelected')
     .addItem('Show form links', 'showFormLinks')
     .addSeparator()
     .addItem('Set up (first time, safe to repeat)', 'setUpNetWorth')
@@ -1370,6 +1476,7 @@ function withdrawSelected() {
  * Merged → published (or archived for a withdrawal). Closed without merging → back to review.
  */
 function syncPublications() {
+  var fresh = [];
   readQueue_().forEach(function (row) {
     var n = prNumberFromUrl(row.github_pr);
     if (!n) return;
@@ -1392,6 +1499,8 @@ function syncPublications() {
         setStatus_(now, 'ready_for_review', 'script', 'Published the approved version; later edits need approval.');
         writeFields_(now._row, { notes: 'Version ' + version + ' is online. The row was edited after approval: approve again to publish the edits.' });
       } else setStatus_(now, 'published', 'script', 'Version ' + version + ' is online.');
+      // A new study (not an update or withdrawal): announce it on WhatsApp.
+      if (!withdrawal && version === 1) fresh.push(now);
     } else {
       writeFields_(row._row, { github_pr: '', withdrawn_reason: '', notes: 'The pull request was closed on GitHub without publishing. ' +
         (withdrawal ? 'The study is still online.' : 'Approve and publish again when ready.') });
@@ -1399,6 +1508,44 @@ function syncPublications() {
       if (!withdrawal) setStatus_(findRow_(row.study_id), 'ready_for_review', 'script', 'Publication cancelled on GitHub.');
     }
   });
+  if (fresh.length) announce_(fresh);
+}
+
+function announceEmails_() {
+  var props = PropertiesService.getScriptProperties();
+  return parseEmails(props.getProperty('ANNOUNCE_EMAILS') || props.getProperty('NOTIFY_EMAILS'));
+}
+
+/** Email the ready-to-post WhatsApp messages for these queue rows. Never stops publishing if mail fails. */
+function announce_(rows) {
+  var to = announceEmails_();
+  if (!to.length) return false;
+  try {
+    var siteUrl = PropertiesService.getScriptProperties().getProperty('SITE_URL') || DEFAULT_SITE_URL;
+    var items = rows.map(function (r) {
+      return { rec: buildRecordAsPublished_(r, Number(r.version) || 1), poll: r.whatsapp_poll };
+    });
+    var msg = announcementFor(items, siteUrl, env_());
+    MailApp.sendEmail({ to: to.join(','), subject: msg.subject, body: msg.body, htmlBody: msg.htmlBody, name: 'NET Worth' });
+    rows.forEach(function (r) { audit_(r.study_id, 'announce_email', 'script', '', '', 'WhatsApp post emailed to ' + to.length + ' address(es).'); });
+    return true;
+  } catch (e) {
+    rows.forEach(function (r) { audit_(r.study_id, 'announce_failed', 'script', '', '', String(e && e.message || e)); });
+    return false;
+  }
+}
+
+/** Menu: email the WhatsApp post again for the selected published studies (e.g. to test, or for studies published earlier). */
+function announceSelected() {
+  var ui = SpreadsheetApp.getUi();
+  var rows = selectedRows_();
+  if (!rows) return;
+  var ok = rows.filter(function (r) { return r.status === 'published'; });
+  if (!ok.length) return ui.alert('Select one or more published studies in the Queue tab.');
+  if (!announceEmails_().length) return ui.alert('No addresses set. Add ANNOUNCE_EMAILS (or NOTIFY_EMAILS) in Extensions → Apps Script → Project Settings → Script properties.');
+  ui.alert(announce_(ok)
+    ? 'WhatsApp post emailed for ' + ok.map(function (r) { return r.study_id; }).join(', ') + ' to ' + announceEmails_().join(', ') + '.'
+    : 'The email could not be sent. See the Audit log.');
 }
 
 /** Fingerprint input for a row as it stands, ignoring version (the fingerprint ignores it anyway). */

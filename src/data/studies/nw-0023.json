@@ -1,0 +1,46 @@
+{
+  "study_id": "nw-0023",
+  "sample": false,
+  "title": "Changes in Outcomes of Hepatic Cytoreduction for Neuroendocrine Liver Metastases over Two Decades: From Major Hepatectomy to Parenchyma-Sparing Approaches",
+  "authors": [
+    "Ito K",
+    "Madi M",
+    "Hue JJ",
+    "Arvide EM",
+    "Gamboa A",
+    "Newhook TE",
+    "Chun YS",
+    "Cao HST",
+    "Tzeng CD",
+    "Dasari A",
+    "Yao JC",
+    "Chandrasekharan C",
+    "Katz MHG",
+    "Vauthey JN",
+    "Maxwell JE"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2026,
+  "volume_pages": "33(12):10013–10021",
+  "doi": "10.1245/s10434-026-20383-z",
+  "pmid": "42584752",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "How has parenchyma-sparing hepatectomy evolved for NETs liver metastases and how do outcomes compare to anatomic resection? Single-center retrospective study, 293 patients (MD Anderson, 1998–2008 versus 2009–2023).",
+  "findings": "Major (anatomic) hepatectomy dropped from 60% to 33%. With parenchyma sparing versus major hepatectomy, major morbidity was 10% versus 19% (P = 0.06) and 90-day mortality 1.3% versus 1.6%. Major hepatectomy was independently associated with worse OS (HR 1.74), including after matching.",
+  "so_what": "Specialized NET care has shifted from anatomic hepatectomy to parenchyma-sparing cytoreduction, associated with lower morbidity and better long-term survival. Preserving liver parenchyma keeps repeat liver-directed treatment possible when disease progresses, (as it is expected to do). Parenchyma sparing should be the default for liver cytoreduction in NETs metastases.",
+  "caveats": "Single-center, retrospective. Cytoreduction extent was surgeon-estimated.",
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1,
+  "topic": "Liver cytoreduction: shift to parenchyma-sparing approacgh"
+}

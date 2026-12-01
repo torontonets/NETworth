@@ -1,0 +1,43 @@
+{
+  "study_id": "nw-0027",
+  "sample": false,
+  "title": "Upfront Small Bowel Resection for Small Bowel Neuroendocrine Tumors With Synchronous Metastases: A Propensity-score Matched Comparative Population-based Analysis",
+  "authors": [
+    "Bennett S",
+    "Coburn N",
+    "Law C",
+    "Mahar A",
+    "Zhao H",
+    "Singh S",
+    "Zuk V",
+    "Myrehaug S",
+    "Gupta V",
+    "Levy J",
+    "Hallet J"
+  ],
+  "journal": "Ann Surg",
+  "year": 2022,
+  "volume_pages": "276(5):e450–e458",
+  "doi": "10.1097/SLA.0000000000004647",
+  "pmid": "33214481",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 1,
+  "question": "For patients with small bowel NETs and synchronous metastases, is upfront primary resection (within 6 months of diagnosis) associated with fewer unplanned admissions and small bowel-related operations than nonoperative management? Population-based Ontario cohort, 2001–2017, 1000 patients, propensity-matched.",
+  "findings": "785 of 1000 patients had upfront resection. In the matched cohort, 3-year unplanned admissions were 72.6% vs 86.4% (HR 0.72) and subsequent small bowel surgery 15.4% vs 40.3% (HR 0.44). Results held after excluding emergency resections; E-values suggested unmeasured confounding was unlikely to explain them",
+  "so_what": "Patients with metastatic SB-NETs live for years, so complications from an unresected primary have time to occur. Upfront resection was associated with fewer hospitalizations and later operations, outcomes that matter to patients. Primary resection should be considered for these patients, ideally by surgeons experienced in mesenteric-sparing techniques.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-01",
+  "version": 1,
+  "topic": "Upfront primary resection in metastatic small bowel NETs"
+}

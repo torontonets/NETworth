@@ -1,0 +1,42 @@
+{
+  "study_id": "nw-0026",
+  "sample": false,
+  "title": "Ideal outcome after pancreatic resection for neuroendocrine tumors: a nationwide study",
+  "authors": [
+    "Chen JW",
+    "Augustinus SA",
+    "Bonsing BA",
+    "Bouwense SAW",
+    "De Hingh IHJT",
+    "Van Eijck CH",
+    "Groot Koerkamp B",
+    "Hendriks TE",
+    "Engelsman AF",
+    "Besselink MG",
+    "Nieveen van Dijkum EJM"
+  ],
+  "journal": "HPB (Oxford)",
+  "year": 2025,
+  "volume_pages": "27(4):562–571",
+  "doi": "10.1016/j.hpb.2024.12.024",
+  "pmid": "39828467",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "pancreas"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "How often do patients achieve \"Ideal Outcome\" (no major complication, grade B/C fistula, prolonged stay, reoperation, readmission or death) after pancreatic resection for NETs compared with adenocarcinoma? Nationwide Dutch Pancreatic Cancer Audit, 2014–2021: 524 NET and 2851 adenocarcinoma resections.",
+  "findings": "NETs more often had a soft gland (88.5% vs 49.3%) and narrower duct (median 2 vs 4 mm). After pancreatoduodenectomy, Ideal Outcome was 37.7% vs 56.3% and grade B/C fistula 32.1% vs 7.9%. Fistula remained higher for NETs within soft-gland and small-duct subgroups. Left pancreatectomy outcomes were similar.",
+  "so_what": "Pancreatic NET surgery carries a distinct, higher-risk profile than adenocarcinoma. Indications for resection, especially pancreatoduodenectomy for indolent tumors, must weigh this risk on its own terms.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-11-30",
+  "version": 1,
+  "topic": "Pancreatic NETs have higher risk of complication after pancreatectomy"
+}

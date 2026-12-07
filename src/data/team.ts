@@ -58,6 +58,30 @@ const placeholder = (specialty: string): Person => ({
   coi: null,
 });
 
+/** Confirmed curators, by section (from Julie; shortened to fit the photo overlay, like the co-leads). */
+const CURATORS: Record<string, Person[]> = {
+  Surgery: [
+    {
+      name: 'Alessandra Pulvirenti',
+      credentials: 'MD PhD',
+      title: 'Assistant Professor of Surgery',
+      specialty: 'Surgical Oncology',
+      institutions: [
+        'University of Padova',
+        'Padova University Hospital',
+      ],
+      location: 'Padova, Italy',
+      photo: 'alessandra-pulvirenti',
+      linkedin: 'https://www.linkedin.com/in/alessandra-pulvirenti-3973222b9/',
+      coi: 'None',
+    },
+  ],
+};
+
+/** Each section shows its confirmed curators, then placeholders up to three. */
 export const EDITOR_SECTIONS: { section: string; people: Person[] }[] = [
   'Surgery', 'Medical Oncology', 'Pathology', 'Nuclear Medicine', 'Endocrinology', 'Translational Sciences',
-].map((section) => ({ section, people: [placeholder(section), placeholder(section), placeholder(section)] }));
+].map((section) => {
+  const people = CURATORS[section] ?? [];
+  return { section, people: [...people, ...Array.from({ length: Math.max(0, 3 - people.length) }, () => placeholder(section))] };
+});

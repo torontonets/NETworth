@@ -87,7 +87,7 @@ const CURATORS: Record<string, Person[]> = {
         'Winship Cancer Institute',
       ],
       location: 'Atlanta, GA, USA',
-      photo: null,
+      photo: 'udhayvir-grewal',
       x: 'https://x.com/UGrewalMD',
       coi: 'Consulting/advisory board: Boehringer Ingelheim, Exelixis, Curium Pharma (research-related consulting). Research funding (institutional): Incyte, Boehringer Ingelheim. Honoraria: Total Health, Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), Expert Perspectives in Medicine, Med Learning Group. Travel support: Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), North American Neuroendocrine Tumor Society (NANETS).',
     },

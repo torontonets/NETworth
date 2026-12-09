@@ -76,6 +76,22 @@ const CURATORS: Record<string, Person[]> = {
       coi: 'None',
     },
   ],
+  'Medical Oncology': [
+    {
+      name: 'Udhayvir Singh Grewal',
+      credentials: 'MD',
+      title: 'Assistant Professor of Medical Oncology',
+      specialty: 'GI and Neuroendocrine Oncology',
+      institutions: [
+        'Emory University',
+        'Winship Cancer Institute',
+      ],
+      location: 'Atlanta, GA, USA',
+      photo: null,
+      x: 'https://x.com/UGrewalMD',
+      coi: 'Consulting/advisory board: Boehringer Ingelheim, Exelixis, Curium Pharma (research-related consulting). Research funding (institutional): Incyte, Boehringer Ingelheim. Honoraria: Total Health, Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), Expert Perspectives in Medicine, Med Learning Group. Travel support: Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), North American Neuroendocrine Tumor Society (NANETS).',
+    },
+  ],
 };
 
 /** Each section shows its confirmed curators, then placeholders up to three. */

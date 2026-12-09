@@ -96,7 +96,7 @@ const CURATORS: Record<string, Person[]> = {
 
 /** Each section shows its confirmed curators, then placeholders up to three. */
 export const EDITOR_SECTIONS: { section: string; people: Person[] }[] = [
-  'Surgery', 'Medical Oncology', 'Pathology', 'Nuclear Medicine', 'Endocrinology', 'Translational Sciences',
+  'Surgery', 'Medical Oncology', 'Pathology', 'Theranostics', 'Endocrinology', 'Translational Sciences',
 ].map((section) => {
   const people = CURATORS[section] ?? [];
   return { section, people: [...people, ...Array.from({ length: Math.max(0, 3 - people.length) }, () => placeholder(section))] };

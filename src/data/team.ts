@@ -76,11 +76,27 @@ const CURATORS: Record<string, Person[]> = {
       coi: 'None',
     },
   ],
+  'Medical Oncology': [
+    {
+      name: 'Udhayvir Singh Grewal',
+      credentials: 'MD',
+      title: 'Assistant Professor of Medical Oncology',
+      specialty: 'GI and Neuroendocrine Oncology',
+      institutions: [
+        'Emory University',
+        'Winship Cancer Institute',
+      ],
+      location: 'Atlanta, GA, USA',
+      photo: 'udhayvir-grewal',
+      x: 'https://x.com/UGrewalMD',
+      coi: 'Consulting/advisory board: Boehringer Ingelheim, Exelixis, Curium Pharma (research-related consulting). Research funding (institutional): Incyte, Boehringer Ingelheim. Honoraria: Total Health, Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), Expert Perspectives in Medicine, Med Learning Group. Travel support: Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), North American Neuroendocrine Tumor Society (NANETS).',
+    },
+  ],
 };
 
 /** Each section shows its confirmed curators, then placeholders up to three. */
 export const EDITOR_SECTIONS: { section: string; people: Person[] }[] = [
-  'Surgery', 'Medical Oncology', 'Pathology', 'Nuclear Medicine', 'Endocrinology', 'Translational Sciences',
+  'Surgery', 'Medical Oncology', 'Pathology', 'Theranostics', 'Endocrinology', 'Translational Sciences',
 ].map((section) => {
   const people = CURATORS[section] ?? [];
   return { section, people: [...people, ...Array.from({ length: Math.max(0, 3 - people.length) }, () => placeholder(section))] };

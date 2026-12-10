@@ -59,9 +59,9 @@ const placeholder = (specialty: string): Person => ({
 });
 
 /** Name pencilled in before full details arrive: blank photo, specialty only in the overlay. */
-const pencilled = (name: string, specialty: string): Person => ({
+const pencilled = (name: string, credentials: string, specialty: string): Person => ({
   name,
-  credentials: '',
+  credentials,
   title: '',
   specialty,
   institutions: [],
@@ -103,12 +103,12 @@ const CURATORS: Record<string, Person[]> = {
       x: 'https://x.com/UGrewalMD',
       coi: 'Consulting/advisory board: Boehringer Ingelheim, Exelixis, Curium Pharma (research-related consulting). Research funding (institutional): Incyte, Boehringer Ingelheim. Honoraria: Total Health, Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), Expert Perspectives in Medicine, Med Learning Group. Travel support: Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), North American Neuroendocrine Tumor Society (NANETS).',
     },
-    pencilled('Tharani Krishnan', 'Medical Oncology'),
-    pencilled('Mairéad G. McNamara', 'Medical Oncology'),
+    pencilled('Tharani Krishnan', 'MBBS MHLM', 'Medical Oncology'),
+    pencilled('Mairéad G. McNamara', 'MB PhD', 'Medical Oncology'),
   ],
   Theranostics: [
-    pencilled('David L. Chan', 'Theranostics'),
-    pencilled('Ephraim E. Parent', 'Theranostics'),
+    pencilled('David L. Chan', 'MD PhD', 'Theranostics'),
+    pencilled('Ephraim E. Parent', 'MD PhD', 'Theranostics'),
   ],
   Endocrinology: [
     {
@@ -122,19 +122,22 @@ const CURATORS: Record<string, Person[]> = {
       linkedin: 'https://www.linkedin.com/in/hans-hofland-a51233a2',
       coi: 'Speaker fee from Recordati.',
     },
-    pencilled('Jaydira Del Rivero', 'Endocrinology'),
-    pencilled('Veronica Boyle', 'Endocrinology'),
+    pencilled('Jaydira Del Rivero', 'MD', 'Endocrinology'),
+    pencilled('Veronica Boyle', 'MBChB PhD', 'Endocrinology'),
   ],
   'Translational Sciences': [
-    pencilled('Eleonora Pelle', 'Translational Sciences'),
-    pencilled('Iacovos P. Michael', 'Translational Sciences'),
+    pencilled('Eleonora Pelle', 'MD', 'Translational Sciences'),
+    pencilled('Iacovos P. Michael', 'PhD', 'Translational Sciences'),
   ],
 };
 
-/** Each section shows its confirmed curators, then placeholders up to three. */
+/** Seats per section (Julie): three, except Pathology with two. */
+const SEATS: Record<string, number> = { Pathology: 2 };
+
+/** Each section shows its confirmed curators, then placeholders up to its seat count. */
 export const EDITOR_SECTIONS: { section: string; people: Person[] }[] = [
   'Surgery', 'Medical Oncology', 'Pathology', 'Theranostics', 'Endocrinology', 'Translational Sciences',
 ].map((section) => {
   const people = CURATORS[section] ?? [];
-  return { section, people: [...people, ...Array.from({ length: Math.max(0, 3 - people.length) }, () => placeholder(section))] };
+  return { section, people: [...people, ...Array.from({ length: Math.max(0, (SEATS[section] ?? 3) - people.length) }, () => placeholder(section))] };
 });

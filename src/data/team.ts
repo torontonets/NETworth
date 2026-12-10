@@ -92,6 +92,19 @@ const CURATORS: Record<string, Person[]> = {
       coi: 'Consulting/advisory board: Boehringer Ingelheim, Exelixis, Curium Pharma (research-related consulting). Research funding (institutional): Incyte, Boehringer Ingelheim. Honoraria: Total Health, Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), Expert Perspectives in Medicine, Med Learning Group. Travel support: Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), North American Neuroendocrine Tumor Society (NANETS).',
     },
   ],
+  Endocrinology: [
+    {
+      name: 'Johannes Hofland',
+      credentials: '',
+      title: 'Associate Professor',
+      specialty: 'Endocrinology',
+      institutions: ['Erasmus MC Cancer Institute', 'University Medical Center Rotterdam'],
+      location: 'Rotterdam, The Netherlands',
+      photo: 'johannes-hofland',
+      linkedin: 'https://www.linkedin.com/in/hans-hofland-a51233a2',
+      coi: 'Speaker fee from Recordati.',
+    },
+  ],
 };
 
 /** Each section shows its confirmed curators, then placeholders up to three. */

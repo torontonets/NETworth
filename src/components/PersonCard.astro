@@ -16,10 +16,10 @@ const id = `p-${Math.random().toString(36).slice(2, 9)}`;
       </picture>
     ) : <span class="blank" aria-hidden="true"></span>}
     <div class="overlay" id={id}>
-      <p class="title">{p.title}</p>
+      {p.title && <p class="title">{p.title}</p>}
       <p>{p.specialty}</p>
       {p.institutions.map((c) => <p class="centre">{c}</p>)}
-      <p class="centre">{p.location}</p>
+      {p.location && <p class="centre">{p.location}</p>}
     </div>
     <button type="button" class="toggle" aria-expanded="false" aria-controls={id}>
       <span class="visually-hidden">Show details for {p.name}</span>

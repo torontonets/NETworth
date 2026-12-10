@@ -114,4 +114,24 @@ The script can email you when a curator's submission has been processed and is w
 3. Back in the editor, run **setUpNetWorth**. Google asks for permission again, because the script now sends email ("Send email as you"). Choose your account → **Advanced** → **Go to … (unsafe)** → **Allow**.
 4. Reload the Sheet → **NET Worth → Send a test notification email**. Check that it arrives (and look in junk mail the first time).
 
-The email comes from your Google account, named "NET Worth". To add Thor later, add his address after a comma. The addresses stay in Script properties and never go into the public repository.
+The email comes from your Google account, named "NET Worth". The addresses stay in Script properties and never go into the public repository.
+
+## Who approves which study (domain routing, from 9 Dec 2026)
+
+Each approver owns some clinical domains. A new study goes to the approver who owns its **first** clinical domain, counted in the order the form lists them (a curator who ticks Surgery and Systemic therapy gets Surgery as the first, whatever order they clicked). The queue shows that person in the **assigned_to** column, and the new-study email goes to them only. If nobody owns the domain, the email goes to `NOTIFY_EMAILS` as before. Routing does not lock anything: either approver can still approve any study.
+
+Agreed split (Julie and Thor, 9 Dec 2026), by domain number as listed in the form:
+
+| # | Clinical domain | Approver |
+|---|---|---|
+| 1 | Epidemiology & natural history | Julie |
+| 2 | Biology, pathology & molecular profiling | Thor |
+| 3 | Surgery & perioperative care | Julie |
+| 4 | Systemic therapy | Thor |
+| 5 | Radionuclide therapy & theranostics | Thor |
+| 6 | Liver-directed & locoregional therapies | Julie |
+| 7 | Survivorship | Thor |
+| 8 | Endocrine syndrome and management | Julie |
+| 9 | Healthcare delivery | Julie |
+
+To set it up (or change it), in the **Editors** tab type the domain numbers in the `domains (optional)` column of each approver's row, separated by commas (Julie `1, 3, 6, 8, 9`; Thor `2, 4, 5, 7`). Thor's row also needs `active` = `yes` and `approver` = `yes`, and Thor needs Editor access to the Sheet to use the menu. Then paste the latest `Code.gs` and run **setUpNetWorth** once: it adds the `assigned_to` column and fills it for studies not yet published. If a study's domains are changed later in the Sheet, run **Re-check selected study** to update `assigned_to`.

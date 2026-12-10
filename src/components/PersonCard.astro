@@ -26,7 +26,7 @@ const id = `p-${Math.random().toString(36).slice(2, 9)}`;
     </button>
   </div>
   <p class="name">{p.name}</p>
-  <p class="creds">{p.credentials}</p>
+  {p.credentials && <p class="creds">{p.credentials}</p>}
   {(p.x || p.linkedin) && (
     <p class="social">
       {p.x && (

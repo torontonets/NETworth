@@ -73,6 +73,14 @@ function setUpNetWorth() {
   });
   protectForOwner_(editors, 'Only the owner can change who may submit or approve.');
 
+  // Fill assigned_to for studies not yet published (routing added 9 Dec 2026).
+  var qrows = readQueue_(), erows = editorRows_(), qmap0 = headerMap_(queue);
+  qrows.forEach(function (r) {
+    if (['published', 'archived', 'rejected'].indexOf(r.status) >= 0 || String(r.assigned_to || '').trim()) return;
+    var owner = assignedApprover(erows, r.clinical_domains);
+    if (owner) queue.getRange(r._row, qmap0.assigned_to).setValue(owner.name || owner.email);
+  });
+
   // Approvers need to write the Audit log when they approve, so they are
   // allowed to edit it; nobody else is.
   var audit = ensureTab_(NW.TABS.audit, NW.AUDIT_HEADERS, 2);
@@ -148,6 +156,10 @@ var NW = {
     // Added 1 Dec 2026: private poll for the WhatsApp Channel, never published.
     // Format: Question? | option | option | option
     'whatsapp_poll',
+    // Added 9 Dec 2026: the approver who owns the study's first clinical domain
+    // (from the domains column of the Editors tab). Routing only: either
+    // approver can still approve.
+    'assigned_to',
   ],
 
   // Columns whose change after approval needs a new approval (Q17: any change).
@@ -541,6 +553,37 @@ function isApprover(rows, email) {
   return !!e && (rows || []).some(function (r) {
     return String(r[0] || '').trim().toLowerCase() === e && yes(r[2]) && yes(r[4]);
   });
+}
+
+/**
+ * Domain ids named in an Editors-tab domains cell. Accepts the domain numbers
+ * shown in the form (1 = first domain), ids or labels, separated by commas,
+ * semicolons or "and". Anything else is ignored.
+ */
+function domainsInCell(cell) {
+  var out = [];
+  String(cell == null ? '' : cell).split(/[,;\n]|\band\b/i).forEach(function (part) {
+    var t = part.trim().toLowerCase();
+    if (!t) return;
+    var hit = /^\d+$/.test(t) ? NW.DOMAINS[Number(t) - 1]
+      : NW.DOMAINS.filter(function (d) { return d.id === t || d.label.toLowerCase() === t; })[0];
+    if (hit && out.indexOf(hit.id) < 0) out.push(hit.id);
+  });
+  return out;
+}
+
+/**
+ * The approver who owns a study: the first active approver (Editors tab order)
+ * whose domains include the study's FIRST clinical domain. clinicalDomains is
+ * the queue cell ("surgery, systemic-therapy"), in form order. null if nobody.
+ */
+function assignedApprover(rows, clinicalDomains) {
+  var first = splitList_(clinicalDomains, ',')[0];
+  if (!first) return null;
+  var hit = (rows || []).filter(function (r) {
+    return isApprover(rows, r[0]) && domainsInCell(r[3]).indexOf(first) >= 0;
+  })[0];
+  return hit ? { email: String(hit[0]).trim().toLowerCase(), name: String(hit[1] || '').trim() } : null;
 }
 
 /** Name of an editor from the Editors tab, '' if none. Never the email. */
@@ -1024,18 +1067,23 @@ function processStudy_(studyId, by) {
 }
 
 function finish_(row, decision, by) {
-  writeFields_(row._row, { notes: decision.notes.join(' ') });
+  var owner = assignedApprover(editorRows_(), row.clinical_domains);
+  writeFields_(row._row, { notes: decision.notes.join(' '), assigned_to: owner ? (owner.name || owner.email) : '' });
   setStatus_(row, decision.status, by, decision.notes.join(' '));
   // New submissions only (not a re-check someone ran by hand).
   if (String(by).indexOf('script') === 0 && NOTIFY_STATUSES.indexOf(decision.status) >= 0) notify_(row.study_id);
 }
 
-/** Email the addresses in NOTIFY_EMAILS about a study. Never stops processing if mail fails. */
+/**
+ * Email the approver who owns the study's first clinical domain; if nobody owns
+ * it, the addresses in NOTIFY_EMAILS. Never stops processing if mail fails.
+ */
 function notify_(studyId) {
-  var to = parseEmails(PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAILS'));
+  var row = findRow_(studyId);
+  var owner = row ? assignedApprover(editorRows_(), row.clinical_domains) : null;
+  var to = owner ? [owner.email] : parseEmails(PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAILS'));
   if (!to.length) return;
   try {
-    var row = findRow_(studyId);
     var msg = notificationFor(row, editorName(editorRows_(), row.submitted_by), ss_().getUrl());
     MailApp.sendEmail({ to: to.join(','), subject: msg.subject, body: msg.body, name: 'NET Worth' });
     audit_(studyId, 'notified', 'script', '', '', 'Email sent to ' + to.length + ' address(es).');

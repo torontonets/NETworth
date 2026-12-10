@@ -73,3 +73,4 @@ Each entry: date, decision, who decided, source. Pending items are listed in `01
 | 2026-12-01 | WhatsApp Channel created (Julie). "Follow on WhatsApp" text link in the footer and a "Follow new studies" section on About (Channel + RSS feed) | Julie | Project thread |
 | 2026-12-01 | "Curated by" line removed from public study cards (display only). The `curated_by` field is still recorded, required and published in the study data, so it can be shown again later; "Version n, updated …" still shows for corrected studies | Julie | Project thread |
 | 2026-12-09 | Team page: curator section "Nuclear Medicine" renamed "Theranostics" | Julie | Project thread |
+| 2026-12-09 | Approval routing by first clinical domain: Julie 1, 3, 6, 8, 9; Thor 2, 4, 5, 7 (Editors tab domains column). New-study email goes to the owner; queue column assigned_to. Either approver can still approve | Julie | Project thread |

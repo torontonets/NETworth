@@ -284,3 +284,21 @@ test('WhatsApp: post format, poll parsing and the ready-to-post email', () => {
   assert.equal(ctx.NW.CONTENT_COLUMNS.includes('whatsapp_poll'), false);
   assert.equal('whatsapp_poll' in plain(ctx.recordFromRow({ ...queueRow, whatsapp_poll: 'Q? | a | b' }, { env: 'LIVE', version: 1, publishedAt: '', today: '2026-12-01' })), false);
 });
+
+test('routing: the study goes to the approver who owns its first clinical domain', () => {
+  // Domains column: numbers as shown in the form, ids or labels.
+  const rows = [
+    ['julie@example.org', 'Julie', 'yes', '1, 3, 6, 8, 9', 'yes'],
+    ['thor@example.org', 'Thor', 'yes', '2; 4; Radionuclide therapy & theranostics; survivorship', 'yes'],
+    ['editor@example.org', 'Jane Editor', 'yes', '4', ''],
+  ];
+  assert.deepEqual(plain(ctx.domainsInCell('1, 3, 6, 8, 9')), ['epidemiology', 'surgery', 'liver-directed', 'endocrine-syndrome', 'healthcare-delivery']);
+  assert.deepEqual(plain(ctx.domainsInCell(rows[1][3])), ['biology-pathology', 'systemic-therapy', 'radionuclide', 'survivorship']);
+  assert.deepEqual(plain(ctx.domainsInCell('12, nonsense')), []);
+  assert.equal(ctx.assignedApprover(rows, 'surgery, systemic-therapy').name, 'Julie');
+  assert.equal(ctx.assignedApprover(rows, 'systemic-therapy, surgery').email, 'thor@example.org');
+  assert.equal(ctx.assignedApprover(rows, 'radionuclide').name, 'Thor');
+  // A curator who is not an approver never gets studies; no domains, no owner.
+  assert.equal(ctx.assignedApprover([rows[2]], 'systemic-therapy'), null);
+  assert.equal(ctx.assignedApprover(rows, ''), null);
+});

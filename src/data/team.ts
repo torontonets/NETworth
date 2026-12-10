@@ -58,6 +58,18 @@ const placeholder = (specialty: string): Person => ({
   coi: null,
 });
 
+/** Name pencilled in before full details arrive: blank photo, specialty only in the overlay. */
+const pencilled = (name: string, specialty: string): Person => ({
+  name,
+  credentials: '',
+  title: '',
+  specialty,
+  institutions: [],
+  location: '',
+  photo: null,
+  coi: null,
+});
+
 /** Confirmed curators, by section (from Julie; shortened to fit the photo overlay, like the co-leads). */
 const CURATORS: Record<string, Person[]> = {
   Surgery: [
@@ -91,6 +103,12 @@ const CURATORS: Record<string, Person[]> = {
       x: 'https://x.com/UGrewalMD',
       coi: 'Consulting/advisory board: Boehringer Ingelheim, Exelixis, Curium Pharma (research-related consulting). Research funding (institutional): Incyte, Boehringer Ingelheim. Honoraria: Total Health, Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), Expert Perspectives in Medicine, Med Learning Group. Travel support: Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), North American Neuroendocrine Tumor Society (NANETS).',
     },
+    pencilled('Tharani Krishnan', 'Medical Oncology'),
+    pencilled('Mairéad G. McNamara', 'Medical Oncology'),
+  ],
+  Theranostics: [
+    pencilled('David L. Chan', 'Theranostics'),
+    pencilled('Ephraim E. Parent', 'Theranostics'),
   ],
   Endocrinology: [
     {
@@ -104,6 +122,12 @@ const CURATORS: Record<string, Person[]> = {
       linkedin: 'https://www.linkedin.com/in/hans-hofland-a51233a2',
       coi: 'Speaker fee from Recordati.',
     },
+    pencilled('Jaydira Del Rivero', 'Endocrinology'),
+    pencilled('Veronica Boyle', 'Endocrinology'),
+  ],
+  'Translational Sciences': [
+    pencilled('Eleonora Pelle', 'Translational Sciences'),
+    pencilled('Iacovos P. Michael', 'Translational Sciences'),
   ],
 };
 

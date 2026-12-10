@@ -95,7 +95,7 @@ const CURATORS: Record<string, Person[]> = {
   Endocrinology: [
     {
       name: 'Johannes Hofland',
-      credentials: '',
+      credentials: 'MD',
       title: 'Associate Professor',
       specialty: 'Endocrinology',
       institutions: ['Erasmus MC Cancer Institute', 'University Medical Center Rotterdam'],

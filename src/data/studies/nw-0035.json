@@ -1,0 +1,34 @@
+{
+  "study_id": "nw-0035",
+  "sample": false,
+  "title": "ASO Practice Guidelines Series: Surgical Management of Gastrointestinal (Midgut) Neuroendocrine Neoplasms",
+  "authors": [
+    "Hallet J",
+    "Clarke CN"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2024,
+  "volume_pages": "31(3):1704–1713",
+  "doi": "10.1245/s10434-023-14802-8",
+  "pmid": "38167813",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "other-gi"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 2,
+  "question": "What do current NANETS, ENETS, NCCN, ESMO, and CommNETS guidelines recommend for the surgical management of well-differentiated gastric, duodenal, small intestinal, and appendiceal NETs, and where do they differ? Narrative review for surgical oncologists, with site-specific treatment algorithms.",
+  "findings": "Type 1 gastric NETs: endoscopic surveillance, resecting >1 cm; type 3: gastrectomy with lymphadenectomy. Duodenal: endoscopic resection ≤1 cm, local resection away from the ampulla. Small intestine: resect primary and mesenteric masses, sparing bowel, harvest ≥8 nodes. Appendix: right hemicolectomy mainly for >2 cm. Liver: parenchymal-sparing cytoreduction, 70% threshold.",
+  "so_what": "Most guidance rests on expert opinion and retrospective data, so surgeons should know where guidelines converge and where judgment is needed. The trend across sites is de-escalation: less extensive resection for small, low-grade tumors and preserving organ function, while staying aggressive with mesenteric masses that cause long-term morbidity.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Surgical guideline highlights for gastric, duodenal, small bowel, and appendiceal NETs"
+}

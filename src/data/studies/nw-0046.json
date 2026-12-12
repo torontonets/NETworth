@@ -1,0 +1,39 @@
+{
+  "study_id": "nw-0046",
+  "sample": false,
+  "title": "Contemporary Short-Term Outcomes of Liver-Directed Therapy for Neuroendocrine Tumor Liver Metastases",
+  "authors": [
+    "Meloche-Dumas L",
+    "Mercier F",
+    "Singh S",
+    "Law C",
+    "Myrehaug S",
+    "Chan W",
+    "Hallet J"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2025,
+  "volume_pages": "32(13):9608–9616",
+  "doi": "10.1245/s10434-025-18287-5",
+  "pmid": "40946123",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery",
+    "healthcare-delivery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "What are contemporary 30-day major morbidity, mortality and length of stay after liver embolization and liver resection for neuroendocrine tumor liver metastases?",
+  "findings": "Ontario population-based cohort, 2000-2019: 1054 patients, 1224 embolizations, 502 resections. Thirty-day major morbidity: 10.0% after embolization, 22.5% after resection; mortality 3.3% and 2.2%. Median stay 1 vs 7 days. Age over 70 raised odds of major morbidity after resection (OR 2.08).",
+  "so_what": "Embolization is less invasive but not low risk: about 1 in 30 patients died within 30 days, similar to resection. That risk is important for counseling and sequencing, especially for patients with frailty or when endocrine control is not the goal, given effective systemic options.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Liver embolization for NET metastases: 30-day mortality similar to liver resection"
+}

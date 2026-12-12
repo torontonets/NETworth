@@ -1,0 +1,38 @@
+{
+  "study_id": "nw-0039",
+  "sample": false,
+  "title": "Results of Surgical Reintervention After Suboptimal Initial Resection for Locoregional Neuroendocrine Tumors of the Small Intestine",
+  "authors": [
+    "Bartsch DK",
+    "Krasser-Gercke N",
+    "Jesinghaus M",
+    "Görlach J",
+    "Eilsberger F",
+    "Rinke A",
+    "Maurer E"
+  ],
+  "journal": "World J Surg",
+  "year": 2025,
+  "volume_pages": "49(5):1343–1350",
+  "doi": "10.1002/wjs.12582",
+  "pmid": "40238178",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 4,
+  "question": "What does surgical reintervention achieve after incomplete initial resection of locoregional small bowel NETs (no full small bowel palpation, fewer than 8 nodes, or residual disease on imaging)? Single ENETS center (Marburg, 2008–2024): 21 of 93 locoregional patients reoperated within 6 months.",
+  "findings": "20 of 21 initial operations were outside an expert center; 10 were emergencies. Every reoperation found residual disease: nodes in 10, missed primaries in 6, both in 5, including all 6 with negative imaging. R0 was achieved in 19 (90%); 16 remained disease-free at median 52 months.",
+  "so_what": "Incomplete first operations are common and leave disease behind (often because performed for emergencies). After an emergency or unplanned operation, reassess for residual disease and refer to an expert center, where re-resection should be considered.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Re-resection after initial incomplete small bowel NET surgery"
+}

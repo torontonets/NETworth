@@ -1,0 +1,35 @@
+{
+  "study_id": "nw-0045",
+  "sample": false,
+  "title": "Association Between Long-Term Proton Pump Inhibitor Use and Low-Risk Gastric Neuroendocrine Tumors",
+  "authors": [
+    "Al-Toubah T",
+    "Pelle E",
+    "Haider M",
+    "Strosberg J"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2026,
+  "volume_pages": "33(1):594–598",
+  "doi": "10.1245/s10434-025-18430-2",
+  "pmid": "41028638",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "other-gi"
+  ],
+  "clinical_domains": [
+    "epidemiology"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "Among gastric NETs not explained by atrophic gastritis or gastrinoma, do tumors arising after at least 5 years of proton pump inhibitor (PPI) use behave differently from truly sporadic type 3 tumors?",
+  "findings": "Single center, 2008-2023: 90 \"sporadic\" gastric NETs, 45 after ≥5 years of PPI use. PPI-associated tumors were more often multifocal (47% vs 13%), smaller (median 7.5 vs 12 mm), with fewer nodal metastases (9% vs 29%) and no distant metastases (0% vs 62%). Five-year OS: 100% vs 67%.",
+  "so_what": "Many apparently indolent \"type 3\" gastric NETs likely were PPI-related: half of \"sporadic\" cases here followed ≥5 years of PPI use, plausibly through drug-induced hypergastrinemia. Like type 1, they warrant conservative management, endoscopic resection or surveillance, rather than gastrectomy. Ask every patient about PPI use.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "New type 4 gastric NETs with long-term PPI use"
+}

@@ -1,0 +1,40 @@
+{
+  "study_id": "nw-0051",
+  "sample": false,
+  "title": "Appendiceal Neuroendocrine Tumors: Prognostic Role of Mesoappendiceal Invasion and Implications for Recommending Right Hemicolectomy versus Simple Appendectomy",
+  "authors": [
+    "Tsilimigras DI",
+    "Lu P",
+    "Tsai S",
+    "Pawlik TM",
+    "Konda B",
+    "Patel D",
+    "Sukrithan V",
+    "Cloyd JM"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2025,
+  "volume_pages": "32(10):7627–7633",
+  "doi": "10.1245/s10434-025-17982-7",
+  "pmid": "40762775",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "other-gi"
+  ],
+  "clinical_domains": [
+    "biology-pathology",
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "In resected appendiceal NETs, how often does mesoappendiceal or subserosal invasion predict nodal metastasis, and does right hemicolectomy improve survival over appendectomy when it is present?",
+  "findings": "NCDB, 2018 onward: 4819 resected appendiceal NETs; 1309 were ≤4 cm with mesoappendiceal/subserosal invasion. Size 2-4 cm (OR 6.54) and lymphovascular invasion (OR 3.81) predicted nodal disease. With invasion alone, predicted nodal risk was 3.4% (<1 cm) and 6.0% (1-2 cm). Three-year OS: hemicolectomy 92.7%, appendectomy 95.2%.",
+  "so_what": "Mesoappendiceal invasion alone, without lymphovascular invasion or larger size, carries low nodal risk and should not trigger right hemicolectomy. Weigh it with size, lymphovascular invasion and margins. This supports de-escalation in the 1-2 cm gray zone, pending longer follow-up.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Appendiceal NETs: mesoappendiceal invasion alone rarely indicative of nodal disease"
+}

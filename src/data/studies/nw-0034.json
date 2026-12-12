@@ -1,0 +1,43 @@
+{
+  "study_id": "nw-0034",
+  "sample": false,
+  "title": "Management of Duodenal Neuroendocrine Tumors: Surgical versus Endoscopic Mucosal Resection",
+  "authors": [
+    "Tran CG",
+    "Sherman SK",
+    "Suraju MO",
+    "Nayyar A",
+    "Gerke H",
+    "Abiad RGE",
+    "Chandrasekharan C",
+    "Ear PH",
+    "O'Dorisio TM",
+    "Dillon JS",
+    "Bellizzi AM",
+    "Howe JR"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2022,
+  "volume_pages": "29(1):75–84",
+  "doi": "10.1245/s10434-021-10774-9",
+  "pmid": "34515889",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "other-gi"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "How are duodenal NETs selected for endoscopic mucosal resection (EMR) versus surgical resection, and do outcomes differ? Single-center retrospective cohort of 104 patients (64 EMR, 40 surgery), with surgically resected jejunoileal NETs (n = 277) as comparator.",
+  "findings": "Surgical patients were younger with larger, more advanced tumors. Overall, PFS and OS did not differ by method. For 1–2 cm tumors (n = 35), PFS was similar. 8 of 10 post-EMR recurrences were re-resected. Complications: 42.9% surgery vs 16.7% EMR.",
+  "so_what": "For 1–2 cm duodenal NETs without nodal or distant disease on imaging, EMR is a reasonable first step, with lower morbidity, similar survival, and surgery remaining available if it recurs. Larger or node-positive tumors would favour surgery.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Duodenal NETs - endoscopic resection as first step for 1-2cm tumors"
+}

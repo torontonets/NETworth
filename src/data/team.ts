@@ -103,7 +103,17 @@ const CURATORS: Record<string, Person[]> = {
       x: 'https://x.com/UGrewalMD',
       coi: 'Consulting/advisory board: Boehringer Ingelheim, Exelixis, Curium Pharma (research-related consulting). Research funding (institutional): Incyte, Boehringer Ingelheim. Honoraria: Total Health, Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), Expert Perspectives in Medicine, Med Learning Group. Travel support: Neuroendocrine Cancer Awareness Network (NCAN), Neuroendocrine Cancer Foundation (NCF), North American Neuroendocrine Tumor Society (NANETS).',
     },
-    pencilled('Tharani Krishnan', 'MBBS MHLM', 'Medical Oncology'),
+    {
+      name: 'Tharani Krishnan',
+      credentials: 'MBBS FRACP MHLM',
+      title: '',
+      specialty: 'Medical Oncology',
+      institutions: ['Flinders Centre for Innovation in Cancer', 'Flinders University'],
+      location: 'Bedford Park, SA, Australia',
+      photo: 'tharani-krishnan',
+      linkedin: 'https://www.linkedin.com/in/tharani-krishnan-21b90517b/',
+      coi: 'Travel funding: Merck.',
+    },
     pencilled('Mairéad G. McNamara', 'MB PhD', 'Medical Oncology'),
   ],
   Theranostics: [

@@ -1,0 +1,36 @@
+{
+  "study_id": "nw-0040",
+  "sample": false,
+  "title": "Mesenteric sparing approach for advanced nodal extent in small intestinal neuroendocrine tumors. Is there a limit to the vascular resection in order to avoid creating a short small bowel syndrome? An anatomic research study",
+  "authors": [
+    "Bufacchi P",
+    "Gomes-Jorge M",
+    "Walter T",
+    "Poncet G",
+    "Pasquer A"
+  ],
+  "journal": "Surg Radiol Anat",
+  "year": 2024,
+  "volume_pages": "46(6):811–823",
+  "doi": "10.1007/s00276-024-03356-3",
+  "pmid": "38652257",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 4,
+  "question": "How much small bowel can each of the first three jejunal arteries keep perfused, and could resection of stage III-up mesenteric masses spare fewer than three? Cadaveric study of six bodies: each artery was selectively perfused with colored latex and the perfused bowel measured three times.",
+  "findings": "Total small bowel length ranged from 353 to 730 cm. The first jejunal artery alone perfused 25–147 cm, never reaching the 1.5 m short-bowel threshold. The first two arteries perfused 175–238 cm in five of six bodies (84 cm in one). All three perfused at least 182 cm.",
+  "so_what": "Mesenteric masses higher on the SMA may be resected, sometimes even if fewer than the usual three-to-four free jejunal branches salvageable. This supports a mesentery-sparing approach to proximal masses that cause fibrosis-related ischemia and obstruction, with intraoperative clamping tests, since anatomy varies between patients.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Two jejunal arteries can perfuse enough bowel for proximal mesenteric mass resection"
+}

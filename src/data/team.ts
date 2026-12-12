@@ -87,6 +87,10 @@ const CURATORS: Record<string, Person[]> = {
       linkedin: 'https://www.linkedin.com/in/alessandra-pulvirenti-3973222b9/',
       coi: 'None',
     },
+    pencilled('Seth J. Concors', 'MD', 'Surgery'),
+  ],
+  Pathology: [
+    pencilled('Andrew M. Bellizzi', 'MD', 'Pathology'),
   ],
   'Medical Oncology': [
     {

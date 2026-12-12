@@ -1,0 +1,45 @@
+{
+  "study_id": "nw-0037",
+  "sample": false,
+  "title": "Outcome on Mesenteric Mass Response of Small-Intestinal Neuroendocrine Tumors Treated by (177)Lu-DOTATATE Peptide Receptor Radionuclide Therapy: The MesenLuth Study, a National Study from the French Group of Endocrine Tumors and Endocan-RENATEN Network",
+  "authors": [
+    "Al Mansour L",
+    "De Mestier L",
+    "Haissaguerre M",
+    "Afchain P",
+    "Hadoux J",
+    "Lecomte T",
+    "Morland D",
+    "Cottereau AS",
+    "De Rycke O",
+    "Tlili G",
+    "Tordo J",
+    "Janier M",
+    "Deville A",
+    "Walter T"
+  ],
+  "journal": "J Nucl Med",
+  "year": 2024,
+  "volume_pages": "65(2):258–263",
+  "doi": "10.2967/jnumed.123.266063",
+  "pmid": "38212066",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel"
+  ],
+  "clinical_domains": [
+    "radionuclide"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "Do mesenteric masses from small bowel NETs shrink with 177Lu-DOTATATE PRRT? French national retrospective study (8 centers, 2001–2021) of 52 patients with a mesenteric mass ≥2 cm treated with at least one cycle, with central imaging review in 83%; 65% of masses were unresectable.",
+  "findings": "Mesenteric mass objective response was 4% (2 of 52), with no metabolic responses; other metastatic sites responded in 8%. Masses mostly stayed stable: only 10% progressed over a median 30 months. Of 26 patients with mass-related symptoms, 46% improved. Two patients died of mass-related complications.",
+  "so_what": "PRRT should not be counted on to shrink or debulk a mesenteric mass. It is not a route to make an unresectable mass resectable. It may stabilize the mass and relieve symptoms in select circumstances. When the mass is resectable, surgery before PRRT should be considered.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Mesenteric masses rarely shrink after 177Lu-DOTATATE; expect stability, not debulking"
+}

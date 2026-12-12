@@ -1,0 +1,41 @@
+{
+  "study_id": "nw-0042",
+  "sample": false,
+  "title": "American Association of Clinical Endocrinology Consensus Statement on Management of Multiple Endocrine Neoplasia Type 1",
+  "authors": [
+    "Del Rivero J",
+    "Gangi A",
+    "Annes JP",
+    "Jasim S",
+    "Keller J",
+    "Lundholm MD",
+    "Silverstein JM",
+    "Vaghaiwalla TM",
+    "Wermers RA"
+  ],
+  "journal": "Endocr Pract",
+  "year": 2025,
+  "volume_pages": "31(4):403–418",
+  "doi": "10.1016/j.eprac.2025.02.001",
+  "pmid": "40232217",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "pancreas",
+    "other"
+  ],
+  "clinical_domains": [
+    "endocrine-syndrome"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 3,
+  "question": "How should clinicians screen, monitor and treat the tumors of multiple endocrine neoplasia type 1 (MEN1), including duodenopancreatic and thoracic neuroendocrine tumors, and whom should they offer genetic testing?",
+  "findings": "A 9-member AACE task force (endocrinology, surgery, oncology, genetics, patient advocacy) reviewed literature. Functioning pNETs: resect regardless of size. Nonfunctioning pNETs: observe if <2 cm; consider resection if >2 cm or growing; spare parenchyma when feasible. Hormone testing only if symptomatic. Chest imaging every 1-3 years for thymic tumors.",
+  "so_what": "In MEN1, nonfunctioning pancreatic NETs under 2 cm can be watched, ideally with MRI, with intervals set by growth rate. Resection is for functioning tumors, tumors over 2 cm, or growth, sparing parenchyma where feasible because new tumors in the remnant are common. Thymic surveillance belongs in the plan.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "AACE consensus on MEN1 management"
+}

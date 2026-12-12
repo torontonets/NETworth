@@ -1,0 +1,42 @@
+{
+  "study_id": "nw-0048",
+  "sample": false,
+  "title": "Contemporary short-term post-operative outcomes after resection of entero-pancreatic NETs: a population-based study",
+  "authors": [
+    "Meloche-Dumas L",
+    "Singh S",
+    "Law C",
+    "Chan WC",
+    "Ding A",
+    "Armah J",
+    "Hallet J"
+  ],
+  "journal": "Eur J Surg Oncol",
+  "year": 2026,
+  "volume_pages": "52(7):111877",
+  "doi": "10.1016/j.ejso.2026.111877",
+  "pmid": "42134280",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery",
+    "healthcare-delivery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "What are contemporary 90-day major morbidity, mortality and days at home after resection of small bowel and pancreatic NETs, including liver resection, and which factors are associated with them?",
+  "findings": "Ontario population-based cohort, 2000-2023: 3699 operations, 58.6% with metastases. Ninety-day major morbidity 24.4% (enterectomy 21.3%, pancreatectomy 30.3%, hepatectomy 26.9%, combined 30.4%); mortality 3.4%. Median 82 of 90 days at home. Pancreatoduodenectomy (OR 2.35), combined resection, age and comorbidity raised morbidity.",
+  "so_what": "Surgery for NETs presents risk: about 1 in 4 patients has a major complication within 90 days, even after small bowel resection. Most still recover well, spending a median 82 of 90 days at home. These numbers can support counseling and weighing surgery against systemic options.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Contemporary outcomes after surgery for GEP-NENs"
+}

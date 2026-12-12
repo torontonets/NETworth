@@ -1,0 +1,45 @@
+{
+  "study_id": "nw-0029",
+  "sample": false,
+  "title": "Diagnosing and Managing Carcinoid Heart Disease in Patients With Neuroendocrine Tumors: An Expert Statement",
+  "authors": [
+    "Davar J",
+    "Connolly HM",
+    "Caplin ME",
+    "Pavel M",
+    "Zacks J",
+    "Bhattacharyya S",
+    "Cuthbertson DJ",
+    "Dobson R",
+    "Grozinsky-Glasberg S",
+    "Steeds RP",
+    "Dreyfus G",
+    "Pellikka PA",
+    "Toumpanakis C"
+  ],
+  "journal": "J Am Coll Cardiol",
+  "year": 2017,
+  "volume_pages": "69(10):1288–1304",
+  "doi": "10.1016/j.jacc.2016.12.030",
+  "pmid": "28279296",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "other"
+  ],
+  "clinical_domains": [
+    "surgery",
+    "survivorship"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 2,
+  "question": "How should carcinoid heart disease be screened for, diagnosed and managed in patients with NETs? International multidisciplinary expert statement (NET specialists, cardiologists, cardiac surgeons) from the first International Symposium on Carcinoid Heart Disease, with graded recommendations.",
+  "findings": "Patients with metastatic NETs and carcinoid syndrome should have NT-proBNP every 6 months; above 260 pg/ml, or with symptoms, transthoracic echocardiography. Somatostatin analogs should target 5-HIAA <300 µmol/24 h. Valve replacement, usually bioprosthetic, is the most effective treatment; refer when symptoms or early right ventricular dysfunction appear.",
+  "so_what": "Carcinoid heart disease is often silent until advanced, yet treatable. Simple biomarker screening identifies who needs echocardiography, and timely valve surgery at experienced centers improves symptoms and survival. Every patient with carcinoid syndrome needs a heart surveillance plan, and NET teams need an established cardiology and cardiac surgery partnership.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-11",
+  "version": 1,
+  "topic": "Carcinoid heart disease - expert guidance on screening and management"
+}

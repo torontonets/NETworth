@@ -1,0 +1,39 @@
+{
+  "study_id": "nw-0038",
+  "sample": false,
+  "title": "Predicting resectability of primary tumor and mesenteric lymph-node masses in patients with small-intestine neuroendocrine tumors",
+  "authors": [
+    "Bertani E",
+    "Zugni F",
+    "Radice D",
+    "Spada F",
+    "Bonomo G",
+    "Fumagalli Romario U",
+    "Fazio N",
+    "Funicelli L"
+  ],
+  "journal": "Updates Surg",
+  "year": 2022,
+  "volume_pages": "74(5):1697–1704",
+  "doi": "10.1007/s13304-022-01251-3",
+  "pmid": "35224681",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 4,
+  "question": "Which preoperative CT features predict failure to resect the primary tumor and mesenteric masses in small bowel NETs? Single-center retrospective series (Milan ENETS center, 2014–2018) of 49 laparotomies, assessing SMA involvement (Lardière-Deguelte stage), superior mesenteric vein involvement, and mesenteric fibrosis retraction.",
+  "findings": "Twelve of 49 (24%) explorations ended without resection. Only 1 of 8 patients with SMA stage III-up or IV was resected, and none of 5 with SMV involvement at or above the middle colic vein. Mesenteric fibrosis independently predicted unresectability (OR 16.2). Resected patients had 8.1% morbidity and no mortality.",
+  "so_what": "Preoperative assessment of both arterial and venous involvement using the classification is crucial for SB-NETs mesenteric masses. The SMV and venous branches can be the main limiting factor: no patient with proximal venous involvement could be resected. Arterial involvement can often be managed with mesenteric-sparing dissection and allow resection.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Keys to resectability of mesenteric mass: venous involvement and mesenteric fibrosis"
+}

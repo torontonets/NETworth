@@ -1,0 +1,43 @@
+{
+  "study_id": "nw-0032",
+  "sample": false,
+  "title": "International expert consensus on perioperative management of carcinoid crisis",
+  "authors": [
+    "Hallet J",
+    "Alam F",
+    "Partelli S",
+    "Koea J",
+    "Rocha F",
+    "Ladowski S",
+    "Del Rivero J",
+    "Saliba C",
+    "Armah J",
+    "Pommier R"
+  ],
+  "journal": "BJS Open",
+  "year": 2026,
+  "volume_pages": "10(5)",
+  "doi": "10.1093/bjsopen/zrag159",
+  "pmid": "42944611",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "lung",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 2,
+  "question": "How should patients with midgut or bronchopulmonary NETs at risk of carcinoid crisis be managed around non-cardiac surgery? A 44-member panel from 18 countries (surgeons, anesthesiologists, endocrinologists, oncologists, cardiologists), with 3 patient partners, rated statements over four modified Delphi rounds, followed by public consultation.",
+  "findings": "Consensus was reached on 41 statements. Intraoperative octreotide, antihistamine, and ondansetron prophylaxis are not necessary. Crisis should be treated immediately, starting with vasopressors; octreotide is an adjunct only. β-agonists are safe.",
+  "so_what": "This is the first dedicated guidance for carcinoid crisis around surgery. Experts recommendations outline shift  away from octreotide toward treating crisis as distributive shock. Every member of the team should know the crisis definition and the treatment sequence before incision, including first-line treatment with vasopressors.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-11",
+  "version": 1,
+  "topic": "Carcinoid crisis: international expert consensus on perioperative management"
+}

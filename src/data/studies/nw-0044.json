@@ -1,0 +1,37 @@
+{
+  "study_id": "nw-0044",
+  "sample": false,
+  "title": "Impact on symptoms and survival of bone metastases in patients with small-intestinal neuroendocrine tumours",
+  "authors": [
+    "Wedin M",
+    "Janson ET",
+    "Wallin G",
+    "Sundin A",
+    "Daskalakis K"
+  ],
+  "journal": "J Neuroendocrinol",
+  "year": 2025,
+  "volume_pages": "37(10):e70073",
+  "doi": "10.1111/jne.70073",
+  "pmid": "40778558",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "metastases"
+  ],
+  "clinical_domains": [
+    "epidemiology",
+    "radionuclide"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "In patients with well-differentiated small intestinal NETs imaged with 68Ga-DOTATOC-PET/CT, how common are bone metastases, what symptoms do they cause, and how do they affect overall survival?",
+  "findings": "Two Swedish centers, 2010-2023: 175 of 753 patients (23%) had bone metastases; 138 analyzed. Pain requiring analgesics 14%, fractures 4%, cord compression 3%. Median OS from detection: 18 months with >5 lesions vs 75 with ≤5. Matched stage IV patients: 72 vs 288 months without bone metastases.",
+  "so_what": "Bone metastases are frequent on SSTR-PET but rarely painful or fracture-prone. Their number matters: more than 5 lesions, or bone metastases at diagnosis, independently predicted shorter survival and can inform counseling and follow-up. No patient received bisphosphonates, so the role of bone-targeted agents remains unknown.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Bone metastases in small bowel NETs"
+}

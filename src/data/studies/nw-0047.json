@@ -1,0 +1,42 @@
+{
+  "study_id": "nw-0047",
+  "sample": false,
+  "title": "Three-Tier Prognostic Stratification of Lung Carcinoids (NET G1-G2-G3) by Multivariable, Data-Driven Integration of Ki-67 and Mitotic Count",
+  "authors": [
+    "Orlando G",
+    "Veronesi V",
+    "Duregon E",
+    "Zambelli V",
+    "Leo F",
+    "Fontana EC",
+    "Ruffini E",
+    "Righi L",
+    "Pelosi G",
+    "Volante M",
+    "Papotti M"
+  ],
+  "journal": "Endocr Pathol",
+  "year": 2026,
+  "volume_pages": "37(1)",
+  "doi": "10.1007/s12022-026-09920-4",
+  "pmid": "42165962",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "lung"
+  ],
+  "clinical_domains": [
+    "biology-pathology"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 2,
+  "question": "Can combining Ki-67, mitotic count and necrosis stratify resected lung carcinoids into prognostic groups more informatively than the WHO typical versus atypical carcinoid dichotomy?",
+  "findings": "Two Turin hospitals, 1990-2024: 483 resected carcinoids clustered into NET G1 (383), G2 (77) and G3 (23). Ki-67 drove grouping (≤6%, 6-16%, >16%); mitoses refined the middle tier; necrosis added nothing. Recurrence rose from G1 to G3. External cohort (253): G1 separated from G2-G3.",
+  "so_what": "Ki-67 can classify lung carcinoids better than necrosis: 43% of atypical carcinoids, some with necrosis, fell into G1, while a few typical carcinoids clustered higher. Because Ki-67 is measurable on small samples, this could extend grading to biopsies. Time to align lung classification with other sites.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Lung carcinoids: Ki-67-led three-tier grading beyond typical versus atypical"
+}

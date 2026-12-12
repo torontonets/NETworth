@@ -1,0 +1,54 @@
+{
+  "study_id": "nw-0041",
+  "sample": false,
+  "title": "Biomarkers to Inform Prognosis and Treatment for Unresectable or Metastatic GEP-NENs",
+  "authors": [
+    "Loree JM",
+    "Chan D",
+    "Lim J",
+    "Stuart H",
+    "Fidelman N",
+    "Koea J",
+    "Posavad J",
+    "Cummins M",
+    "Doucette S",
+    "Myrehaug S",
+    "Naraev B",
+    "Bailey DL",
+    "Bellizzi A",
+    "Laidley D",
+    "Boyle V",
+    "Goodwin R",
+    "Del Rivero J",
+    "Michael M",
+    "Pasieka J",
+    "Singh S"
+  ],
+  "journal": "JAMA Oncol",
+  "year": 2024,
+  "volume_pages": "10(12):1707–1720",
+  "doi": "10.1001/jamaoncol.2024.4330",
+  "pmid": "39361298",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "biology-pathology"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 2,
+  "question": "Which tumor, imaging, and blood-based biomarkers should inform prognosis and treatment in unresectable or metastatic GEP-NENs? CommNETS–NANETS guidance from a multidisciplinary panel with patient advocates: systematic review of 131 studies (2016–2023), GRADE assessment, and modified Delphi consensus.",
+  "findings": "Of 29 statements, only one was a strong recommendation: symptomatic carcinoid syndrome should inform somatostatin analogue use in midgut NETs. Grade, differentiation, primary site, SSTR-PET avidity, and urinary 5-HIAA received conditional support. Chromogranin A should not guide treatment; NETest, liquid biopsy, and most other markers remain research-only.",
+  "so_what": "Many biomarkers look promising, but few have the data to change what we do for a patient. Rely on grade, differentiation, functional imaging, and carcinoid syndrome assessment. It is time to stop ordering chromogranin A to guide treatment, and to test newer markers within research rather than routine care.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-12",
+  "version": 1,
+  "topic": "Expert guidance on biomarkers in GEP-NENs: most lack evidence to guide treatment"
+}

@@ -1,0 +1,37 @@
+{
+  "study_id": "nw-0031",
+  "sample": false,
+  "title": "Comparison of Octreotide and Vasopressors as First-Line Treatment for Intraoperative Carcinoid Crisis",
+  "authors": [
+    "McCully BH",
+    "Kozuma K",
+    "Pommier S",
+    "Pommier RF"
+  ],
+  "journal": "Ann Surg Oncol",
+  "year": 2024,
+  "volume_pages": "31(5):2996–3002",
+  "doi": "10.1245/s10434-023-14876-4",
+  "pmid": "38227166",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "other-gi",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 3,
+  "question": "Is octreotide or a vasopressor the better first-line treatment for intraoperative carcinoid crisis? Single-surgeon prospective data comparing 150 consecutive abdominal NET operations under an octreotide protocol (2011–2014: prophylactic infusion, octreotide boluses first, vasopressors second) with 195 under a vasopressor-first protocol without any octreotide (2017–2020).",
+  "findings": "Crisis rates were similar (30% vs 25%). With vasopressors first, the first crisis was shorter (median 3 vs 6 minutes), none lasted over 10 minutes, and no operation was aborted. Under the octreotide protocol, 93% of patients in crisis still needed vasopressors.",
+  "so_what": "Prior work shows intraop carcinoid crises over 10 minutes associated with postoperative complications. The issue is not octreotide being harmful but not being effective and delaying crisis resolution if used as first-line treatment. Crisis treatment required an effective agent - treat crisis as distributive shock with fluids and vasopressors frst.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-11",
+  "version": 1,
+  "topic": "Carcinoid crisis: vasopressors vs octreotide for treatment"
+}

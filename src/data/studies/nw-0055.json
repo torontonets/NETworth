@@ -1,0 +1,49 @@
+{
+  "study_id": "nw-0055",
+  "sample": false,
+  "title": "The Surgical Management of Small Bowel Neuroendocrine Tumors: Consensus Guidelines of the North American Neuroendocrine Tumor Society",
+  "authors": [
+    "Howe JR",
+    "Cardona K",
+    "Fraker DL",
+    "Kebebew E",
+    "Untch BR",
+    "Wang YZ",
+    "Law CH",
+    "Liu EH",
+    "Kim MK",
+    "Menda Y",
+    "Morse BG",
+    "Bergsland EK",
+    "Strosberg JR",
+    "Nakakura EK",
+    "Pommier RF"
+  ],
+  "journal": "Pancreas",
+  "year": 2017,
+  "volume_pages": "46(6):715–731",
+  "doi": "10.1097/MPA.0000000000000846",
+  "pmid": "28609357",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "surgery",
+    "systemic-therapy",
+    "liver-directed"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 1,
+  "question": "What is the recommended surgical management of small bowel NETs, including operative approach, lymphadenectomy, primary resection with metastases, liver cytoreduction, perioperative octreotide and preoperative imaging?",
+  "findings": "NANETS panel: 10 surgeons plus imaging and gastroenterology experts. Open resection or small incision with manual palpation of the entire small bowel; nodes to the origin of segmental vessels. Consider primary resection despite metastases. Liver debulking threshold lowered to 70%, parenchyma-sparing. Cholecystectomy if long-term SSA likely. Routine octreotide prophylaxis unproven.",
+  "so_what": "A practical, question-by-question reference for surgical decisions in SB-NETs, emphasizing manual palpation of the whole bowel, adequate mesenteric lymphadenectomy, primary resection even with liver metastases, and debulking at a 70% threshold. The guidance is currently being updated with new consensus expected in 2027.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-13",
+  "version": 1,
+  "topic": "NANETS consensus on surgery for small bowel NETs"
+}

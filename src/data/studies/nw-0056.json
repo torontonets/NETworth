@@ -1,0 +1,36 @@
+{
+  "study_id": "nw-0056",
+  "sample": false,
+  "title": "Clinical signs of fibrosis in small intestinal neuroendocrine tumours",
+  "authors": [
+    "Daskalakis K",
+    "Karakatsanis A",
+    "Stålberg P",
+    "Norlén O",
+    "Hellman P"
+  ],
+  "journal": "Br J Surg",
+  "year": 2017,
+  "volume_pages": "104(1):69–75",
+  "doi": "10.1002/bjs.10333",
+  "pmid": "27861745",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel"
+  ],
+  "clinical_domains": [
+    "surgery"
+  ],
+  "study_types": [
+    "observational"
+  ],
+  "stripe_index": 4,
+  "question": "How often does abdominal fibrosis from small bowel NETs cause mesenteric vessel occlusion or obstructive uropathy, and how do stenting and surgery compare for palliation?",
+  "findings": "Uppsala, 1985-2015: 36 of 824 patients (4.4%) had clinically significant fibrosis: 20 mesenteric vessel occlusion, 16 obstructive uropathy. All had liver metastases. Transhepatic SMV stenting (12) vs laparotomy (8): major morbidity 1 vs 5 patients, stay 3 vs 9 days, similar survival. Symptoms improved in 4 of 12 stented.",
+  "so_what": "Superior mesenteric vein stenting is a feasible, less morbid option for venous occlusion from a mesenteric mass or fibrosis when resection is too risky. It will not suit many patients and relieved symptoms in only some, but it belongs in the toolkit because it can make a major difference.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-13",
+  "version": 1,
+  "topic": "Small bowel NET fibrosis: stenting the superior mesenteric vein for venous occlusion"
+}

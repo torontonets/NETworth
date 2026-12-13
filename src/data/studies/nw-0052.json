@@ -1,0 +1,45 @@
+{
+  "study_id": "nw-0052",
+  "sample": false,
+  "title": "Overview of the 2022 WHO Classification of Neuroendocrine Neoplasms",
+  "authors": [
+    "Rindi G",
+    "Mete O",
+    "Uccella S",
+    "Basturk O",
+    "La Rosa S",
+    "Brosens LAA",
+    "Ezzat S",
+    "de Herder WW",
+    "Klimstra DS",
+    "Papotti M",
+    "Asa SL"
+  ],
+  "journal": "Endocr Pathol",
+  "year": 2022,
+  "volume_pages": "33(1):115–154",
+  "doi": "10.1007/s12022-022-09708-2",
+  "pmid": "35294740",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "other-gi",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "biology-pathology"
+  ],
+  "study_types": [
+    "guidelines"
+  ],
+  "stripe_index": 1,
+  "question": "What changed in the 2022 WHO Classification of Endocrine and Neuroendocrine Tumors, and how should pathologists classify, grade and report neuroendocrine neoplasms across organ sites?",
+  "findings": "Question-and-answer overview by expert pathologists and endocrinologists. Epithelial NENs are well-differentiated NETs (G1-G3) or poorly differentiated NECs, high grade by definition. Ki-67 is mandatory for grading most NETs. SSTR, p53, Rb, ATRX/DAXX stains help separate G3 NET from NEC. New terms: neuroendocrine microtumor, CoGNET. MiNEN 30% cut-off is provisional.",
+  "so_what": "Differentiation, not proliferation alone, separates NET from NEC, and that distinction drives treatment. Expect Ki-67 on every NET report, and ask for biomarker workup when G3 NET versus NEC is unclear.",
+  "caveats": null,
+  "curated_by": "Julie Hallet",
+  "published_at": "2026-12-13",
+  "version": 1,
+  "topic": "2022 WHO classification of neuroendocrine neoplasms"
+}

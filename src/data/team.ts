@@ -151,7 +151,18 @@ const CURATORS: Record<string, Person[]> = {
       photo: 'eleonora-pelle',
       coi: 'None',
     },
-    pencilled('Iacovos P. Michael', 'PhD', 'Translational Sciences'),
+    {
+      name: 'Iacovos P. Michael',
+      credentials: 'PhD',
+      title: 'Scientist and Assistant Professor',
+      specialty: 'Translational Sciences',
+      institutions: ['Sunnybrook Research Institute', 'University of Toronto'],
+      location: 'Toronto, ON, Canada',
+      photo: 'iacovos-michael',
+      x: 'https://x.com/IacovosMichael',
+      linkedin: 'https://www.linkedin.com/in/iacovos-michael-9ab09427/',
+      coi: 'None',
+    },
   ],
 };
 

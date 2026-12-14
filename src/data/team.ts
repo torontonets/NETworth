@@ -123,6 +123,7 @@ const CURATORS: Record<string, Person[]> = {
   Theranostics: [
     pencilled('David L. Chan', 'MD PhD', 'Theranostics'),
     pencilled('Ephraim E. Parent', 'MD PhD', 'Theranostics'),
+    pencilled('Cecilia Carreras Velázquez', 'MD', 'Theranostics'),
   ],
   Endocrinology: [
     {

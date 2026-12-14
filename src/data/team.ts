@@ -161,7 +161,7 @@ const CURATORS: Record<string, Person[]> = {
       photo: 'iacovos-michael',
       x: 'https://x.com/IacovosMichael',
       linkedin: 'https://www.linkedin.com/in/iacovos-michael-9ab09427/',
-      coi: null,
+      coi: 'None',
     },
   ],
 };

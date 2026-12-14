@@ -141,7 +141,16 @@ const CURATORS: Record<string, Person[]> = {
     pencilled('Veronica Boyle', 'MBChB PhD', 'Endocrinology'),
   ],
   'Translational Sciences': [
-    pencilled('Eleonora Pelle', 'MD', 'Translational Sciences'),
+    {
+      name: 'Eleonora Pelle',
+      credentials: 'MD',
+      title: 'Research Scientist, Research Instructor',
+      specialty: 'Medical Oncology',
+      institutions: ['Moffitt Cancer Center'],
+      location: 'Tampa, FL, USA',
+      photo: 'eleonora-pelle',
+      coi: 'None',
+    },
     pencilled('Iacovos P. Michael', 'PhD', 'Translational Sciences'),
   ],
 };

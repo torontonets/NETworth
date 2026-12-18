@@ -166,13 +166,13 @@ const CURATORS: Record<string, Person[]> = {
   ],
 };
 
-/** Seats per section (Julie): three, except Pathology with two. */
-const SEATS: Record<string, number> = { Pathology: 2 };
+/** Empty placeholder seats per section. Julie removed them all (14 Dec 2026); raise a number to show "[Curator name]" seats again. */
+const SEATS: Record<string, number> = {};
 
 /** Each section shows its confirmed curators, then placeholders up to its seat count. */
 export const EDITOR_SECTIONS: { section: string; people: Person[] }[] = [
   'Surgery', 'Medical Oncology', 'Pathology', 'Theranostics', 'Endocrinology', 'Translational Sciences',
 ].map((section) => {
   const people = CURATORS[section] ?? [];
-  return { section, people: [...people, ...Array.from({ length: Math.max(0, (SEATS[section] ?? 3) - people.length) }, () => placeholder(section))] };
+  return { section, people: [...people, ...Array.from({ length: Math.max(0, (SEATS[section] ?? 0) - people.length) }, () => placeholder(section))] };
 });

@@ -121,7 +121,16 @@ const CURATORS: Record<string, Person[]> = {
     pencilled('Mairéad G. McNamara', 'MB PhD', 'Medical Oncology'),
   ],
   Theranostics: [
-    pencilled('David L. Chan', 'MD PhD', 'Theranostics'),
+    {
+      name: 'David L. Chan',
+      credentials: 'MBBS PhD FRACP',
+      title: 'Associate Professor of Medicine',
+      specialty: 'Medical Oncology',
+      institutions: ['Royal North Shore Hospital', 'University of Sydney'],
+      location: 'Sydney, Australia',
+      photo: 'david-chan',
+      coi: 'Honoraria from Ipsen, Novartis and Camurus; advisory boards for Merck; research funding from Novartis and Ipsen.',
+    },
     pencilled('Ephraim E. Parent', 'MD PhD', 'Theranostics'),
     pencilled('Cecilia Carreras Velázquez', 'MD', 'Theranostics'),
   ],

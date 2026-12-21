@@ -1,0 +1,63 @@
+{
+  "study_id": "nw-0057",
+  "sample": false,
+  "title": "[(177)Lu]Lu-edotreotide versus everolimus for gastroenteropancreatic neuroendocrine tumours (COMPETE): a phase 3, multicentre, randomised, open-label, superiority trial",
+  "authors": [
+    "Walter T",
+    "Jann H",
+    "Ansquer C",
+    "Deshayes E",
+    "Garcia-Carbonero R",
+    "Teulé A",
+    "Baum RP",
+    "Verberne HJ",
+    "Ćwikła JB",
+    "Srirajaskanthan R",
+    "de Mestier L",
+    "Grana CM",
+    "Buck A",
+    "Hörsch D",
+    "Pavel M",
+    "Dierickx LO",
+    "Michael M",
+    "Strosberg J",
+    "Kollár A",
+    "Jimenez-Fonseca P",
+    "Rinke A",
+    "Del Olmo-García M",
+    "Flaus A",
+    "Hernando J",
+    "Kluge A",
+    "Breuninger M",
+    "Melnyk S",
+    "Zhernosekov K",
+    "Capdevila J"
+  ],
+  "journal": "Lancet",
+  "year": 2026,
+  "volume_pages": "408(10551):234–247",
+  "doi": "10.1016/S0140-6736(26)00604-5",
+  "pmid": "42392118",
+  "publication_url": null,
+  "primary_tumour_sites": [
+    "small-bowel",
+    "pancreas",
+    "metastases"
+  ],
+  "clinical_domains": [
+    "systemic-therapy",
+    "radionuclide"
+  ],
+  "study_types": [
+    "rct"
+  ],
+  "stripe_index": 1,
+  "question": "A prospective, randomized phase 3 trial of Lu-177 edotreotide (DOTATOC) in patients with advanced (unresectable or metastatic) grade 1 or 2 GEPNETs. Both treatment naive and previously treated patients were eligible and randomized 2:1 to either Lu-177 edotreotide radiopharmaceutical therapy (RPT) or everolimus. The primary endpoint was progression-free survival (PFS).",
+  "findings": "309 patients were randomly assigned (207 to Lu-177 edotreotide and 102 to everolimus). 85% received previous line of systemic therapy, 15% were treatment naive. The PFS was significantly longer in the Lu-177 edotreotide arm, 23.9 months vs. 14.1 months (HR 0·67 [95% CI 0·48–0·95]; p=0·022). Overall survival (OS) are immature.",
+  "so_what": "The COMPETE trial confirms the efficacy of Lu-177 RPT in patients with grade 3/4 GEPNETs and provides important information on sequencing of therapy. Prior phase 3 RCTs have used high-dose SSAs as the control arm therapy. Lu-177 edotreotide was superior to everolimus and no new safety signals were observed.",
+  "caveats": "The majority of patients were previously pretreated and the trial is therefore not suggestive of RPT as first-line. Many patients later received RPT and that may \"dilute\" the OS benefit.",
+  "curated_by": "Thor R. Halfdanarson",
+  "published_at": "2026-12-21",
+  "version": 1,
+  "topic": "COMPETE: [¹⁷⁷Lu]Lu-edotreotide versus everolimus in patients with advanced GEPNETs"
+}
